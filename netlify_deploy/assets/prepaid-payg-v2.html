@@ -1,0 +1,886 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roxsel Tickets | Hybrid billing V2</title><style>
+:root{--petrol:#092f35;--deep:#06262b;--jade:#137e70;--mint:#74e0b9;--ink:#17393d;--muted:#61797b;--line:#dce7e5;--bg:#f3f7f6;--white:#fff;--warn:#9a5b12}*{box-sizing:border-box}body{margin:0;font:14px system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}header{height:64px;background:var(--deep);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 26px;border-bottom:1px solid #245154}.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;letter-spacing:.5px}.brand small{font-size:9px;display:block;color:#98b7b8;letter-spacing:2px}.mark{display:grid;place-items:center;border-radius:9px;background:var(--jade);width:37px;height:37px;font-size:27px;font-weight:900}.brand b{color:var(--mint)}.headerRight{display:flex;align-items:center;gap:14px}.tag{font-size:11px;border:1px solid #426b6c;padding:5px 8px;border-radius:5px}.shell{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 64px)}aside{background:var(--petrol);color:#b6cbca;padding:22px 12px}aside .section{font-size:10px;letter-spacing:1.4px;color:#82a7a8;margin:12px 12px 8px}nav button{display:flex;width:100%;text-align:left;background:none;border:0;color:#b8cece;padding:11px 12px;margin:3px 0;border-radius:7px;gap:11px}nav button.active{background:#18534f;color:var(--mint);font-weight:700;border-left:3px solid var(--mint);padding-left:9px}nav button:hover{background:#164349}main{max-width:1320px;width:100%;margin:auto;padding:23px 30px 38px}.crumb{font-size:11px;letter-spacing:.6px;color:var(--muted);text-transform:uppercase}h1{font-size:26px;letter-spacing:-.8px;margin:6px 0}h2{font-size:16px;margin:0 0 14px}h3{font-size:14px;margin:0 0 8px}p{line-height:1.55;margin:6px 0 12px}.muted{color:var(--muted);font-size:12px}.titleline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.btn{background:var(--jade);color:white;border:1px solid var(--jade);border-radius:7px;padding:9px 14px;font-weight:650}.btn.alt{background:white;color:var(--ink);border-color:#cbdad7}.btn.danger{background:#a64c36;border-color:#a64c36}.btn.small{padding:6px 10px;font-size:12px}.panel{background:white;border:1px solid var(--line);border-radius:10px;padding:17px;margin-bottom:14px;box-shadow:0 2px 4px #17393d05}.hero{background:linear-gradient(110deg,#103e43,#0a3036);color:white;border:0}.hero .muted{color:#b1c8c9}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:15px}.stat{border:1px solid var(--line);background:white;border-radius:9px;padding:14px}.stat .label{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:28px;margin:5px 0 1px;letter-spacing:-.8px}.stat.em{background:var(--petrol);color:var(--mint);border:0}.stat.em .label{color:#b9d1d0}.warn{color:var(--warn)}.notice{padding:12px 14px;border:1px solid #e9d0a5;background:#fff7e9;color:#785018;border-radius:7px;margin:12px 0;line-height:1.5}.notice.good{background:#e9f7f1;border-color:#b8dfcd;color:#21684f}.split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:14px;align-items:start}.bar{height:8px;background:#d7e7e4;border-radius:6px;overflow:hidden;margin:10px 0}.bar span{display:block;height:100%;background:var(--jade)}.hero .bar{background:#2d5c60}.hero .bar span{background:var(--mint)}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}th{font-size:11px;text-transform:uppercase;letter-spacing:.2px;color:var(--muted);background:#f2f7f5}td,th{padding:10px 9px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}.num{text-align:right;font-variant-numeric:tabular-nums}.pill{font-size:11px;background:#e6f4ef;color:#256f58;border-radius:20px;padding:4px 8px;white-space:nowrap}.pill.amber{background:#fff0d4;color:#906017}.pill.gray{background:#edf1f1;color:#607777}.field{margin:12px 0}label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}input,select,textarea{width:100%;border:1px solid #cadad6;padding:10px;border-radius:7px;background:white;color:var(--ink)}input:focus,select:focus,textarea:focus{outline:2px solid #84cfb9}textarea{min-height:72px;resize:vertical}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.chips button{border:1px solid #cbdad7;background:#fff;border-radius:6px;padding:6px 10px;color:var(--ink)}.chips button.selected{border-color:var(--jade);background:#e1f5ec;color:#146955;font-weight:700}.moneyrow{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}.moneyrow:last-child{border:0}.total{font-size:24px;font-weight:800;color:var(--jade)}.full{width:100%;margin-top:12px}.sub{font-size:12px;color:var(--muted);line-height:1.5}.actions{display:flex;gap:8px;flex-wrap:wrap}.scroll{overflow-x:auto}.demo{border-top:1px solid #356063;margin:25px 8px 0;padding:14px 4px;font-size:11px;line-height:1.6;color:#a5c3c2}.demo button{margin-top:8px;background:transparent;color:#b9d5d1;border:1px solid #47716e;border-radius:6px;padding:6px 9px;width:100%}footer{color:var(--muted);font-size:11px;margin-top:16px}dialog{border:1px solid var(--line);border-radius:12px;padding:23px;width:min(440px,95vw);color:var(--ink);box-shadow:0 20px 60px #092f3550}dialog::backdrop{background:#092f3580}#toast{position:fixed;bottom:18px;right:18px;background:var(--petrol);color:white;padding:12px 18px;border-radius:7px;max-width:90vw;z-index:9}#toast:empty{display:none}@media(max-width:900px){.shell{grid-template-columns:170px 1fr}main{padding:18px}.stats{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}}@media(max-width:600px){header{padding:0 12px}.headerRight .tag{display:none}.shell{display:block}aside{padding:8px;overflow:auto}nav{display:flex;gap:4px}nav button{white-space:nowrap;width:auto;padding:8px}aside .section,.demo{display:none}main{padding:12px}.titleline{flex-wrap:wrap}.stats{gap:7px}.stat strong{font-size:23px}.brand{font-size:16px}.panel{padding:12px}}
+</style><script id="rx-pp-embed-flag">(function(){try{if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('rx-pp-embed');}catch(e){}})();</script>
+  <style id="rx-pp-fixes">
+    /* Match all 9 Roxsel Studio themes seamlessly (eliminates hardcoded petrol/teal clash) */
+    :root { --jade: var(--rx-embed-accent, #176b65); --accent: var(--rx-embed-accent, #176b65); }
+    header { background: var(--rx-embed-dark, #082f35) !important; border-bottom: 1px solid rgba(255,255,255,0.14) !important; }
+    header .mark { background: var(--rx-embed-accent, #176b65) !important; color: #ffffff !important; }
+    header .brand b { color: var(--rx-embed-mint, #b8f2da) !important; }
+    aside { background: var(--rx-embed-dark, #082f35) !important; border-right: 1px solid rgba(255,255,255,0.12) !important; }
+    html[data-surface="dark"] aside { background: #141f2b !important; border-right-color: #253647 !important; }
+    nav button.active,
+    html[data-surface="dark"] aside nav button.active {
+      background: var(--rx-embed-accent, #176b65) !important;
+      color: #ffffff !important;
+      border-left: 3px solid var(--rx-embed-mint, #b8f2da) !important;
+    }
+    .btn:not(.alt):not(.danger) {
+      background: var(--rx-embed-accent, #176b65) !important;
+      border-color: var(--rx-embed-accent, #176b65) !important;
+      color: #ffffff !important;
+    }
+    .bar span { background: var(--rx-embed-accent, #176b65) !important; }
+    .total { color: var(--rx-embed-accent, #176b65) !important; }
+    html[data-surface="dark"] .total { color: var(--rx-embed-mint, #b8f2da) !important; }
+    /* Cohesive theme-matched KPI highlight card (replaces hardcoded dark teal block) */
+    .stat.em {
+      background: #ffffff !important;
+      color: var(--ink, #142b30) !important;
+      border: 1px solid var(--rx-embed-accent, #176b65) !important;
+      border-top: 3px solid var(--rx-embed-accent, #176b65) !important;
+    }
+    .stat.em .label { color: var(--muted, #536568) !important; }
+    .stat.em strong { color: var(--rx-embed-accent, #176b65) !important; }
+    html:not([data-rx-native-surface])[data-surface="dark"] .stat.em {
+      background: #141f2b !important;
+      color: #eef4f8 !important;
+      border: 1px solid #253647 !important;
+      border-top: 3px solid var(--rx-embed-accent, #176b65) !important;
+    }
+    html:not([data-rx-native-surface])[data-surface="dark"] .stat.em .label { color: #9db0bd !important; }
+    html:not([data-rx-native-surface])[data-surface="dark"] .stat.em strong { color: var(--rx-embed-mint, #b8f2da) !important; }
+    html:not([data-rx-native-surface])[data-surface="dark"] .panel.hero {
+      background: #141f2b !important;
+      border: 1px solid #253647 !important;
+      border-left: 3px solid var(--rx-embed-accent, #176b65) !important;
+    }
+    .panel.hero h1 { color: var(--rx-embed-mint, #b8f2da) !important; }
+    /* Embedded inside Settings -> Fees & Tax: turn vertical aside into horizontal sub-tabs (eliminates double sidebar) */
+    html.rx-pp-embed body .shell { display: block !important; min-height: 0 !important; }
+    html.rx-pp-embed body .shell aside {
+      width: 100% !important;
+      padding: 0 0 12px 0 !important;
+      margin: 0 0 18px 0 !important;
+      background: transparent !important;
+      border: 0 !important;
+      border-bottom: 1px solid #dce4df !important;
+      border-radius: 0 !important;
+    }
+    html.rx-pp-embed[data-surface="dark"] body .shell aside {
+      background: transparent !important;
+      border-right: 0 !important;
+      border-bottom-color: #253647 !important;
+    }
+    html.rx-pp-embed body .shell aside .section,
+    html.rx-pp-embed body .shell aside .demo { display: none !important; }
+    html.rx-pp-embed body .shell aside #nav {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 6px !important;
+    }
+    html.rx-pp-embed body .shell aside #nav button {
+      width: auto !important;
+      margin: 0 !important;
+      padding: 8px 13px !important;
+      border-radius: 7px !important;
+      border: 1px solid #dce4df !important;
+      font-size: 12.5px !important;
+      font-weight: 600 !important;
+      white-space: nowrap !important;
+      color: var(--ink, #142b30) !important;
+      background: #ffffff !important;
+      box-shadow: none !important;
+    }
+    html.rx-pp-embed[data-surface="dark"] body .shell aside #nav button {
+      color: #cbd8e3 !important;
+      background: #141f2b !important;
+      border-color: #253647 !important;
+    }
+    html.rx-pp-embed body .shell aside #nav button.active,
+    html.rx-pp-embed[data-surface="dark"] body .shell aside #nav button.active {
+      background: var(--rx-embed-accent, #176b65) !important;
+      color: #ffffff !important;
+      border-color: var(--rx-embed-accent, #176b65) !important;
+      border-left: 1px solid var(--rx-embed-accent, #176b65) !important;
+      box-shadow: none !important;
+    }
+    html.rx-pp-embed body .shell main { padding: 4px 0 12px 0 !important; max-width: none !important; }
+    .scroll { overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; }
+    @media(max-width:860px){header{flex-wrap:wrap!important;gap:10px!important;height:auto!important;padding:12px 16px!important;}html:not(.rx-pp-embed) body .shell{display:block!important;}html:not(.rx-pp-embed) body .shell aside{width:100%!important;border-right:0!important;border-bottom:1px solid rgba(255,255,255,0.14)!important;}html:not(.rx-pp-embed) body .shell aside #nav{display:flex!important;flex-wrap:wrap!important;gap:6px!important;}html:not(.rx-pp-embed) body .shell aside #nav button{width:auto!important;margin:0!important;}.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
+    @media(max-width:600px){html,body,main{max-width:100%!important;overflow-x:clip!important;}section,div,table{max-width:100%!important;}.split{grid-template-columns:1fr!important;}.split>*,.panel,.scroll{min-width:0!important;max-width:100%!important;}.titleline{flex-wrap:wrap!important;}}
+    @media(max-width:480px){.stats{grid-template-columns:1fr!important;}}
+  </style><script>(function(){try{
+    var origFetch=window.fetch;
+    if(origFetch){
+      window.fetch=function(u,opts){
+        var url=typeof u==='string'?u:(u&&u.url)||'';
+        if(url.indexOf('/api/public/pricing')>=0){return (function(){
+    var m={GB:['GBP','en-GB',2,1,'stripe-uk','Stripe – standard UK',150,20,'https://stripe.com/gb/pricing'],
+      US:['USD','en-US',2,1.28,'stripe-us','Stripe – standard US',290,30,'https://stripe.com/pricing'],
+      IE:['EUR','en-IE',2,1.17,'stripe-ie','Stripe – standard EEA',150,25,'https://stripe.com/en-ie/pricing'],
+      AU:['AUD','en-AU',2,1.95,'stripe-au','Stripe – standard AU',175,30,'https://stripe.com/en-au/pricing'],
+      CA:['CAD','en-CA',2,1.74,'stripe-ca','Stripe – standard CA',290,30,'https://stripe.com/en-ca/pricing'],
+      LK:['LKR','en-LK',0,390,'payhere-lk','Local Gateway – LK (est.)',330,0,'https://roxsel.com/pricing'],
+      IN:['INR','en-IN',0,107,'razorpay-in','Local Gateway – IN (est.)',200,0,'https://roxsel.com/pricing']};
+    var pUrl=new URL(url,location.href);
+    var c=(pUrl.searchParams.get('country')||'GB').toUpperCase();
+    var info=m[c]||m.GB;
+    var rate=info[3];
+    var cfgEl=document.getElementById('pricing-config');
+    var base=cfgEl?JSON.parse(cfgEl.textContent):{version:'UK-draft-v4',checked:'2026-12-07',payg:45,lowPriceThreshold:500,lowFee:20,seat:20,markupBps:20,vatBps:2000,tax:{platform:true,provider:false,markup:true,services:true},tiers:[[1,200,40],[201,500,35],[501,1000,30],[1001,2500,28],[2501,5000,25],[5001,9999,22],[10000,null,20]],services:[{id:'subscription',name:'Monthly subscription',pence:0},{id:'white',name:'White labelling',pence:0},{id:'domain',name:'Custom domain connection',pence:0}],estimateTicketsPerOrder:2,estimateMonths:1,printedTicketFee:10,estimateIncludesVat:false};
+    var scale=function(pence){return info[2]===0?Math.round((pence/100)*rate):Math.round(pence*rate);};
+    try{var ps=window.parent&&window.parent!==window&&window.parent.RoxselStore;var sc=ps&&ps.getPricingConfig&&ps.getPricingConfig();if(sc){if(typeof sc.paygTicketFee==='number')base.payg=Math.round(sc.paygTicketFee*100);if(typeof sc.paygSeatFee==='number')base.seat=Math.max(0,Math.round((sc.paygSeatFee-sc.paygTicketFee)*100));if(typeof sc.lowValueFee==='number')base.lowFee=Math.round(sc.lowValueFee*100);if(typeof sc.lowValueThreshold==='number')base.lowPriceThreshold=Math.round(sc.lowValueThreshold*100);if(typeof sc.printedFee==='number')base.printedTicketFee=Math.round(sc.printedFee*100);if(typeof sc.processingMarkupBps==='number')base.markupBps=Math.round(sc.processingMarkupBps);}}catch(e){}
+    var out=Object.assign({},base,{country:c,currency:info[0],locale:info[1],minorUnit:info[2],payg:scale(base.payg),lowPriceThreshold:scale(base.lowPriceThreshold),lowFee:scale(base.lowFee),seat:scale(base.seat),printedTicketFee:scale(base.printedTicketFee),tiers:base.tiers.map(function(t){return[t[0],t[1],scale(t[2])];}),services:base.services.map(function(s){return Object.assign({},s,{pence:scale(s.pence)});}),providers:[{id:info[4],name:info[5],bps:info[6],fixed:info[7],source:info[8]}]});
+    return Promise.resolve(new Response(JSON.stringify(out),{status:200,headers:{'Content-Type':'application/json'}}));
+  })();}
+        return origFetch.apply(this,arguments);
+      };
+    }
+    var q=new URLSearchParams(location.search);
+    var isEmbed=q.get('embed')==='1';
+    var isNativeSurface=document.documentElement.hasAttribute('data-rx-native-surface');
+    function syncTheme(){
+      try{
+        var pd=(window.parent&&window.parent!==window&&window.parent.document&&window.parent.document.documentElement)||null;
+        var t=(pd&&pd.getAttribute('data-theme'))||localStorage.getItem('roxsel_site_theme')||'petrol';
+        var sf=(pd&&pd.getAttribute('data-surface'))||localStorage.getItem('roxsel_site_surface')||'light';
+        document.documentElement.setAttribute('data-theme',t);
+        document.documentElement.setAttribute('data-surface',sf);
+        var map={
+          petrol:['#176b65','#ffffff','#082f35','#b8f2da'],
+          orange:['#d9481f','#ffffff','#171b24','#ffd8c9'],
+          indigo:['#4f46e5','#ffffff','#14192d','#c7d2fe'],
+          plum:['#9333ea','#ffffff','#24112b','#e9d5ff'],
+          crimson:['#be123c','#ffffff','#270e15','#fecdd3'],
+          ocean:['#0284c7','#ffffff','#0a2540','#bae6fd'],
+          gold:['#b45309','#ffffff','#1c1917','#fde68a'],
+          ignite:['#f45119','#ffffff','#0a1527','#ffac25'],
+          imperial:['#087b77','#ffffff','#14263e','#c49b56']
+        };
+        var c=map[t]||map.petrol;
+        var r=document.documentElement.style;
+        r.setProperty('--rx-embed-accent',c[0]);
+        r.setProperty('--rx-embed-accent-ink',c[1]);
+        r.setProperty('--rx-embed-dark',c[2]);
+        r.setProperty('--rx-embed-mint',c[3]);
+        r.setProperty('--accent',c[0]);
+        r.setProperty('--primary',c[0]);
+        r.setProperty('--brand',c[0]);
+        r.setProperty('--teal',c[0]);
+        r.setProperty('--mint',c[3]);
+        if(document.body&&!isNativeSurface){darkenLightSurfaces();}
+      }catch(e){}
+    }
+    function darkenLightSurfaces(){
+      try{
+        if(isNativeSurface)return;
+        var isDark=document.documentElement.getAttribute('data-surface')==='dark';
+        if(!isDark){
+          if(document.body){
+            document.body.querySelectorAll('[data-rx-darkened="1"]').forEach(function(el){
+              el.style.removeProperty('background');
+              el.style.removeProperty('border-color');
+              el.removeAttribute('data-rx-darkened');
+            });
+          }
+          return;
+        }
+        var els=document.body?document.body.querySelectorAll('div,section,article,aside,main,details,summary,table,thead,tbody,tr,th,td,ul,ol,li,header,nav,form,fieldset'):[];
+        for(var i=0;i<els.length;i++){
+          var el=els[i];
+          if(el.closest&&el.closest('.hero-art .ticket, .ticketprint, .wallet-pass'))continue;
+          var cls=(el.className&&typeof el.className==='string'?el.className:'').toLowerCase();
+          if(/btn|button|badge|tag|dot|swatch|qr|preview|ticket-card|pass-card|ticket-main|ticket-end|ticketprint|wallet-pass|step-top|step-head|step-body|step-foot|buyersteps|wizardsteps|featuretop|featurefoot|featuregrid|paneltop|panel-head|panel-body|card-head|card-body|card-foot|choicebox|loginfeatures|value-grid|metrics-grid|capgrid|portal-list|wallet-card-action|\bsteps\b|\bcards\b/.test(cls))continue;
+          var bg=getComputedStyle(el).backgroundColor;
+          var m=bg&&bg.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/);
+          if(!m)continue;
+          var a=m[4]!==undefined?parseFloat(m[4]):1;
+          if(a>0.5&&+m[1]>195&&+m[2]>195&&+m[3]>195){
+            el.style.setProperty('background','#141f2b','important');
+            el.style.setProperty('border-color','#253647','important');
+            el.setAttribute('data-rx-darkened','1');
+          }
+        }
+      }catch(e){}
+    }
+    syncTheme();
+    if(isEmbed){
+      var s=document.createElement('style');
+      s.textContent=[
+        'body>nav,header.nav,header.top,header:not(.hero),footer,footer.foot,footer.footer,.site-footer,.rx-footer,.topbar,.cta-banner,.cta-strip,section.cta,.cta#contact{display:none!important;}',
+        'html{min-height:0!important;height:auto!important;overflow-x:clip!important;max-width:100%!important;}',
+        'body{min-height:0!important;height:auto!important;display:flow-root!important;overflow-x:clip!important;padding-top:0!important;padding-bottom:0!important;margin-top:0!important;margin-bottom:0!important;max-width:100%!important;font-family:"Manrope",Inter,system-ui,-apple-system,sans-serif!important;}',
+        'h1,h2,h3,h4,p,button,input,select,textarea,a,span,div{font-family:inherit;}',
+        '#root,.app,.shell,.walletapp,.page,main{min-height:0!important;height:auto!important;}',
+        'main:last-child,section:last-of-type{margin-bottom:0!important;}',
+        '.login{margin:16px auto!important;min-height:0!important;align-items:stretch!important;padding:0!important;}',
+        '.login>div:first-child,.login .panel{justify-content:flex-start!important;align-self:stretch!important;padding-top:28px!important;}',
+        'html:not([data-rx-native-surface]) a.btn:not(.outline):not(.ghost),html:not([data-rx-native-surface]) button.primary,html:not([data-rx-native-surface]) .btn.primary,html:not([data-rx-native-surface]) a.primary,html:not([data-rx-native-surface]) .btn-primary,html:not([data-rx-native-surface]) .pill.active,html:not([data-rx-native-surface]) .tab.active,html:not([data-rx-native-surface]) .nav.active{background:var(--rx-embed-accent,#176b65)!important;color:var(--rx-embed-accent-ink,#ffffff)!important;border-color:var(--rx-embed-accent,#176b65)!important;}',
+        'html:not([data-rx-native-surface]) a.btn.outline,html:not([data-rx-native-surface]) button.outline,html:not([data-rx-native-surface]) .btn.outline{border-color:var(--rx-embed-accent,#176b65)!important;}'
+      ].join('\n');
+      document.head.appendChild(s);
+    }
+    if(!isNativeSurface){
+      var ds=document.createElement('style');
+      ds.textContent=[
+        'html[data-surface="dark"]{--bg:#0b1118;--surface:#141f2b;--card:#141f2b;--panel:#141f2b;--paper:#0b1118;--cream:#141f2b;--platinum:#0b1118;--white:#141f2b;--tint:#1a2836;--ink:#eef4f8;--text:#eef4f8;--muted:#9db0bd;--line:#253647;--border:#253647;}',
+        'html[data-surface="dark"],html[data-surface="dark"] body,html[data-surface="dark"] main,html[data-surface="dark"] section:not(.hero):not(.cta):not(.future):not(.wallet-tools):not(.bookingpanel):not(.eventalert):not(.metrics):not(.values):not(.journeybar):not(.ribbon):not(.buyer),html[data-surface="dark"] .walletapp,html[data-surface="dark"] .page,html[data-surface="dark"] .shell{background:#0b1118!important;color:#eef4f8!important;}',
+        'html[data-surface="dark"] article:not(.hero-art),html[data-surface="dark"] aside,html[data-surface="dark"] details,html[data-surface="dark"] table,html[data-surface="dark"] th,html[data-surface="dark"] td,html[data-surface="dark"] .panel,html[data-surface="dark"] .card,html[data-surface="dark"] .optioncard,html[data-surface="dark"] .area-card,html[data-surface="dark"] .selection-card,html[data-surface="dark"] .launchcard,html[data-surface="dark"] .walletcard,html[data-surface="dark"] .module,html[data-surface="dark"] .metric,html[data-surface="dark"] .order,html[data-surface="dark"] .stat,html[data-surface="dark"] .login,html[data-surface="dark"] .walletnav,html[data-surface="dark"] .modal,html[data-surface="dark"] .drawer,html[data-surface="dark"] .notice,html[data-surface="dark"] .callout,html[data-surface="dark"] .banner,html[data-surface="dark"] .step,html[data-surface="dark"] .feature,html[data-surface="dark"] .value,html[data-surface="dark"] .buy-demo,html[data-surface="dark"] .studio,html[data-surface="dark"] .fakefield,html[data-surface="dark"] .ticket-demo,html[data-surface="dark"] .portal-list div,html[data-surface="dark"] .roadmap-note,html[data-surface="dark"] .empty,html[data-surface="dark"] .hint,html[data-surface="dark"] .warning,html[data-surface="dark"] .readonly-note,html[data-surface="dark"] .choicebox label,html[data-surface="dark"] .eventbar,html[data-surface="dark"] .top,html[data-surface="dark"] .org,html[data-surface="dark"] .option-dropdown,html[data-surface="dark"] .selectedvenue,html[data-surface="dark"] .search{background:#141f2b!important;border-color:#253647!important;color:#eef4f8!important;}',
+        'html[data-surface="dark"] .pill:not(.active),html[data-surface="dark"] .tab:not(.active),html[data-surface="dark"] .chip:not(.active){background:#1a2836!important;border-color:#2a3d50!important;color:#dbe7ef!important;}',
+        'html[data-surface="dark"] h1,html[data-surface="dark"] h2,html[data-surface="dark"] h3,html[data-surface="dark"] h4,html[data-surface="dark"] strong,html[data-surface="dark"] summary{color:#f3f7fa!important;}',
+        'html[data-surface="dark"] p,html[data-surface="dark"] li,html[data-surface="dark"] label,html[data-surface="dark"] td,html[data-surface="dark"] th{color:#d6e2ec!important;}',
+        'html[data-surface="dark"] .muted,html[data-surface="dark"] small,html[data-surface="dark"] .meta{color:#9db0bd!important;}',
+        'html[data-surface="dark"] input,html[data-surface="dark"] select,html[data-surface="dark"] textarea{background:#1a2836!important;border-color:#2a3d50!important;color:#eef4f8!important;}',
+        'html[data-surface="dark"] .nav,html[data-surface="dark"] .subnav-item{color:#dbe7ef!important;}'
+      ].join('\n');
+      document.head.appendChild(ds);
+    }
+    var routeMap={
+      '/':'../01_public_web/index.html',
+      '/get-started':'../01_public_web/onboarding.html',
+      '/events':'../01_public_web/events.html',
+      '/features':'../01_public_web/features.html',
+      '/pricing':'../01_public_web/pricing.html',
+      '/my-tickets':'../01_public_web/find-tickets.html',
+      '/login':'../01_public_web/login.html',
+      '/about':'../01_public_web/about.html',
+      '/privacy':'../01_public_web/privacy.html',
+      '/terms':'../01_public_web/privacy.html',
+      '/cookies':'../01_public_web/privacy.html',
+      '/help':'../01_public_web/faq.html',
+      '/contact':'../01_public_web/contact.html'
+    };
+    function bindSellGate(a){
+      a.setAttribute('data-rx-sell-cta','1');
+      if(isEmbed&&!a.getAttribute('data-rx-sell-bound')){
+        a.setAttribute('data-rx-sell-bound','1');
+        a.addEventListener('click',function(ev){
+          try{
+            if(window.parent&&window.parent!==window){
+              ev.preventDefault();
+              window.parent.postMessage({type:'rx-open-box-office'},'*');
+            }
+          }catch(err){}
+        });
+      }
+    }
+    function rewriteLinks(){
+      var links=document.querySelectorAll('a[href]');
+      for(var i=0;i<links.length;i++){
+        var a=links[i];
+        var raw=a.getAttribute('href')||'';
+        if(!raw||raw.charAt(0)==='#'||raw.indexOf('data:')===0||raw.indexOf('mailto:')===0)continue;
+        var next=null;
+        var isSellCta=false;
+        if(routeMap[raw]){
+          next=routeMap[raw];
+          if(raw==='/get-started')isSellCta=true;
+        }else if(/^https?:\/\/(www\.)?roxsel\.com\/?$/i.test(raw)){
+          var txt=(a.textContent||'').toLowerCase();
+          if(/enquire|talk to|contact/.test(txt)){
+            next='../01_public_web/contact.html';
+          }else if(/event|selling|started|organiser|create|box office/.test(txt)){
+            next='../01_public_web/onboarding.html';
+            isSellCta=true;
+          }else{
+            next='../01_public_web/index.html';
+          }
+        }else if(/^https?:\/\/(www\.)?roxseltickets\.com\/?$/i.test(raw)){
+          next='../01_public_web/events.html';
+        }
+        if(next){
+          a.setAttribute('href',next);
+          if(isEmbed)a.setAttribute('target','_top');
+          if(isSellCta)bindSellGate(a);
+        }
+      }
+    }
+    var lastSentH=0;
+    var sendH=function(){
+      if(!isEmbed)return;
+      try{
+        var b=document.body;
+        if(!b)return;
+        var r=b.getBoundingClientRect?b.getBoundingClientRect():null;
+        var h=Math.ceil(Math.max(b.offsetHeight||0,r?r.height:0));
+        if(h>120&&Math.abs(h-lastSentH)>8){
+          lastSentH=h;
+          window.parent.postMessage({type:'rx-embed-height',href:location.href,height:h},'*');
+        }
+      }catch(e){}
+    };
+    function removeNetlifyBadge(){
+      try{
+        var sweep=function(root){
+          if(!root||!root.querySelectorAll)return;
+          root.querySelectorAll('[data-netlify-badge],a[href*="netlify"],[id*="netlify" i],[class*="netlify" i],[aria-label*="Powered by Netlify" i],[title*="Powered by Netlify" i]').forEach(function(el){
+            var box=el.closest('div[style*="fixed"],aside,section')||el;
+            if(box)box.remove();
+          });
+          root.querySelectorAll('iframe').forEach(function(fr){
+            var lbl=[fr.src||'',fr.title||'',fr.name||'',fr.getAttribute('aria-label')||''].join(' ').toLowerCase();
+            var r=fr.getBoundingClientRect();
+            var st=getComputedStyle(fr);
+            if(/netlify|powered by/i.test(lbl)||(st.position==='fixed'&&r.width>60&&r.width<340&&r.height>18&&r.height<140&&window.innerWidth-r.right<160&&window.innerHeight-r.bottom<180)){fr.remove();}
+          });
+          root.querySelectorAll('div,aside,section,a,span').forEach(function(el){
+            var st=getComputedStyle(el);
+            if(st.position!=='fixed')return;
+            var r=el.getBoundingClientRect();
+            if(r.width>60&&r.width<340&&r.height>18&&r.height<140&&window.innerWidth-r.right<160&&window.innerHeight-r.bottom<180){
+              var txt=(el.textContent||'').toLowerCase();
+              if(txt.indexOf('netlify')>=0||txt.indexOf('powered by')>=0)el.remove();
+            }
+          });
+          [].forEach.call([],function(el){
+            if(el.shadowRoot){
+              var srTxt=(el.shadowRoot.textContent||'').toLowerCase();
+              if(srTxt.indexOf('netlify')>=0||srTxt.indexOf('powered by')>=0){el.remove();return;}
+              sweep(el.shadowRoot);
+            }
+          });
+        };
+        sweep(document);
+      }catch(e){}
+    }
+    window.addEventListener('load',function(){rewriteLinks();sendH();removeNetlifyBadge();if(!isNativeSurface)darkenLightSurfaces();});
+    window.addEventListener('resize',function(){sendH();});
+    window.addEventListener('storage',syncTheme);
+    document.addEventListener('toggle',function(){setTimeout(sendH,40);},true);
+    document.addEventListener('click',function(){setTimeout(sendH,40);});
+    document.addEventListener('input',function(){setTimeout(sendH,40);});
+    document.addEventListener('DOMContentLoaded',function(){
+      syncTheme();
+      rewriteLinks();
+      sendH();
+      removeNetlifyBadge();
+      if(typeof ResizeObserver!=='undefined'&&document.body){new ResizeObserver(sendH).observe(document.body);}
+      if(typeof MutationObserver!=='undefined'&&document.body){var _rxMoT=0;new MutationObserver(function(){clearTimeout(_rxMoT);_rxMoT=setTimeout(function(){rewriteLinks();sendH();},140);}).observe(document.body,{childList:true,subtree:true});}
+      try{if(window.parent&&window.parent!==window&&window.parent.document){new MutationObserver(syncTheme).observe(window.parent.document.documentElement,{attributes:true,attributeFilter:['data-theme','data-surface']});}}catch(e){}
+      setTimeout(sendH,150);
+      setTimeout(sendH,400);
+      setTimeout(sendH,1000);
+      
+    });
+  }catch(e){}})();</script><style id="rx-embed-v4-fix">
+/* Roxsel v5 Dark Mode button/control parity & embed layout cleanup */
+html:not([data-rx-native-surface])[data-surface="dark"] button:not(.primary):not(.navitem):not(.active):not(.selected):not(.danger):not(.btn):not(.seatbtn):not(.ghost):not(.text):not(.current):not(.launchcard):not(.choice):not([aria-pressed="true"]),
+html:not([data-rx-native-surface])[data-surface="dark"] .btn.alt,
+html:not([data-rx-native-surface])[data-surface="dark"] .chips button:not(.selected) {
+  background: #182534 !important;
+  border-color: #31465c !important;
+  color: #eef4f8 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button:not(.primary):not(.navitem):not(.active):not(.selected):not(.danger):not(.btn):not(.seatbtn):not(.ghost):not(.text):not(.current):not(.launchcard):not(.choice):not([aria-pressed="true"]):hover,
+html:not([data-rx-native-surface])[data-surface="dark"] .btn.alt:hover,
+html:not([data-rx-native-surface])[data-surface="dark"] .chips button:not(.selected):hover {
+  background: #223447 !important;
+  border-color: var(--rx-embed-mint, #74d0bf) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button:disabled,
+html:not([data-rx-native-surface])[data-surface="dark"] .btn:disabled {
+  opacity: 0.48 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.danger,
+html:not([data-rx-native-surface])[data-surface="dark"] .btn.danger {
+  background: #2d1419 !important;
+  border-color: #632530 !important;
+  color: #fca5a5 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.danger:hover,
+html:not([data-rx-native-surface])[data-surface="dark"] .btn.danger:hover {
+  background: #3f1c23 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.primary,
+html:not([data-rx-native-surface])[data-surface="dark"] .btn.primary,
+html:not([data-rx-native-surface])[data-surface="dark"] .btn:not(.alt):not(.danger) {
+  background: var(--rx-embed-accent, #176b65) !important;
+  border-color: var(--rx-embed-accent, #176b65) !important;
+  color: var(--rx-embed-accent-ink, #ffffff) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.ghost,
+html:not([data-rx-native-surface])[data-surface="dark"] button.text {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: #d6e2ec !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.navitem,
+html:not([data-rx-native-surface])[data-surface="dark"] aside nav button {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: #d2dcea !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.navitem:hover,
+html:not([data-rx-native-surface])[data-surface="dark"] aside nav button:hover {
+  background: #22354c !important;
+  color: #ffffff !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.navitem.active,
+html:not([data-rx-native-surface])[data-surface="dark"] aside nav button.active {
+  background: var(--rx-embed-accent, #1c4747) !important;
+  color: #eef8f5 !important;
+  border-color: transparent !important;
+  box-shadow: inset 3px 0 var(--rx-embed-mint, #74d0bf) !important;
+}
+html[data-theme="petrol"]:not([data-rx-native-surface])[data-surface="dark"] button.navitem.active,
+html[data-theme="petrol"]:not([data-rx-native-surface])[data-surface="dark"] aside nav button.active,
+html:not([data-theme]):not([data-rx-native-surface])[data-surface="dark"] button.navitem.active,
+html:not([data-theme]):not([data-rx-native-surface])[data-surface="dark"] aside nav button.active {
+  background: #1c4747 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .wizardsteps button {
+  background: #182534 !important;
+  border-color: #31465c !important;
+  color: #dbe7ef !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .wizardsteps button:hover {
+  background: #223447 !important;
+  border-color: var(--rx-embed-mint, #74d0bf) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .wizardsteps button.current {
+  background: var(--rx-embed-accent, #173c3a) !important;
+  border-color: var(--rx-embed-mint, #74d0bf) !important;
+  color: #ffffff !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .wizardsteps button small {
+  color: #9db0bd !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .wizardsteps button.current small {
+  color: var(--rx-embed-mint, #b8f2da) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.nav,
+html:not([data-rx-native-surface])[data-surface="dark"] button.step {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: #b8cad6 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.nav.active {
+  background: var(--rx-embed-accent, #173c3a) !important;
+  color: #ffffff !important;
+  border-left: 2px solid var(--rx-embed-mint, #74d0bf) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.step.active {
+  color: var(--rx-embed-mint, #b8f2da) !important;
+  border-bottom: 2px solid var(--rx-embed-mint, #74d0bf) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .tabs button.active,
+html:not([data-rx-native-surface])[data-surface="dark"] .chips button.selected {
+  background: #173c3a !important;
+  border-color: var(--rx-embed-mint, #74d0bf) !important;
+  color: var(--rx-embed-mint, #b8f2da) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .eventbar,
+html:not([data-rx-native-surface])[data-surface="dark"] .top,
+html:not([data-rx-native-surface])[data-surface="dark"] .side,
+html:not([data-rx-native-surface])[data-surface="dark"] .org,
+html:not([data-rx-native-surface])[data-surface="dark"] .module,
+html:not([data-rx-native-surface])[data-surface="dark"] .metric,
+html:not([data-rx-native-surface])[data-surface="dark"] .area-card,
+html:not([data-rx-native-surface])[data-surface="dark"] .optioncard,
+html:not([data-rx-native-surface])[data-surface="dark"] .option-dropdown,
+html:not([data-rx-native-surface])[data-surface="dark"] .selection-card,
+html:not([data-rx-native-surface])[data-surface="dark"] .choicebox label,
+html:not([data-rx-native-surface])[data-surface="dark"] .previewform .checks label,
+html:not([data-rx-native-surface])[data-surface="dark"] .choice,
+html:not([data-rx-native-surface])[data-surface="dark"] .upload,
+html:not([data-rx-native-surface])[data-surface="dark"] .launchcard,
+html:not([data-rx-native-surface])[data-surface="dark"] .distribution,
+html:not([data-rx-native-surface])[data-surface="dark"] .ticketmock,
+html:not([data-rx-native-surface])[data-surface="dark"] .selectedvenue,
+html:not([data-rx-native-surface])[data-surface="dark"] dialog,
+html:not([data-rx-native-surface])[data-surface="dark"] .modal,
+html:not([data-rx-native-surface])[data-surface="dark"] .modalhead,
+html:not([data-rx-native-surface])[data-surface="dark"] .modalbody,
+html:not([data-rx-native-surface])[data-surface="dark"] .modalfoot {
+  background: #141f2b !important;
+  border-color: #253647 !important;
+  color: #eef4f8 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .org,
+html:not([data-rx-native-surface])[data-surface="dark"] .metric,
+html:not([data-rx-native-surface])[data-surface="dark"] .module,
+html:not([data-rx-native-surface])[data-surface="dark"] .optioncard,
+html:not([data-rx-native-surface])[data-surface="dark"] .choicebox label,
+html:not([data-rx-native-surface])[data-surface="dark"] .previewform .checks label,
+html:not([data-rx-native-surface])[data-surface="dark"] .selection-card,
+html:not([data-rx-native-surface])[data-surface="dark"] .area-card,
+html:not([data-rx-native-surface])[data-surface="dark"] .choice,
+html:not([data-rx-native-surface])[data-surface="dark"] .upload,
+html:not([data-rx-native-surface])[data-surface="dark"] .launchcard {
+  background: #182534 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .choicebox label:has(input:checked),
+html:not([data-rx-native-surface])[data-surface="dark"] .previewform .checks label:has(input:checked),
+html:not([data-rx-native-surface])[data-surface="dark"] .choice:has(input:checked) {
+  background: #173c3a !important;
+  border-color: var(--rx-embed-mint, #74d0bf) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .hint {
+  background: #132928 !important;
+  border-color: #26534e !important;
+  color: #b8ece2 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .warning,
+html:not([data-rx-native-surface])[data-surface="dark"] .notice:not(.good) {
+  background: #2b2113 !important;
+  border-color: #5c431f !important;
+  color: #fde68a !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .notice.good,
+html:not([data-rx-native-surface])[data-surface="dark"] .notice[style*="#eaf7f0"],
+html:not([data-rx-native-surface])[data-surface="dark"] .notice[style*="#0c3d29"],
+html:not([data-rx-native-surface])[data-surface="dark"] div[style*="#eaf7f0"] {
+  background: #122d27 !important;
+  border-color: #285d4d !important;
+  color: #86efac !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .readonly-note {
+  background: #172330 !important;
+  border-color: #2b3f54 !important;
+  color: #cbd8e3 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .pill.green {
+  background: #122d27 !important;
+  border-color: #285d4d !important;
+  color: #6ee7b7 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .pill.gold,
+html:not([data-rx-native-surface])[data-surface="dark"] .pill.amber {
+  background: #332512 !important;
+  border-color: #61451d !important;
+  color: #fde68a !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .pill.off,
+html:not([data-rx-native-surface])[data-surface="dark"] .pill.gray,
+html:not([data-rx-native-surface])[data-surface="dark"] .pill.neutral,
+html:not([data-rx-native-surface])[data-surface="dark"] .tag {
+  background: #1d2b3a !important;
+  border-color: #31465c !important;
+  color: #cbd8e3 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .module .icon {
+  background: #173c3a !important;
+  color: var(--rx-embed-mint, #b8f2da) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .seatbtn {
+  background: #182534 !important;
+  border-color: #31465c !important;
+  color: #eef4f8 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .seatbtn.chosen {
+  background: #126b70 !important;
+  border-color: #74d0bf !important;
+  color: #ffffff !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .seatbtn.unavailable {
+  background: #0f1722 !important;
+  border-color: #253647 !important;
+  color: #64748b !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .seatbtn.blocked {
+  background: #332512 !important;
+  border-color: #61451d !important;
+  color: #fde68a !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .inventory-bar,
+html:not([data-rx-native-surface])[data-surface="dark"] .reportbar,
+html:not([data-rx-native-surface])[data-surface="dark"] .bar,
+html:not([data-rx-native-surface])[data-surface="dark"] .progress {
+  background: #1f2f40 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .switch input {
+  background: #334155 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .switch input:checked {
+  background: var(--rx-embed-accent, #176b65) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .error {
+  color: #fca5a5 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .sidefoot,
+html:not([data-rx-native-surface])[data-surface="dark"] .subtle,
+html:not([data-rx-native-surface])[data-surface="dark"] .smallnote,
+html:not([data-rx-native-surface])[data-surface="dark"] .footnote {
+  color: #9db0bd !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .empty {
+  border-color: #31465c !important;
+  color: #9db0bd !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .divider,
+html:not([data-rx-native-surface])[data-surface="dark"] .receiptrow,
+html:not([data-rx-native-surface])[data-surface="dark"] .optionrow,
+html:not([data-rx-native-surface])[data-surface="dark"] .lineitem,
+html:not([data-rx-native-surface])[data-surface="dark"] .moneyrow,
+html:not([data-rx-native-surface])[data-surface="dark"] .reviewline {
+  border-color: #253647 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .stat.em {
+  background: #141f2b !important;
+  border: 1px solid #253647 !important;
+  border-top: 3px solid var(--rx-embed-accent, #176b65) !important;
+  color: var(--rx-embed-mint, #b8f2da) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .stat.em .label {
+  color: #9db0bd !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .stat.em strong {
+  color: var(--rx-embed-mint, #b8f2da) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .total,
+html:not([data-rx-native-surface])[data-surface="dark"] .selection-complete,
+html:not([data-rx-native-surface])[data-surface="dark"] .eyebrow {
+  color: var(--rx-embed-mint, #b8f2da) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .td-ticket:not(.dark) {
+  background: #ffffff !important;
+  color: #211d1b !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .td-ticket:not(.dark) h3,
+html:not([data-rx-native-surface])[data-surface="dark"] .td-ticket:not(.dark) strong,
+html:not([data-rx-native-surface])[data-surface="dark"] .td-ticket:not(.dark) b {
+  color: #211d1b !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .td-ticket:not(.dark) small,
+html:not([data-rx-native-surface])[data-surface="dark"] .td-ticket:not(.dark) .td-tagline,
+html:not([data-rx-native-surface])[data-surface="dark"] .td-ticket:not(.dark) .td-message,
+html:not([data-rx-native-surface])[data-surface="dark"] .td-ticket:not(.dark) .td-foot {
+  color: #655b54 !important;
+}
+html:not([data-rx-native-surface]) .rx-embed-hidden { display: none !important; }
+/* Common dark-mode cleanup: prevent connecting header/footer/grid sub-divs inside cards & panels from rendering mismatched boxes */
+html:not([data-rx-native-surface])[data-surface="dark"] .steps,
+html:not([data-rx-native-surface])[data-surface="dark"] .step-top,
+html:not([data-rx-native-surface])[data-surface="dark"] .step-head,
+html:not([data-rx-native-surface])[data-surface="dark"] .step-body,
+html:not([data-rx-native-surface])[data-surface="dark"] .step-foot,
+html:not([data-rx-native-surface])[data-surface="dark"] .buyersteps,
+html:not([data-rx-native-surface])[data-surface="dark"] .b-step,
+html:not([data-rx-native-surface])[data-surface="dark"] .wizardsteps,
+html:not([data-rx-native-surface])[data-surface="dark"] .featuregrid,
+html:not([data-rx-native-surface])[data-surface="dark"] .featuretop,
+html:not([data-rx-native-surface])[data-surface="dark"] .featurefoot,
+html:not([data-rx-native-surface])[data-surface="dark"] .feature-list,
+html:not([data-rx-native-surface])[data-surface="dark"] .future-list,
+html:not([data-rx-native-surface])[data-surface="dark"] .loginfeatures,
+html:not([data-rx-native-surface])[data-surface="dark"] .cards,
+html:not([data-rx-native-surface])[data-surface="dark"] .card-head,
+html:not([data-rx-native-surface])[data-surface="dark"] .card-body,
+html:not([data-rx-native-surface])[data-surface="dark"] .card-foot,
+html:not([data-rx-native-surface])[data-surface="dark"] .selection-cards,
+html:not([data-rx-native-surface])[data-surface="dark"] .paneltop,
+html:not([data-rx-native-surface])[data-surface="dark"] .panel-head,
+html:not([data-rx-native-surface])[data-surface="dark"] .panel-body,
+html:not([data-rx-native-surface])[data-surface="dark"] .panel-foot,
+html:not([data-rx-native-surface])[data-surface="dark"] .choicebox,
+html:not([data-rx-native-surface])[data-surface="dark"] .value-grid,
+html:not([data-rx-native-surface])[data-surface="dark"] .metrics-grid,
+html:not([data-rx-native-surface])[data-surface="dark"] .capgrid,
+html:not([data-rx-native-surface])[data-surface="dark"] .portal-list,
+html:not([data-rx-native-surface])[data-surface="dark"] .box-row,
+html:not([data-rx-native-surface])[data-surface="dark"] .box-grid,
+html:not([data-rx-native-surface])[data-surface="dark"] .tile-head,
+html:not([data-rx-native-surface])[data-surface="dark"] .tile-grid,
+html:not([data-rx-native-surface])[data-surface="dark"] .tile-row,
+html:not([data-rx-native-surface])[data-surface="dark"] .band-inner,
+html:not([data-rx-native-surface])[data-surface="dark"] .band-grid,
+html:not([data-rx-native-surface])[data-surface="dark"] .wallet-card-action,
+html:not([data-rx-native-surface])[data-surface="dark"] .eyebrow,
+html:not([data-rx-native-surface])[data-surface="dark"] .filters,
+html:not([data-rx-native-surface])[data-surface="dark"] .step .number,
+html:not([data-rx-native-surface])[data-surface="dark"] .step .icon {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .eyebrow {
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.6px !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .filters {
+  border-color: #253647 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .filter[aria-pressed="true"] {
+  background: var(--rx-embed-accent, #176b65) !important;
+  border-color: var(--rx-embed-accent, #176b65) !important;
+  color: #ffffff !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .feature {
+  background: #141f2b !important;
+  border-color: #253647 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .feature:hover {
+  border-color: var(--rx-embed-accent, #176b65) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .featurefoot {
+  border-top-color: #253647 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .step {
+  background: #141f2b !important;
+  border-color: #253647 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .step.featured {
+  background: #141f2b !important;
+  border-color: var(--rx-embed-accent, #f45119) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .step:hover {
+  border-color: var(--rx-embed-accent, #f45119) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .tileicon {
+  background: #1b2a3b !important;
+  border: 1px solid #2b3f54 !important;
+  color: var(--rx-embed-mint, #b8f2da) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .step .number {
+  color: var(--rx-embed-mint, #ffd2bd) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .buy-event {
+  background: #182534 !important;
+  border-color: #253647 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .journeybar,
+html:not([data-rx-native-surface])[data-surface="dark"] .ribbon,
+html:not([data-rx-native-surface])[data-surface="dark"] .metrics,
+html:not([data-rx-native-surface])[data-surface="dark"] .values,
+html:not([data-rx-native-surface])[data-surface="dark"] .buyer {
+  background: #0f1722 !important;
+  border-color: #253647 !important;
+}
+</style><style id="rx-astryx-embed-motion">:root{--rx-tempo:1;--duration-fast-min:calc(120ms * var(--rx-tempo));--duration-fast:calc(170ms * var(--rx-tempo));--duration-fast-max:calc(220ms * var(--rx-tempo));--ease-standard:cubic-bezier(0.24,1,0.4,1);--ease-entry:cubic-bezier(0.23,1,0.32,1);--radius-inner:8px;--radius-element:12px;--radius-container:16px;}button,.btn,.nav,.navitem,.tab,.chip{transition:background-color var(--duration-fast-min) ease,border-color var(--duration-fast-min) ease,color var(--duration-fast-min) ease;}button:active:not(:disabled),.btn:active:not(:disabled){transform:scale(0.985);}dialog,.modal{animation:rxEmbIn var(--duration-fast-max) var(--ease-entry) both;}@keyframes rxEmbIn{from{opacity:0;transform:translate3d(0,6px,0) scale(0.985);}to{opacity:1;transform:none;}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0.06s!important;animation-duration:0.06s!important;}}</style><script id="rx-astryx-embed-sync">(function(){function apply(c,t){try{if(c)document.documentElement.setAttribute('data-motion',c);var n=parseFloat(t||'');if(!isNaN(n)&&n>=0.7&&n<=1.5)document.documentElement.style.setProperty('--rx-tempo',String(n));}catch(e){}}try{apply(localStorage.getItem('roxsel_motion_character'),localStorage.getItem('roxsel_motion_tempo'));}catch(e){}window.addEventListener('message',function(ev){if(ev&&ev.data&&ev.data.type==='rx-motion-sync')apply(ev.data.character,ev.data.tempo);});})();</script><script id="rx-embed-v4-layout">(function(){try{var q=new URLSearchParams(location.search);if(q.get('embed')==='1'){var es=document.createElement('style');es.textContent='html,body{overflow-y:hidden!important;background:transparent!important;}.side .brand{display:none!important;}.side,aside{position:static!important;height:auto!important;overflow:visible!important;}.content,.wide,main{max-width:none!important;}.app{min-height:0!important;}html[data-surface="dark"] .app,html[data-surface="dark"] body{background:#0b1118!important;}html[data-surface="dark"] .side,html[data-surface="dark"] aside{border-right:1px solid #253647!important;}';document.head.appendChild(es);var lastH=0,hTimer=0;var postFullH=function(){try{var h=Math.ceil(Math.max(document.body?document.body.scrollHeight:0,document.body?document.body.offsetHeight:0));if(h>120&&Math.abs(h-lastH)>8&&window.parent&&window.parent!==window){lastH=h;window.parent.postMessage({type:'rx-embed-height',href:location.href,height:h},'*');}}catch(err){}};var queueH=function(){clearTimeout(hTimer);hTimer=setTimeout(postFullH,100);};window.addEventListener('load',function(){postFullH();setTimeout(postFullH,260);});document.addEventListener('DOMContentLoaded',function(){postFullH();if(typeof ResizeObserver!=='undefined'&&document.body)new ResizeObserver(queueH).observe(document.body);});document.addEventListener('click',queueH);}}catch(e){}})();</script></head><body><header><div class="brand"><div class="mark">R</div><div>ROXSEL <b>TICKETS</b><small>PREPAID &amp; PAYG BILLING</small></div></div><div class="headerRight"><a href="../02_organiser_studio/settings-fees-billing.html" style="color:#eef4f8;text-decoration:none;border:1px solid rgba(255,255,255,0.28);padding:6px 12px;border-radius:6px;font-size:12px;font-weight:650;">&larr; Back to Settings</a><span id="headerRole">Organiser portal</span></div></header><div class="shell"><aside><div class="section">ORGANISER FINANCE</div><nav id="nav"></nav><div class="demo">Synced with your active Roxsel Studio box office and events.<button onclick="resetPrepaidWallet()">Reset wallet preview</button></div></aside><main id="main"></main></div><dialog id="modal"></dialog><div id="toast" role="status" aria-live="polite"></div><script>
+const tiers=[[1,200,40],[201,500,35],[501,1000,30],[1001,2500,28],[2501,5000,25],[5001,9999,22],[10000,Infinity,20]];
+const fmt=n=>Number(n).toLocaleString('en-GB'), money=n=>(n/100).toLocaleString('en-GB',{style:'currency',currency:'GBP'}), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const terms='I authorise Roxsel Tickets to apply the agreed PAYG platform rate to each eligible ticket not covered by my prepaid credits, and to collect the resulting charges, plus applicable VAT, from my authorised payment method. Charges are consolidated daily, with an itemised statement. Ticket sales will continue when credits run out. Future prepaid purchases apply to future ticket sales only. I may manage or withdraw payment authorisation; accrued charges remain due.';
+let orgs, selected='O1', page='overview', qty=350, accepted=false, day=0, vat=false, eventChoice='', issueQty=10, refundLot='', refundQty=1;
+const pages=[['overview','▦','Credit overview'],['purchase','＋','Purchase credits'],['events','◷','Event coverage'],['billing','£','PAYG & payment methods'],['history','≡','Transaction history'],['refund','↶','Request refund'],['admin','⚙','Roxsel administration']];
+function resetDemo(){orgs=[{id:'O1',name:'Crown Entertainment',email:'finance@crown.example',rate:45,consent:true,method:'Visa •••• 4242',events:[{id:'E1',name:'Winter Music Concert',days:4,remaining:750,sold:250,revenue:875000,active:true},{id:'E2',name:'Christmas Gala',days:7,remaining:450,sold:50,revenue:150000,active:true},{id:'E3',name:'New Year Celebration',days:23,remaining:600,sold:100,revenue:300000,active:true}],lots:[{id:'P1001',q:3000,used:2150,held:0,refunded:0,net:75000,vat:0}],usage:[],refunds:[],alerts:[],reminders:0,episode:false,invoices:[]},{id:'O2',name:'LA Entertainment',email:'accounts@la.example',rate:40,consent:true,method:'Mastercard •••• 8210',events:[{id:'E4',name:'Community Music Night',days:3,remaining:300,sold:100,revenue:250000,active:true}],lots:[{id:'P2001',q:500,used:500,held:0,refunded:0,net:17500,vat:0}],usage:[],refunds:[],alerts:[],reminders:0,episode:false,invoices:[]},{id:'O3',name:'Community Arts UK',email:'finance@arts.example',rate:35,consent:false,method:'Not authorised',events:[{id:'E5',name:'Summer Arts Evening',days:30,remaining:120,sold:80,revenue:80000,active:false}],lots:[{id:'P3001',q:500,used:200,held:0,refunded:0,net:17500,vat:0}],usage:[],refunds:[],alerts:[],reminders:0,episode:false,invoices:[]}];orgs[0].finance={refunds:5000,processing:35000,printed:2500,seating:12000,paid:1800000,pending:100000};orgs[1].finance={refunds:0,processing:7500,printed:1000,seating:0,paid:150000,pending:90000};orgs[2].finance={refunds:2500,processing:2500,printed:0,seating:0,paid:75000,pending:0};selected='O1';page='overview';qty=350;accepted=false;day=0;vat=false;eventChoice='';refundLot='';render()}
+const o=()=>orgs.find(x=>x.id===selected), availLot=l=>l.q-l.used-l.held-l.refunded, available=(x=o())=>x.lots.reduce((n,l)=>n+availLot(l),0), required=(x=o())=>x.events.filter(e=>e.active&&e.days-day<=7).reduce((n,e)=>n+e.remaining,0), shortage=(x=o())=>Math.max(0,required(x)-available(x)), active=(x=o())=>x.events.filter(e=>e.active).length, due=(x=o())=>x.usage.filter(u=>u.kind==='PAYG'&&!u.invoice).reduce((n,u)=>n+u.net+u.vat,0)+x.invoices.filter(i=>i.status!=='Paid').reduce((n,i)=>n+i.total,0), mode=x=>available(x)>0?'Prepaid first':'PAYG fallback', pill=(s,kind='')=>`<span class="pill ${kind}">${esc(s)}</span>`, btn=(s,f,cls='')=>`<button class="btn ${cls}" onclick="${f}">${s}</button>`, stat=(l,v,em=false)=>`<div class="stat ${em?'em':''}"><div class="label">${l}</div><strong>${v}</strong></div>`, row=(l,v)=>`<div class="moneyrow"><span>${l}</span><b>${v}</b></div>`, table=(heads,rows)=>`<div class="scroll"><table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${heads.length}" class="muted">No records</td></tr>`}</tbody></table></div>`, panel=(t,b)=>`<div class="panel"><h2>${t}</h2>${b}</div>`;
+function go(p){page=p;accepted=false;render()}function selectOrg(id){selected=id;accepted=false;eventChoice='';refundLot='';qty=Math.max(1,shortage());render()}function notify(t){document.querySelector('#toast').textContent=t;clearTimeout(notify.t);notify.t=setTimeout(()=>document.querySelector('#toast').textContent='',4500)}function topup(){qty=Math.max(1,shortage());go('purchase')}function heading(t,sub,a=''){return `<div class="crumb">Finance / ${esc(o().name)} / ${page}</div><div class="titleline"><div><h1>${t}</h1><div class="muted">${sub}</div></div>${a}</div>`}function stats(){return `<div class="stats">${stat('Available credits',fmt(available()),true)}${stat('Required within 7 days',fmt(required()))}${stat('Recommended top-up',fmt(shortage()))}${stat('Outstanding PAYG',money(due()))}</div>`}
+function warning(){return shortage()?`<div class="notice"><b>Credit coverage warning · ${fmt(shortage())} credits short</b><br>Ticket sales remain open. Once prepaid credits run out, uncovered tickets are billed at your agreed PAYG rate. Reminders sent: ${o().reminders}/3.</div>`:`<div class="notice good">Seven-day prepaid credit coverage is sufficient. Ticket sales remain open.</div>`}
+function eventTable(){return table(['Event','Starts in','Status','Sold','Available','Ticket sales value'],o().events.map(e=>[esc(e.name),`${Math.max(0,e.days-day)} days`,pill(e.active?'Active':'Completed',e.active?'':'gray'),fmt(e.sold),fmt(e.remaining),money(e.revenue)]))}
+function overview(){return heading('Credit management',`${esc(o().name)} · ${esc(o().country || 'GB')} (platform billing in GBP)`,btn('+ Purchase credits','topup()'))+stats()+`<div class="split"><section>${panel('Upcoming event commitments',eventTable()+warning())}${panel('Recent notifications',alertTable())}</section><section><div class="panel hero"><h2>Billing status</h2><h1 style="color:var(--mint)">${mode(o())}</h1>${row('Agreed PAYG rate',money(o().rate)+' / ticket')}${row('Automatic collection',o().consent?'Authorised':'Action required')}${row('Payment method',esc(o().method))}<p>Customer sales stay open, including during payment recovery.</p></div>${panel('Quick actions',`<div class="actions">${btn('Manage billing',"go('billing')")}${btn('Request refund',"go('refund')",'alt')}</div>`)}</section></div>`}
+function quote(){const t=tiers.find(t=>qty>=t[0]&&qty<=t[1]);if(!Number.isSafeInteger(qty)||!t||qty>1000000)return null;const net=qty*t[2],tax=vat?Math.round(net*.2):0;return {rate:t[2],net,tax,total:net+tax}}
+function purchase(){const q=quote();return heading('Purchase prepaid credits','Prices and consent are specific to '+esc(o().name))+stats()+`<div class="split"><section>${panel('1. Select credits',`<div class="field"><label>Credit quantity</label><input type="number" min="1" max="1000000" value="${qty}" onchange="qty=Number(this.value);render()"></div><div class="chips">${[Math.max(1,shortage()),500,1000,2500,5000].map(n=>`<button onclick="qty=${n};render()">${fmt(n)}</button>`).join('')}</div>${table(['Quantity','Price / credit'],tiers.map(t=>[`${fmt(t[0])} – ${t[1]===Infinity?'Unlimited':fmt(t[1])}`,money(t[2])]))}`)}${panel('2. Automatic PAYG agreement',`<p>${esc(terms)}</p><p><b>Your agreed rate:</b> ${money(o().rate)} per eligible ticket, excluding applicable VAT. <b>Terms:</b> PAYG-UK-2026-01 (demo).</p><p>Collection: daily consolidated invoice; failed charges require payment recovery. Saved bank debit mandates may have different notice periods.</p><label style="display:flex;align-items:flex-start;gap:10px"><input style="width:auto" type="checkbox" ${accepted?'checked':''} onchange="accepted=this.checked;render()">I have read and accept the PAYG terms and authorise future payments on behalf of ${esc(o().name)}.</label><p class="muted">${esc(o().method)} · payment setup is simulated in this prototype.</p>`)}</section><section>${panel('3. Order summary',q?row('Credits',fmt(qty))+row('Unit rate',money(q.rate))+row('Net',money(q.net))+row('VAT',money(q.tax))+row('Total payable',`<span class="total">${money(q.total)}</span>`)+row('New balance',fmt(available()+qty))+`<button class="btn full" ${accepted?'':'disabled'} onclick="buy()">Simulate authorisation & payment</button><p class="muted">No live charge. Actual credits are granted only on verified payment.</p>`:'<p>Enter a valid quantity.</p>')}</section></div>`}
+function buy(){const q=quote();if(!q||!accepted)return;const x=o();x.consent=true;if(x.method==='Not authorised')x.method='Visa •••• 4242 (demo)';x.lots.push({id:'P'+Date.now(),q:qty,used:0,held:0,refunded:0,net:q.net,vat:q.tax});x.alerts.unshift({day,kind:'Purchase',text:`${qty} credits purchased; PAYG terms accepted.`});if(!shortage()){x.episode=false;x.reminders=0;}go('overview');notify('Simulated payment confirmed; credits added to '+x.name)}
+function events(){return heading('Event credit coverage','All events belong to '+esc(o().name),btn('Top up','topup()'))+stats()+panel('Event commitments',eventTable()+warning())+panel('Test ticket issuance',`<div class="split"><div><label>Active event</label><select onchange="eventChoice=this.value">${o().events.filter(e=>e.active).map(e=>`<option value="${e.id}" ${e.id===eventChoice?'selected':''}>${esc(e.name)}</option>`).join('')}</select></div><div><label>Tickets to issue</label><input type="number" min="1" value="${issueQty}" onchange="issueQty=Number(this.value)"></div></div><div class="actions" style="margin-top:12px">${btn('Issue tickets (simulate)','issue()')}${btn('Complete selected event','completeEvent()','alt')}</div><p class="muted">Try issuing more tickets than available credits. Only remaining uncovered tickets incur PAYG; inventory limits still apply.</p>`)}
+function currentEvent(){return o().events.find(e=>e.active&&e.id===eventChoice)||o().events.find(e=>e.active)}function issue(){let x=o(),e=currentEvent(),n=issueQty;if(!e||!Number.isSafeInteger(n)||n<1||n>e.remaining)return notify('Invalid quantity or insufficient event inventory');let left=n,pre=0;for(const l of x.lots){let take=Math.min(left,availLot(l));l.used+=take;left-=take;pre+=take;if(!left)break}if(pre)x.usage.unshift({kind:'Prepaid',event:e.name,q:pre,net:0,vat:0});if(left){let net=left*x.rate,tax=vat?Math.round(net*.2):0;x.usage.unshift({kind:'PAYG',event:e.name,q:left,net,vat:tax,invoice:null,authorised:x.consent});if(!x.usage.slice(1).some(u=>u.kind==='PAYG')||pre)x.alerts.unshift({day,kind:'PAYG transition',text:`${left} tickets switched to PAYG. ${x.consent?'Collection authorised.':'Authorisation missing: finance review.'}`})}e.remaining-=n;e.sold+=n;e.revenue+=n*2500;render();notify(`${n} tickets issued: ${pre} prepaid, ${left} PAYG.`)}function completeEvent(){let e=currentEvent();if(e){e.active=false;eventChoice='';render();notify('Event completed in demo')}}
+function alertTable(){return table(['Day','Type','Message'],o().alerts.map(a=>[`Day ${a.day+1}`,esc(a.kind),esc(a.text)]))}
+function daily(){for(let x of orgs){if(shortage(x)){if(!x.episode){x.episode=true;x.reminders=0}if(x.lastReminder!==day&&x.reminders<3){x.reminders++;x.lastReminder=day;x.alerts.unshift({day,kind:['','Initial warning','Reminder','Final reminder'][x.reminders],text:`${shortage(x)} credits short. Sales continue; PAYG applies at exhaustion.`})}}else{x.episode=false;x.reminders=0}}render();notify('Daily check complete for all active organiser accounts')}function nextDay(){day++;daily()}
+function billing(){return heading('PAYG & payment methods','Organiser billing only · never added unexpectedly to customer checkout')+stats()+`<div class="split"><section>${panel('Your agreement',row('Current billing mode',mode(o()))+row('Agreed PAYG rate',money(o().rate))+row('Consent',o().consent?'Accepted':'Not authorised')+row('Terms version','PAYG-UK-2026-01')+row('Collection cycle','Daily consolidated')+`<p>${esc(terms)}</p>`)}${panel('Payment method',row('Saved method',esc(o().method))+`<div class="actions">${btn('Simulate mandate setup','setup()')}${btn('Withdraw authorisation','withdraw()','alt')}</div><p class="muted">Withdrawing authorisation stops future automatic collection, not ticket sales or existing contractual debt.</p>`)}</section><section>${panel('PAYG statement',row('Outstanding',money(due()))+`<div class="actions">${btn('Create daily invoice','invoice()')}${btn('Simulate collection','collect(false)','alt')}</div>`+invoiceTable())}</section></div>`}function setup(){let x=o();if(!confirm('Simulate explicit acceptance of PAYG-UK-2026-01 and saved payment setup?'))return;x.consent=true;x.method='Visa •••• 4242 (demo)';render()}function withdraw(){o().consent=false;render();notify('Automatic collection disabled; sales remain open')}
+function invoice(){let x=o(),u=x.usage.filter(u=>u.kind==='PAYG'&&!u.invoice);if(!u.length)return notify('No unbilled PAYG charges');let i={id:'INV-'+Date.now(),total:u.reduce((n,z)=>n+z.net+z.vat,0),status:x.consent&&u.every(z=>z.authorised)?'Due':'Review: no mandate'};u.forEach(z=>z.invoice=i.id);x.invoices.unshift(i);render();notify('Daily invoice created')}
+function collect(fail){let x=o(),i=x.invoices.find(i=>i.status!=='Paid');if(!i)return notify('No unpaid invoice');if(!x.consent||i.status==='Review: no mandate'){i.status='Review: no mandate';render();return notify('Automatic collection blocked, ticket sales unaffected')}i.status=fail?'Payment failed':'Paid';x.alerts.unshift({day,kind:'Payment',text:i.id+' '+i.status});render();notify(i.status)}function invoiceTable(){return table(['Invoice','Amount','Status'],o().invoices.map(i=>[esc(i.id),money(i.total),pill(i.status,i.status==='Paid'?'':'amber')]))}
+function history(){return heading('Transaction history','Your purchases, ticket billing, invoices and refunds')+panel('Credit purchase lots',table(['Purchase','Bought','Used','Held','Refunded','Available','Gross'],o().lots.map(l=>[esc(l.id),l.q,l.used,l.held,l.refunded,availLot(l),money(l.net+l.vat)])))+panel('Ticket billing',table(['Event','Method','Quantity','Net','VAT','Invoice'],o().usage.map(u=>[esc(u.event),pill(u.kind,u.kind==='PAYG'?'amber':''),u.q,money(u.net),money(u.vat),esc(u.invoice||'—')])) )+panel('Invoices',invoiceTable())+panel('Refund history',refundTable())}
+function refundTable(admin=false){return table(['Request','Purchase','Credits','Amount','Status',...(admin?['Action']:[])],o().refunds.map(r=>[esc(r.id),esc(r.lot),r.q,money(r.amount),pill(r.status),...(admin?[r.status==='Requested'?btn('Approve',`finish('${r.id}',true)`,'small')+' '+btn('Reject',`finish('${r.id}',false)`,'small alt'):'—']:[])]))}
+function refund(){let x=o();if(!x.lots.some(l=>l.id===refundLot))refundLot=x.lots[0]?.id;let l=x.lots.find(l=>l.id===refundLot);let max=l?availLot(l):0;return heading('Request unused credit refund','Original purchase value · active event validation')+stats()+panel('Eligibility',active()?`<div class="notice">${active()} active event(s). Refund requests are blocked until all events are closed.</div>`:`<div class="notice good">No active events. Unused credits may be requested for refund.</div>`)+panel('Refund request',`<label>Original purchase</label><select onchange="refundLot=this.value;refundQty=1;render()">${x.lots.map(l=>`<option value="${l.id}" ${l.id===refundLot?'selected':''}>${l.id} · ${availLot(l)} available</option>`).join('')}</select><div class="field"><label>Credits to refund (maximum ${max})</label><input type="number" min="1" max="${max}" value="${refundQty}" onchange="refundQty=Number(this.value);render()"></div>${row('Estimated refund',money(l&&refundQty>0&&refundQty<=max?refundValue(l,refundQty):0))}<button class="btn" ${active()||!Number.isSafeInteger(refundQty)||refundQty<1||refundQty>max||l?.held?'disabled':''} onclick="requestRefund()">Submit refund request</button>`)+panel('My requests',refundTable())}
+function refundValue(l,q){return [l.net,l.vat].reduce((n,v)=>n+Math.round(v*(l.refunded+q)/l.q)-Math.round(v*l.refunded/l.q),0)}function requestRefund(){let x=o(),l=x.lots.find(l=>l.id===refundLot);if(active()||!l||l.held||refundQty<1||!Number.isSafeInteger(refundQty)||refundQty>availLot(l))return;let r={id:'R'+Date.now(),lot:l.id,q:refundQty,amount:refundValue(l,refundQty),status:'Requested'};l.held+=r.q;x.refunds.unshift(r);render();notify('Refund requested; credits held')}function finish(id,approve){let x=o(),r=x.refunds.find(r=>r.id===id),l=x.lots.find(l=>l.id===r?.lot);if(!r||r.status!=='Requested'||(approve&&active()))return notify('Refund not eligible');l.held-=r.q;if(approve)l.refunded+=r.q;r.status=approve?'Refunded (demo)':'Rejected';render()}
+function admin(){let x=o();return heading('Roxsel administration','Select an active organiser to view their complete operational and financial position',btn('Run daily check','daily()'))+panel('Organiser directory',`<div class="split"><div><label>Active organiser</label><select onchange="selectOrg(this.value)">${orgs.map(a=>`<option value="${a.id}" ${a.id===selected?'selected':''}>${esc(a.name)} · ${a.id}</option>`).join('')}</select></div><div>${row('Finance contact',esc(x.email))}${row('Account status','Active')}</div></div>`)+stats()+`<div class="stats">${stat('Active events',active())}${stat('Tickets sold',fmt(x.events.reduce((n,e)=>n+e.sold,0)))}${stat('Gross ticket sales',money(x.events.reduce((n,e)=>n+e.revenue,0)))}${stat('Credit purchases',money(x.lots.reduce((n,l)=>n+l.net+l.vat,0)))}</div>`+`<div class="split"><section>${panel('Selected organiser · events',eventTable())}${panel('Credit and payment status',row('Mode',mode(x))+row('Agreed PAYG',money(x.rate))+row('Mandate',x.consent?'Authorised':'Missing / withdrawn')+row('Payment method',esc(x.method))+warning())}</section><section>${panel('Finance at a glance',row('PAYG outstanding',money(due()))+row('PAYG paid',money(x.invoices.filter(i=>i.status==='Paid').reduce((n,i)=>n+i.total,0)))+row('Refund requests',x.refunds.filter(r=>r.status==='Requested').length)+row('Refunded',money(x.refunds.filter(r=>r.status==='Refunded (demo)').reduce((n,r)=>n+r.amount,0)))+`<div class="actions">${btn('Create invoice','invoice()')}${btn('Simulate decline','collect(true)','alt')}</div>`+invoiceTable())}${panel('Other event finance · demo snapshot',row('Customer refunds',money(x.finance.refunds))+row('Payment processing + printed tickets',money(x.finance.processing+x.finance.printed))+row('Reserved seating fees',money(x.finance.seating))+row('Settlements paid',money(x.finance.paid))+row('Settlements pending',money(x.finance.pending))+'<p class="muted">Illustrative core finance snapshot; not a live reconciliation.</p>')}${panel('Roxsel finance configuration',`<label>Demo VAT setting (global)</label><select onchange="vat=this.value==='yes';render()"><option value="no" ${!vat?'selected':''}>Not registered</option><option value="yes" ${vat?'selected':''}>20% VAT</option></select><p class="muted">Actual VAT depends on seller, jurisdiction and effective tax policy.</p>`)}</section></div>`+panel('Refund approvals',refundTable(true))+panel('Alerts & reminders',alertTable())+panel('All active organisers',table(['Organiser','Credits','Shortage','Billing mode','PAYG due'],orgs.map(a=>[`<button class="btn alt small" onclick="selectOrg('${a.id}')">${esc(a.name)}</button>`,fmt(available(a)),fmt(shortage(a)),mode(a),money(due(a))])))+`<div class="actions">${btn('Advance demo one day','nextDay()','alt')}${btn('View selected organiser portal',"go('overview')",'alt')}</div>`}
+function render(){document.querySelector('#nav').innerHTML=pages.map(p=>`<button class="${p[0]===page?'active':''}" onclick="go('${p[0]}')"><span>${p[1]}</span>${p[2]}</button>`).join('');document.querySelector('#headerRole').textContent=page==='admin'?'Roxsel admin · demo':o().name+' · organiser portal';document.querySelector('#main').innerHTML=({overview,purchase,events,billing,history,refund,admin}[page])()+`<footer>Prepaid credits &amp; PAYG billing synced with your Roxsel Studio workspace · Billing day ${day+1}</footer>`}
+resetDemo();
+</script><script id="rx-pp-store-sync">(function(){
+    var WALLET_KEY='roxsel_prepaid_wallet_v5';
+    function readLiveState(){
+      try{
+        var ps=window.parent&&window.parent!==window&&window.parent.RoxselStore;
+        if(ps&&ps.getState)return ps.getState();
+      }catch(e){}
+      try{
+        var raw=localStorage.getItem('roxsel_db_v4_sig');
+        if(raw)return JSON.parse(raw);
+      }catch(e){}
+      return null;
+    }
+    function persistWallet(){
+      try{
+        if(typeof orgs==='undefined'||!orgs[0])return;
+        var w={slug:orgs[0]._rxSlug||'default',lots:orgs[0].lots,usage:orgs[0].usage,refunds:orgs[0].refunds,alerts:orgs[0].alerts,invoices:orgs[0].invoices,consent:orgs[0].consent,method:orgs[0].method,reminders:orgs[0].reminders,episode:orgs[0].episode,day:typeof day==='number'?day:0};
+        localStorage.setItem(WALLET_KEY,JSON.stringify(w));
+      }catch(e){}
+    }
+    window.resetPrepaidWallet=function(){
+      try{localStorage.removeItem(WALLET_KEY);}catch(e){}
+      if(typeof resetDemo==='function')resetDemo();
+      hydrateFromStore();
+      if(typeof render==='function')render();
+    };
+    function hydrateFromStore(){
+      try{
+        var st=readLiveState();
+        if(!st||typeof orgs==='undefined'||!orgs[0])return;
+        var bo=st.boxOffice||{};
+        var sess=(st.sessions&&st.sessions.organiser)||{};
+        var pc=st.pricingConfig||{};
+        var slug=bo.slug||'default';
+        orgs[0]._rxSlug=slug;
+        orgs[0].name=bo.name||orgs[0].name;
+        orgs[0].country=bo.country||'GB';
+        orgs[0].currency=bo.currency||'GBP';
+        orgs[0].email=sess.email||bo.contactEmail||orgs[0].email;
+        var basePayg=(typeof pc.paygTicketFee==='number')?pc.paygTicketFee:0.45;
+        var discPct=st.charityApproved?Number(pc.charityDiscountPct||30):0;
+        orgs[0].rate=Math.round(basePayg*(1-discPct/100)*100);
+        if(typeof pc.prepaidFrom==='number'&&typeof tiers!=='undefined'&&tiers.length){
+          tiers[tiers.length-1][2]=Math.round(pc.prepaidFrom*100);
+        }
+        if(Array.isArray(st.events)&&st.events.length){
+          var now=Date.now();
+          orgs[0].events=st.events.map(function(ev,i){
+            var cap=Math.max(0,Number(ev.capacity||0));
+            var sld=Math.max(0,Number(ev.sold||0));
+            var rem=Math.max(0,cap-sld);
+            var price=ev.isFree?0:Number(ev.priceFrom||0);
+            var d=14;
+            if(ev.iso){
+              var ms=new Date(ev.iso).getTime();
+              if(!isNaN(ms))d=Math.max(0,Math.round((ms-now)/86400000));
+            }
+            return{
+              id:ev.slug||('EV-'+i),
+              name:ev.title||ev.slug||'Untitled Event',
+              days:d,
+              remaining:rem,
+              sold:sld,
+              revenue:Math.round(sld*price*100),
+              active:ev.status!=='incomplete'&&ev.status!=='completed'
+            };
+          });
+        }
+        try{
+          var savedRaw=localStorage.getItem(WALLET_KEY);
+          if(savedRaw){
+            var w=JSON.parse(savedRaw);
+            if(w&&w.slug===slug){
+              if(Array.isArray(w.lots))orgs[0].lots=w.lots;
+              if(Array.isArray(w.usage))orgs[0].usage=w.usage;
+              if(Array.isArray(w.refunds))orgs[0].refunds=w.refunds;
+              if(Array.isArray(w.alerts))orgs[0].alerts=w.alerts;
+              if(Array.isArray(w.invoices))orgs[0].invoices=w.invoices;
+              if(typeof w.consent==='boolean')orgs[0].consent=w.consent;
+              if(w.method)orgs[0].method=w.method;
+              if(typeof w.reminders==='number')orgs[0].reminders=w.reminders;
+              if(typeof w.episode==='boolean')orgs[0].episode=w.episode;
+              if(typeof w.day==='number'&&typeof day!=='undefined')day=w.day;
+            }
+          }
+        }catch(e){}
+        if(typeof shortage==='function'&&typeof qty!=='undefined')qty=Math.max(1,shortage());
+      }catch(e){}
+    }
+    try{
+      var q=new URLSearchParams(location.search);
+      var r=q.get('role');
+      hydrateFromStore();
+      ['buy','issue','completeEvent','setup','withdraw','invoice','collect','requestRefund','finish','daily','nextDay'].forEach(function(fn){
+        if(typeof window[fn]==='function'){
+          var orig=window[fn];
+          window[fn]=function(){var res=orig.apply(this,arguments);persistWallet();return res;};
+        }
+      });
+      if(r==='organiser'){
+        var idx=pages.findIndex(function(p){return p[0]==='admin';});
+        if(idx>=0)pages.splice(idx,1);
+        render();
+      }else if(r==='admin'){
+        page='admin';
+        render();
+      }else{
+        render();
+      }
+      window.addEventListener('storage',function(ev){
+        if(!ev||!ev.key||ev.key==='roxsel_db_v4_sig'||ev.key===WALLET_KEY){
+          hydrateFromStore();
+          if(typeof render==='function')render();
+        }
+      });
+    }catch(e){}
+  })();</script></body></html>

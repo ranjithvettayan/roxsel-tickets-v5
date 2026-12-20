@@ -1,0 +1,35 @@
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/seatlayer/maps"
+  to = "/.netlify/functions/seatlayer-maps"
+  status = 200
+
+[[redirects]]
+  from = "/api/seatlayer/events/clone-map"
+  to = "/.netlify/functions/seatlayer-clone-map"
+  status = 200
+
+[[redirects]]
+  from = "/api/seatlayer/buyer-access"
+  to = "/.netlify/functions/seatlayer-buyer-access"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(self), microphone=(), geolocation=()"
+    Content-Security-Policy = "default-src 'self' data: blob: https://cdn.seatlayer.io https://api.seatlayer.io; script-src 'self' 'unsafe-inline' https://cdn.seatlayer.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://api.seatlayer.io https://cdn.seatlayer.io; frame-src 'self' https://cdn.seatlayer.io https://www.openstreetmap.org https://maps.google.com;"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

@@ -1,0 +1,837 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roxsel Tickets | Ticket configuration prototype</title><style>
+:root{--nav:#111c2e;--nav2:#192a40;--ink:#17263a;--muted:#64748b;--line:#e3e8ef;--paper:#f4f6f9;--white:#fff;--accent:#126e69;--accent2:#e6f3f0;--gold:#e7bb75;--red:#b43c48;--shadow:0 3px 12px #10223c08}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #82c9c5;outline-offset:2px}button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:9px 14px;font-weight:600}button:hover{background:#f1f6f6}button.primary{background:var(--accent);border-color:var(--accent);color:white}button.primary:hover{background:#0d5955}button.danger{color:var(--red)}button.small{font-size:12px;padding:6px 10px}button:disabled{opacity:.5;cursor:not-allowed}.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}.side{background:var(--nav);color:#d4dce7;padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto}.brand{display:flex;align-items:center;gap:10px;margin:0 8px 26px}.mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid #e7bb75;border-radius:11px;color:var(--gold);font-weight:850;font-size:25px;font-style:italic}.brand strong{color:white;font-size:19px;letter-spacing:-.6px}.brand small{display:block;font-size:10px;letter-spacing:1.4px;color:#a9b7cb}.org{border:1px solid #344156;border-radius:8px;padding:12px;margin:0 3px 20px;background:#19273a}.org b{display:block;color:#fff;font-size:13px}.org span{font-size:11px;color:#adbbce}.sectionlabel{font-size:10px;color:#8da0b8;letter-spacing:1.1px;font-weight:700;margin:20px 9px 8px}.navitem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;color:#d2dcea;padding:10px 11px;font-size:13px;font-weight:500;margin:2px 0;border-radius:7px}.navitem:hover{background:#22354c}.navitem.active{background:#234b4d;color:#fff;box-shadow:inset 3px 0 #74d0bf}.navitem .num{font-size:10px;color:#96a7bd;font-weight:700;min-width:19px}.navitem.active .num{color:#9be1d1}.sidefoot{font-size:11px;color:#92a5bf;margin:25px 10px}.main{min-width:0}.top{height:65px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;gap:12px}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--ink)}.profile{display:flex;align-items:center;gap:10px;font-size:12px}.avatar{border-radius:50%;width:32px;height:32px;display:grid;place-items:center;background:#e8efef;color:var(--accent);font-weight:700}.eventbar{background:#fff;padding:16px 28px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px}.eventbar h2{font-size:19px;margin:0 0 4px;font-weight:700;letter-spacing:-.45px}.eventbar p{margin:0;font-size:12px;color:var(--muted)}.pill{font-size:11px;display:inline-flex;align-items:center;border-radius:20px;padding:4px 9px;font-weight:600;background:#eaf0f6;color:#4f627a;white-space:nowrap}.pill.green{background:#e0f2e9;color:#16734f}.pill.gold{background:#fbefdc;color:#986019}.pill.off{background:#eef0f3;color:#667085}.content{max-width:1500px;margin:auto;padding:24px 28px 40px}.headline{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:20px}.eyebrow{font-size:10px;letter-spacing:1.6px;color:var(--accent);font-weight:800;text-transform:uppercase;margin-bottom:5px}.headline h1{font-size:27px;letter-spacing:-.85px;line-height:1.15;margin:0 0 7px}.headline p,.muted{color:var(--muted);margin:0;font-size:13px}.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.panel{background:white;border:1px solid var(--line);border-radius:11px;box-shadow:var(--shadow);padding:18px;margin-bottom:16px;min-width:0}.panel h3{font-size:15px;margin:0 0 3px}.paneltop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.paneltop p{margin:3px 0 0;font-size:12px;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.metric{border:1px solid var(--line);border-radius:10px;background:white;padding:15px 17px}.metric span{font-size:12px;color:var(--muted)}.metric strong{display:block;font-size:25px;letter-spacing:-.6px;margin:5px 0 2px}.metric small{font-size:11px;color:var(--muted)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}th{text-align:left;background:#f6f8fa;padding:11px 12px;font-size:11px;color:#596b80;font-weight:700;border-bottom:1px solid var(--line)}td{padding:12px;border-bottom:1px solid #edf0f4;vertical-align:middle}tr:last-child td{border-bottom:0}td strong{font-size:13px}td small{display:block;font-size:11px;color:var(--muted);margin-top:3px}.right{text-align:right}.tag{display:inline-block;font-size:11px;border:1px solid #dce4eb;color:#526478;border-radius:5px;padding:3px 7px;margin:2px 3px 2px 0}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.module{border:1px solid var(--line);border-radius:9px;padding:14px;display:flex;flex-direction:column;gap:8px;min-height:157px}.module .icon{background:#e8f3f1;color:var(--accent);border-radius:8px;padding:7px 9px;font-weight:800;font-size:11px;display:inline-block;align-self:flex-start}.module h4{margin:0;font-size:14px}.module p{font-size:12px;color:var(--muted);margin:0;flex:1}.module .bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:3px}.switch{display:flex;gap:7px;align-items:center;font-size:12px;color:var(--muted);cursor:pointer}.switch input{appearance:none;width:32px;height:18px;border-radius:15px;background:#c6cfd9;position:relative;cursor:pointer;margin:0;flex:none}.switch input:checked{background:var(--accent)}.switch input:after{content:'';position:absolute;width:12px;height:12px;left:3px;top:3px;border-radius:50%;background:white;transition:transform .15s}.switch input:checked:after{transform:translateX(14px)}.hint{border:1px solid #d9e9e7;background:#f0f8f6;color:#245c59;padding:12px 15px;border-radius:8px;font-size:12px;margin:0 0 15px}.twocol{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:15px}.stack{display:flex;flex-direction:column;gap:12px}.optioncard{border:1px solid var(--line);border-radius:9px;padding:14px}.optioncard h4{margin:0 0 3px;font-size:14px}.optioncard .meta{color:var(--muted);font-size:12px;margin:5px 0 10px}.optionrow{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #edf0f4;padding:8px 0;font-size:13px}.optionrow:last-child{padding-bottom:0}.subtle{font-size:11px;color:var(--muted)}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #cbd5e1;border-radius:8px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}.field label,.field>span{font-size:12px;font-weight:650;color:#3d5067}.field input,.field select,.field textarea,.filters select,.filters input{width:100%;border:1px solid #d5dfe8;border-radius:6px;padding:9px 10px;background:white;color:var(--ink)}.field textarea{min-height:76px;resize:vertical}.field small{color:var(--muted);font-size:11px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}.checks{display:flex;flex-wrap:wrap;gap:10px 18px;margin:5px 0 12px}.checks label,.checkline{font-size:13px;display:flex;align-items:center;gap:7px}.checks input,.checkline input{accent-color:var(--accent)}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.tabs button.active{background:var(--accent2);border-color:#b7dcd5;color:var(--accent)}.filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:15px}.filters>*{max-width:230px}.previewhead{background:linear-gradient(120deg,#172b40,#244c50);border-radius:9px;color:white;padding:20px;margin-bottom:16px}.previewhead small{color:#c8dadc;letter-spacing:1px}.previewhead h2{margin:4px 0;font-size:22px;letter-spacing:-.4px}.previewhead p{margin:0;color:#d7e5e8;font-size:12px}.receiptrow{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #edf0f4;padding:9px 0}.receiptrow:last-child{border:0}.receiptrow.total{font-size:20px;font-weight:700}.summary{position:sticky;top:16px;align-self:start}.bar{height:7px;border-radius:10px;background:#e9eef1;overflow:hidden;margin:5px 0 12px}.bar i{display:block;background:#368c81;height:100%;border-radius:10px}.progress{font-size:11px;color:var(--muted)}.toast{position:fixed;bottom:20px;right:22px;background:#142b37;color:white;border-radius:8px;box-shadow:0 5px 24px #0003;padding:12px 18px;z-index:10;max-width:85vw;display:none}.toast.show{display:block}.modal{border:0;border-radius:13px;padding:0;max-width:650px;width:calc(100% - 30px);max-height:90vh;color:var(--ink);box-shadow:0 20px 80px #0004}.modal::backdrop{background:#0f1c2f88}.modalhead{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.modalhead h2{margin:0;font-size:19px}.modalbody{padding:18px 22px}.modalfoot{display:flex;justify-content:space-between;padding:14px 22px;border-top:1px solid var(--line);gap:10px}.modalfoot .actions{margin-left:auto}.mobilemenu{display:none}.footnote{font-size:11px;color:var(--muted);margin-top:20px}.requestnote{white-space:normal;max-width:300px}.mini{font-size:11px}.divider{border-top:1px solid var(--line);margin:14px 0}.inline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.previewform .field{margin-bottom:14px}.previewform .checks{flex-direction:column;gap:8px}.previewform .checks label{border:1px solid var(--line);border-radius:6px;padding:8px 10px}.previewform .checks label:has(input:checked){background:var(--accent2);border-color:#b6dcd6}.error{color:var(--red);font-size:12px;margin:7px 0}.hidden{display:none!important}@media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:repeat(2,1fr)}.twocol{grid-template-columns:1fr}.summary{position:static}}@media(max-width:760px){.app{grid-template-columns:1fr}.side{display:none;position:fixed;left:0;top:0;width:235px;z-index:8}.side.open{display:block}.mobilemenu{display:inline-block}.top{padding:0 12px}.eventbar{padding:12px 15px;align-items:flex-start}.content{padding:18px 12px}.headline{flex-direction:column}.cards{grid-template-columns:1fr 1fr}.profile span{display:none}.formgrid{grid-template-columns:1fr}.eventbar h2{font-size:16px}.eventbar .actions button{font-size:11px;padding:7px}.panel{padding:13px}.headline h1{font-size:24px}}@media(max-width:460px){.cards{grid-template-columns:1fr}.metrics{gap:7px}.metric{padding:12px}.metric strong{font-size:21px}.eventbar{flex-wrap:wrap}.crumb{font-size:11px}}
+.option-dropdown{border:1px solid var(--line);border-radius:8px;background:#fff}.option-dropdown summary{list-style:none;display:flex;justify-content:space-between;gap:10px;cursor:pointer;padding:10px 12px}.option-dropdown summary::-webkit-details-marker{display:none}.dropdown-choices{padding:8px 12px;border-top:1px solid var(--line);display:grid!important;gap:8px}.selection-cards{display:grid;gap:8px;margin:10px 0}.selection-card{border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0;background:#fafbfd}.selection-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}.selection-head b{margin-right:auto}.selection-row{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:4px 0}.selection-row b{text-align:right;font-weight:600}.unselected{color:#94621a;font-size:12px}.selection-complete{color:var(--accent);font-size:12px}.seatgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(42px,1fr));gap:6px;margin:9px 0 15px}.seatbtn{padding:7px 3px!important;min-width:0;font-size:11px}.seatbtn.chosen{background:#126b70;color:white;border-color:#126b70}.seatbtn.unavailable{background:#e5e8ed;color:#8591a1;text-decoration:line-through;cursor:not-allowed}.seatbtn.blocked{background:#f6e5d2;color:#92632f}.seatstage{text-align:center;padding:7px;background:#263b53;color:white;border-radius:6px;letter-spacing:2px;font-size:10px;margin:8px 0 12px}.area-card{border:1px solid var(--line);border-radius:9px;padding:13px;margin:9px 0}.table-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}.table-layout .area-card{margin:0}.seatlegend{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:#607088}.seatlegend i{display:inline-block;width:10px;height:10px;border:1px solid #aab5c2;border-radius:3px;margin-right:4px}.seatlegend .sel{background:#126b70}.seatlegend .off{background:#e5e8ed}.seatlegend .blk{background:#f6e5d2}.seat-scroll{max-height:350px;overflow:auto;padding:3px}.inventory-bar{height:8px;background:#e7ecf1;border-radius:5px;overflow:hidden;margin:8px 0}.inventory-bar i{display:block;height:100%;background:#237c7b}.smallnote{font-size:11px;color:#68768b}.assign-grid{display:grid;gap:8px}.assign-grid label{display:flex;align-items:center;gap:8px}.navitem .num{min-width:26px}</style><style id="rx-tc-settings-parity">
+    html,body{background:transparent!important;max-width:100%!important;overflow-x:clip!important;}
+    #content .tablewrap{width:100%!important;max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important;}
+    @media(max-width:640px){#content .filters>*{max-width:100%!important;flex:1 1 160px!important;}.eventbar{padding:14px!important;}#content section.panel{padding:16px 14px!important;}}
+    .org,.sidefoot{display:none!important;}
+    .app{display:grid!important;grid-template-columns:248px minmax(0,1fr)!important;gap:22px!important;align-items:start!important;min-height:0!important;background:transparent!important;}
+    @media(min-width:1520px){.app{grid-template-columns:268px minmax(0,1fr)!important;gap:26px!important;}}
+    @media(max-width:920px){.app{grid-template-columns:1fr!important;gap:14px!important;}}
+    aside.side{position:static!important;height:auto!important;overflow:visible!important;background:var(--rx-embed-dark,#082f35)!important;color:#d6e4e0!important;border:1px solid rgba(255,255,255,0.14)!important;border-radius:9px!important;padding:14px 10px!important;}
+    html[data-theme="petrol"] aside.side,html:not([data-theme]) aside.side{border-color:#285b5e!important;}
+    html:not([data-rx-native-surface])[data-surface="dark"] aside.side{background:#141f2b!important;border:1px solid #253647!important;border-right:1px solid #253647!important;}
+    .sectionlabel{font-size:10px!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:1.2px!important;color:rgba(255,255,255,0.66)!important;padding:2px 10px 6px!important;margin:0!important;}
+    html[data-theme="petrol"] .sectionlabel,html:not([data-theme]) .sectionlabel{color:#9fc2bc!important;}
+    #nav{display:flex!important;flex-direction:column!important;gap:3px!important;}
+    html aside.side #nav button.navitem{display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;padding:8px 11px!important;border-radius:5px!important;font-size:13px!important;font-weight:500!important;line-height:1.35!important;color:#d6e4e0!important;background:transparent!important;border:0!important;margin:0!important;box-shadow:none!important;}
+    html aside.side #nav button.navitem .num{font-size:10px!important;font-weight:700!important;min-width:22px!important;color:inherit!important;opacity:0.68!important;}
+    html:not([data-rx-native-surface]) aside.side #nav button.navitem:hover{background:var(--rx-embed-accent,#176b65)!important;color:#ffffff!important;}
+    html:not([data-rx-native-surface]) aside.side #nav button.navitem.active{background:var(--rx-embed-mint,#b8f2da)!important;color:#082f35!important;font-weight:700!important;box-shadow:none!important;}
+    html:not([data-rx-native-surface])[data-theme]:not([data-theme="petrol"]) aside.side #nav button.navitem.active{background:var(--rx-embed-accent,#176b65)!important;color:#ffffff!important;}
+    html:not([data-rx-native-surface]) aside.side #nav button.navitem.active .num{opacity:0.9!important;}
+    .main{min-width:0!important;background:transparent!important;}
+    .eventbar{background:#ffffff!important;border:1px solid #dce4df!important;border-radius:9px!important;padding:18px 22px!important;margin-bottom:16px!important;flex-wrap:wrap!important;}
+    .eventbar .actions{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important;}
+    .eventbar .actions select,.eventbar .actions button,.eventbar .actions button.small{height:36px!important;min-height:36px!important;padding:0 13px!important;font-size:12.5px!important;border-radius:6px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;white-space:nowrap!important;}
+    .content{max-width:none!important;margin:0!important;padding:0!important;background:transparent!important;}
+    #content section.panel{background:#ffffff!important;border:1px solid #dce4df!important;border-radius:9px!important;padding:22px 24px!important;box-shadow:none!important;margin-bottom:16px!important;}
+    #content .paneltop{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin-bottom:14px!important;}
+    #content .filters{display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:wrap!important;margin-bottom:14px!important;}
+    #content .filters>label{display:inline-flex!important;align-items:center!important;gap:8px!important;width:auto!important;max-width:none!important;white-space:nowrap!important;font-size:13px!important;cursor:pointer!important;}
+    #content .filters input[type="checkbox"],#content .filters input[type="radio"],#content input[type="checkbox"],#content input[type="radio"]{width:16px!important;height:16px!important;min-width:16px!important;padding:0!important;margin:0!important;flex:0 0 auto!important;accent-color:var(--rx-embed-accent,#176b65)!important;cursor:pointer!important;}
+    #content label.switch{display:inline-flex!important;align-items:center!important;gap:9px!important;width:auto!important;white-space:nowrap!important;cursor:pointer!important;}
+    #content label.switch input[type="checkbox"]{appearance:none!important;-webkit-appearance:none!important;width:36px!important;height:20px!important;min-width:36px!important;border:0!important;border-radius:999px!important;padding:0!important;margin:0!important;flex:0 0 36px!important;position:relative!important;background:#c6cfd9!important;box-sizing:border-box!important;cursor:pointer!important;transition:background-color 150ms ease!important;}
+    #content label.switch input[type="checkbox"]:checked{background:var(--rx-embed-accent,#176b65)!important;}
+    #content label.switch input[type="checkbox"]::after{content:''!important;position:absolute!important;width:14px!important;height:14px!important;left:3px!important;top:3px!important;border-radius:50%!important;background:#ffffff!important;box-shadow:0 1px 2px rgba(0,0,0,0.22)!important;transform:translateX(0)!important;transition:transform 150ms ease!important;}
+    #content label.switch input[type="checkbox"]:checked::after{transform:translateX(16px)!important;}
+    html:not([data-rx-native-surface])[data-surface="dark"] #content label.switch input[type="checkbox"]{background:#334155!important;}
+    html:not([data-rx-native-surface])[data-surface="dark"] #content label.switch input[type="checkbox"]:checked{background:var(--rx-embed-accent,#176b65)!important;}
+    .metric{border-color:#dce4df!important;border-radius:9px!important;box-shadow:none!important;}
+    .headline{margin-bottom:16px!important;}
+    .headline h1{font-size:22px!important;letter-spacing:-0.03em!important;}
+    html:not([data-rx-native-surface])[data-surface="dark"] .eventbar{background:#141f2b!important;border-color:#253647!important;color:#eef4f8!important;}
+    html:not([data-rx-native-surface])[data-surface="dark"] #content section.panel{background:#141f2b!important;border:1px solid #253647!important;color:#eef4f8!important;}
+    html:not([data-rx-native-surface])[data-surface="dark"] #content .paneltop{background:transparent!important;border:0!important;box-shadow:none!important;}
+    html:not([data-rx-native-surface])[data-surface="dark"] #content .tablewrap{background:transparent!important;border:1px solid #253647!important;border-radius:8px!important;overflow-x:auto!important;}
+    html:not([data-rx-native-surface])[data-surface="dark"] #content .panel table,
+    html:not([data-rx-native-surface])[data-surface="dark"] #content .panel thead,
+    html:not([data-rx-native-surface])[data-surface="dark"] #content .panel tbody,
+    html:not([data-rx-native-surface])[data-surface="dark"] #content .panel tr{background:transparent!important;}
+    html:not([data-rx-native-surface])[data-surface="dark"] #content .panel th{background:#182534!important;color:#c7d6e2!important;border-color:#253647!important;}
+    html:not([data-rx-native-surface])[data-surface="dark"] #content .panel td{background:transparent!important;border-color:#233344!important;color:#dbe7ef!important;}
+    html:not([data-rx-native-surface])[data-surface="dark"] #content .hint{background:#141f2b!important;border:1px solid #253647!important;border-left:3px solid var(--rx-embed-accent,#176b65)!important;color:#dbe7ef!important;border-radius:8px!important;}
+    html:not([data-rx-native-surface])[data-surface="dark"] #content .metric,
+    html:not([data-rx-native-surface])[data-surface="dark"] #content .module,
+    html:not([data-rx-native-surface])[data-surface="dark"] #content .optioncard,
+    html:not([data-rx-native-surface])[data-surface="dark"] #content .option-dropdown,
+    html:not([data-rx-native-surface])[data-surface="dark"] #content .selection-card,
+    html:not([data-rx-native-surface])[data-surface="dark"] #content .area-card{background:#182534!important;border-color:#253647!important;color:#eef4f8!important;}
+    html:not([data-rx-native-surface])[data-surface="dark"] .eventbar .actions button,
+    html:not([data-rx-native-surface])[data-surface="dark"] #content .panel button:not(.primary):not(.danger),
+    html:not([data-rx-native-surface])[data-surface="dark"] #content table button:not(.primary):not(.danger),
+    html:not([data-rx-native-surface])[data-surface="dark"] #content .actions button:not(.primary):not(.danger),
+    html:not([data-rx-native-surface])[data-surface="dark"] #content .module button:not(.primary):not(.danger),
+    html:not([data-rx-native-surface])[data-surface="dark"] #content .optioncard button:not(.primary):not(.danger),
+    html:not([data-rx-native-surface])[data-surface="dark"] #content button.small:not(.primary):not(.danger){background:#182534!important;border:1px solid #31465c!important;color:#eef4f8!important;}
+    html:not([data-rx-native-surface])[data-surface="dark"] .eventbar .actions button:hover:not(:disabled),
+    html:not([data-rx-native-surface])[data-surface="dark"] #content .panel button:not(.primary):not(.danger):hover:not(:disabled),
+    html:not([data-rx-native-surface])[data-surface="dark"] #content table button:not(.primary):not(.danger):hover:not(:disabled),
+    html:not([data-rx-native-surface])[data-surface="dark"] #content .actions button:not(.primary):not(.danger):hover:not(:disabled),
+    html:not([data-rx-native-surface])[data-surface="dark"] #content button.small:not(.primary):not(.danger):hover:not(:disabled){background:#223447!important;border-color:var(--rx-embed-mint,#74d0bf)!important;color:#ffffff!important;}
+    html:not([data-rx-native-surface])[data-surface="dark"] button:disabled{opacity:0.45!important;cursor:not-allowed!important;background:#182534!important;border-color:#2c3f54!important;color:#9db0bd!important;}
+    html:not([data-rx-native-surface])[data-surface="dark"] button.primary{background:var(--rx-embed-accent,#176b65)!important;border-color:var(--rx-embed-accent,#176b65)!important;color:#ffffff!important;}
+    html:not([data-rx-native-surface])[data-surface="dark"] button.danger{background:#2d1419!important;border-color:#632530!important;color:#fca5a5!important;}
+    html:not([data-rx-native-surface])[data-surface="dark"] button.danger:hover:not(:disabled){background:#3f1c23!important;}
+    html:not([data-rx-native-surface])[data-surface="dark"] select,
+    html:not([data-rx-native-surface])[data-surface="dark"] input:not([type="checkbox"]):not([type="radio"]),
+    html:not([data-rx-native-surface])[data-surface="dark"] textarea{background:#0d151e!important;border:1px solid #2a3d50!important;color:#eef4f8!important;}
+  </style><script>(function(){try{
+    var origFetch=window.fetch;
+    if(origFetch){
+      window.fetch=function(u,opts){
+        var url=typeof u==='string'?u:(u&&u.url)||'';
+        if(url.indexOf('/api/public/pricing')>=0){return (function(){
+    var m={GB:['GBP','en-GB',2,1,'stripe-uk','Stripe – standard UK',150,20,'https://stripe.com/gb/pricing'],
+      US:['USD','en-US',2,1.28,'stripe-us','Stripe – standard US',290,30,'https://stripe.com/pricing'],
+      IE:['EUR','en-IE',2,1.17,'stripe-ie','Stripe – standard EEA',150,25,'https://stripe.com/en-ie/pricing'],
+      AU:['AUD','en-AU',2,1.95,'stripe-au','Stripe – standard AU',175,30,'https://stripe.com/en-au/pricing'],
+      CA:['CAD','en-CA',2,1.74,'stripe-ca','Stripe – standard CA',290,30,'https://stripe.com/en-ca/pricing'],
+      LK:['LKR','en-LK',0,390,'payhere-lk','Local Gateway – LK (est.)',330,0,'https://roxsel.com/pricing'],
+      IN:['INR','en-IN',0,107,'razorpay-in','Local Gateway – IN (est.)',200,0,'https://roxsel.com/pricing']};
+    var pUrl=new URL(url,location.href);
+    var c=(pUrl.searchParams.get('country')||'GB').toUpperCase();
+    var info=m[c]||m.GB;
+    var rate=info[3];
+    var cfgEl=document.getElementById('pricing-config');
+    var base=cfgEl?JSON.parse(cfgEl.textContent):{version:'UK-draft-v4',checked:'2026-12-07',payg:45,lowPriceThreshold:500,lowFee:20,seat:20,markupBps:20,vatBps:2000,tax:{platform:true,provider:false,markup:true,services:true},tiers:[[1,200,40],[201,500,35],[501,1000,30],[1001,2500,28],[2501,5000,25],[5001,9999,22],[10000,null,20]],services:[{id:'subscription',name:'Monthly subscription',pence:0},{id:'white',name:'White labelling',pence:0},{id:'domain',name:'Custom domain connection',pence:0}],estimateTicketsPerOrder:2,estimateMonths:1,printedTicketFee:10,estimateIncludesVat:false};
+    var scale=function(pence){return info[2]===0?Math.round((pence/100)*rate):Math.round(pence*rate);};
+    try{var ps=window.parent&&window.parent!==window&&window.parent.RoxselStore;var sc=ps&&ps.getPricingConfig&&ps.getPricingConfig();if(sc){if(typeof sc.paygTicketFee==='number')base.payg=Math.round(sc.paygTicketFee*100);if(typeof sc.paygSeatFee==='number')base.seat=Math.max(0,Math.round((sc.paygSeatFee-sc.paygTicketFee)*100));if(typeof sc.lowValueFee==='number')base.lowFee=Math.round(sc.lowValueFee*100);if(typeof sc.lowValueThreshold==='number')base.lowPriceThreshold=Math.round(sc.lowValueThreshold*100);if(typeof sc.printedFee==='number')base.printedTicketFee=Math.round(sc.printedFee*100);if(typeof sc.processingMarkupBps==='number')base.markupBps=Math.round(sc.processingMarkupBps);}}catch(e){}
+    var out=Object.assign({},base,{country:c,currency:info[0],locale:info[1],minorUnit:info[2],payg:scale(base.payg),lowPriceThreshold:scale(base.lowPriceThreshold),lowFee:scale(base.lowFee),seat:scale(base.seat),printedTicketFee:scale(base.printedTicketFee),tiers:base.tiers.map(function(t){return[t[0],t[1],scale(t[2])];}),services:base.services.map(function(s){return Object.assign({},s,{pence:scale(s.pence)});}),providers:[{id:info[4],name:info[5],bps:info[6],fixed:info[7],source:info[8]}]});
+    return Promise.resolve(new Response(JSON.stringify(out),{status:200,headers:{'Content-Type':'application/json'}}));
+  })();}
+        return origFetch.apply(this,arguments);
+      };
+    }
+    var q=new URLSearchParams(location.search);
+    var isEmbed=q.get('embed')==='1';
+    var isNativeSurface=document.documentElement.hasAttribute('data-rx-native-surface');
+    function syncTheme(){
+      try{
+        var pd=(window.parent&&window.parent!==window&&window.parent.document&&window.parent.document.documentElement)||null;
+        var t=(pd&&pd.getAttribute('data-theme'))||localStorage.getItem('roxsel_site_theme')||'petrol';
+        var sf=(pd&&pd.getAttribute('data-surface'))||localStorage.getItem('roxsel_site_surface')||'light';
+        document.documentElement.setAttribute('data-theme',t);
+        document.documentElement.setAttribute('data-surface',sf);
+        var map={
+          petrol:['#176b65','#ffffff','#082f35','#b8f2da'],
+          orange:['#d9481f','#ffffff','#171b24','#ffd8c9'],
+          indigo:['#4f46e5','#ffffff','#14192d','#c7d2fe'],
+          plum:['#9333ea','#ffffff','#24112b','#e9d5ff'],
+          crimson:['#be123c','#ffffff','#270e15','#fecdd3'],
+          ocean:['#0284c7','#ffffff','#0a2540','#bae6fd'],
+          gold:['#b45309','#ffffff','#1c1917','#fde68a'],
+          ignite:['#f45119','#ffffff','#0a1527','#ffac25'],
+          imperial:['#087b77','#ffffff','#14263e','#c49b56']
+        };
+        var c=map[t]||map.petrol;
+        var r=document.documentElement.style;
+        r.setProperty('--rx-embed-accent',c[0]);
+        r.setProperty('--rx-embed-accent-ink',c[1]);
+        r.setProperty('--rx-embed-dark',c[2]);
+        r.setProperty('--rx-embed-mint',c[3]);
+        r.setProperty('--accent',c[0]);
+        r.setProperty('--primary',c[0]);
+        r.setProperty('--brand',c[0]);
+        r.setProperty('--teal',c[0]);
+        r.setProperty('--mint',c[3]);
+        if(document.body&&!isNativeSurface){darkenLightSurfaces();}
+      }catch(e){}
+    }
+    function darkenLightSurfaces(){
+      try{
+        if(isNativeSurface)return;
+        var isDark=document.documentElement.getAttribute('data-surface')==='dark';
+        if(!isDark){
+          if(document.body){
+            document.body.querySelectorAll('[data-rx-darkened="1"]').forEach(function(el){
+              el.style.removeProperty('background');
+              el.style.removeProperty('border-color');
+              el.removeAttribute('data-rx-darkened');
+            });
+          }
+          return;
+        }
+        var els=document.body?document.body.querySelectorAll('div,section,article,aside,main,details,summary,table,thead,tbody,tr,th,td,ul,ol,li,header,nav,form,fieldset'):[];
+        for(var i=0;i<els.length;i++){
+          var el=els[i];
+          if(el.closest&&el.closest('.hero-art .ticket, .ticketprint, .wallet-pass'))continue;
+          var cls=(el.className&&typeof el.className==='string'?el.className:'').toLowerCase();
+          if(/btn|button|badge|tag|dot|swatch|qr|preview|ticket-card|pass-card|ticket-main|ticket-end|ticketprint|wallet-pass|step-top|step-head|step-body|step-foot|buyersteps|wizardsteps|featuretop|featurefoot|featuregrid|paneltop|panel-head|panel-body|card-head|card-body|card-foot|choicebox|loginfeatures|value-grid|metrics-grid|capgrid|portal-list|wallet-card-action|\bsteps\b|\bcards\b/.test(cls))continue;
+          var bg=getComputedStyle(el).backgroundColor;
+          var m=bg&&bg.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/);
+          if(!m)continue;
+          var a=m[4]!==undefined?parseFloat(m[4]):1;
+          if(a>0.5&&+m[1]>195&&+m[2]>195&&+m[3]>195){
+            el.style.setProperty('background','#141f2b','important');
+            el.style.setProperty('border-color','#253647','important');
+            el.setAttribute('data-rx-darkened','1');
+          }
+        }
+      }catch(e){}
+    }
+    syncTheme();
+    if(isEmbed){
+      var s=document.createElement('style');
+      s.textContent=[
+        'body>nav,header.nav,header.top,header:not(.hero),footer,footer.foot,footer.footer,.site-footer,.rx-footer,.topbar,.cta-banner,.cta-strip,section.cta,.cta#contact{display:none!important;}',
+        'html{min-height:0!important;height:auto!important;overflow-x:clip!important;max-width:100%!important;}',
+        'body{min-height:0!important;height:auto!important;display:flow-root!important;overflow-x:clip!important;padding-top:0!important;padding-bottom:0!important;margin-top:0!important;margin-bottom:0!important;max-width:100%!important;font-family:"Manrope",Inter,system-ui,-apple-system,sans-serif!important;}',
+        'h1,h2,h3,h4,p,button,input,select,textarea,a,span,div{font-family:inherit;}',
+        '#root,.app,.shell,.walletapp,.page,main{min-height:0!important;height:auto!important;}',
+        'main:last-child,section:last-of-type{margin-bottom:0!important;}',
+        '.login{margin:16px auto!important;min-height:0!important;align-items:stretch!important;padding:0!important;}',
+        '.login>div:first-child,.login .panel{justify-content:flex-start!important;align-self:stretch!important;padding-top:28px!important;}',
+        'html:not([data-rx-native-surface]) a.btn:not(.outline):not(.ghost),html:not([data-rx-native-surface]) button.primary,html:not([data-rx-native-surface]) .btn.primary,html:not([data-rx-native-surface]) a.primary,html:not([data-rx-native-surface]) .btn-primary,html:not([data-rx-native-surface]) .pill.active,html:not([data-rx-native-surface]) .tab.active,html:not([data-rx-native-surface]) .nav.active{background:var(--rx-embed-accent,#176b65)!important;color:var(--rx-embed-accent-ink,#ffffff)!important;border-color:var(--rx-embed-accent,#176b65)!important;}',
+        'html:not([data-rx-native-surface]) a.btn.outline,html:not([data-rx-native-surface]) button.outline,html:not([data-rx-native-surface]) .btn.outline{border-color:var(--rx-embed-accent,#176b65)!important;}'
+      ].join('\n');
+      document.head.appendChild(s);
+    }
+    if(!isNativeSurface){
+      var ds=document.createElement('style');
+      ds.textContent=[
+        'html[data-surface="dark"]{--bg:#0b1118;--surface:#141f2b;--card:#141f2b;--panel:#141f2b;--paper:#0b1118;--cream:#141f2b;--platinum:#0b1118;--white:#141f2b;--tint:#1a2836;--ink:#eef4f8;--text:#eef4f8;--muted:#9db0bd;--line:#253647;--border:#253647;}',
+        'html[data-surface="dark"],html[data-surface="dark"] body,html[data-surface="dark"] main,html[data-surface="dark"] section:not(.hero):not(.cta):not(.future):not(.wallet-tools):not(.bookingpanel):not(.eventalert):not(.metrics):not(.values):not(.journeybar):not(.ribbon):not(.buyer),html[data-surface="dark"] .walletapp,html[data-surface="dark"] .page,html[data-surface="dark"] .shell{background:#0b1118!important;color:#eef4f8!important;}',
+        'html[data-surface="dark"] article:not(.hero-art),html[data-surface="dark"] aside,html[data-surface="dark"] details,html[data-surface="dark"] table,html[data-surface="dark"] th,html[data-surface="dark"] td,html[data-surface="dark"] .panel,html[data-surface="dark"] .card,html[data-surface="dark"] .optioncard,html[data-surface="dark"] .area-card,html[data-surface="dark"] .selection-card,html[data-surface="dark"] .launchcard,html[data-surface="dark"] .walletcard,html[data-surface="dark"] .module,html[data-surface="dark"] .metric,html[data-surface="dark"] .order,html[data-surface="dark"] .stat,html[data-surface="dark"] .login,html[data-surface="dark"] .walletnav,html[data-surface="dark"] .modal,html[data-surface="dark"] .drawer,html[data-surface="dark"] .notice,html[data-surface="dark"] .callout,html[data-surface="dark"] .banner,html[data-surface="dark"] .step,html[data-surface="dark"] .feature,html[data-surface="dark"] .value,html[data-surface="dark"] .buy-demo,html[data-surface="dark"] .studio,html[data-surface="dark"] .fakefield,html[data-surface="dark"] .ticket-demo,html[data-surface="dark"] .portal-list div,html[data-surface="dark"] .roadmap-note,html[data-surface="dark"] .empty,html[data-surface="dark"] .hint,html[data-surface="dark"] .warning,html[data-surface="dark"] .readonly-note,html[data-surface="dark"] .choicebox label,html[data-surface="dark"] .eventbar,html[data-surface="dark"] .top,html[data-surface="dark"] .org,html[data-surface="dark"] .option-dropdown,html[data-surface="dark"] .selectedvenue,html[data-surface="dark"] .search{background:#141f2b!important;border-color:#253647!important;color:#eef4f8!important;}',
+        'html[data-surface="dark"] .pill:not(.active),html[data-surface="dark"] .tab:not(.active),html[data-surface="dark"] .chip:not(.active){background:#1a2836!important;border-color:#2a3d50!important;color:#dbe7ef!important;}',
+        'html[data-surface="dark"] h1,html[data-surface="dark"] h2,html[data-surface="dark"] h3,html[data-surface="dark"] h4,html[data-surface="dark"] strong,html[data-surface="dark"] summary{color:#f3f7fa!important;}',
+        'html[data-surface="dark"] p,html[data-surface="dark"] li,html[data-surface="dark"] label,html[data-surface="dark"] td,html[data-surface="dark"] th{color:#d6e2ec!important;}',
+        'html[data-surface="dark"] .muted,html[data-surface="dark"] small,html[data-surface="dark"] .meta{color:#9db0bd!important;}',
+        'html[data-surface="dark"] input,html[data-surface="dark"] select,html[data-surface="dark"] textarea{background:#1a2836!important;border-color:#2a3d50!important;color:#eef4f8!important;}',
+        'html[data-surface="dark"] .nav,html[data-surface="dark"] .subnav-item{color:#dbe7ef!important;}'
+      ].join('\n');
+      document.head.appendChild(ds);
+    }
+    var routeMap={
+      '/':'../01_public_web/index.html',
+      '/get-started':'../01_public_web/onboarding.html',
+      '/events':'../01_public_web/events.html',
+      '/features':'../01_public_web/features.html',
+      '/pricing':'../01_public_web/pricing.html',
+      '/my-tickets':'../01_public_web/find-tickets.html',
+      '/login':'../01_public_web/login.html',
+      '/about':'../01_public_web/about.html',
+      '/privacy':'../01_public_web/privacy.html',
+      '/terms':'../01_public_web/privacy.html',
+      '/cookies':'../01_public_web/privacy.html',
+      '/help':'../01_public_web/faq.html',
+      '/contact':'../01_public_web/contact.html'
+    };
+    function bindSellGate(a){
+      a.setAttribute('data-rx-sell-cta','1');
+      if(isEmbed&&!a.getAttribute('data-rx-sell-bound')){
+        a.setAttribute('data-rx-sell-bound','1');
+        a.addEventListener('click',function(ev){
+          try{
+            if(window.parent&&window.parent!==window){
+              ev.preventDefault();
+              window.parent.postMessage({type:'rx-open-box-office'},'*');
+            }
+          }catch(err){}
+        });
+      }
+    }
+    function rewriteLinks(){
+      var links=document.querySelectorAll('a[href]');
+      for(var i=0;i<links.length;i++){
+        var a=links[i];
+        var raw=a.getAttribute('href')||'';
+        if(!raw||raw.charAt(0)==='#'||raw.indexOf('data:')===0||raw.indexOf('mailto:')===0)continue;
+        var next=null;
+        var isSellCta=false;
+        if(routeMap[raw]){
+          next=routeMap[raw];
+          if(raw==='/get-started')isSellCta=true;
+        }else if(/^https?:\/\/(www\.)?roxsel\.com\/?$/i.test(raw)){
+          var txt=(a.textContent||'').toLowerCase();
+          if(/enquire|talk to|contact/.test(txt)){
+            next='../01_public_web/contact.html';
+          }else if(/event|selling|started|organiser|create|box office/.test(txt)){
+            next='../01_public_web/onboarding.html';
+            isSellCta=true;
+          }else{
+            next='../01_public_web/index.html';
+          }
+        }else if(/^https?:\/\/(www\.)?roxseltickets\.com\/?$/i.test(raw)){
+          next='../01_public_web/events.html';
+        }
+        if(next){
+          a.setAttribute('href',next);
+          if(isEmbed)a.setAttribute('target','_top');
+          if(isSellCta)bindSellGate(a);
+        }
+      }
+    }
+    var lastSentH=0;
+    var sendH=function(){
+      if(!isEmbed)return;
+      try{
+        var b=document.body;
+        if(!b)return;
+        var r=b.getBoundingClientRect?b.getBoundingClientRect():null;
+        var h=Math.ceil(Math.max(b.offsetHeight||0,r?r.height:0));
+        if(h>120&&Math.abs(h-lastSentH)>8){
+          lastSentH=h;
+          window.parent.postMessage({type:'rx-embed-height',href:location.href,height:h},'*');
+        }
+      }catch(e){}
+    };
+    function removeNetlifyBadge(){
+      try{
+        var sweep=function(root){
+          if(!root||!root.querySelectorAll)return;
+          root.querySelectorAll('[data-netlify-badge],a[href*="netlify"],[id*="netlify" i],[class*="netlify" i],[aria-label*="Powered by Netlify" i],[title*="Powered by Netlify" i]').forEach(function(el){
+            var box=el.closest('div[style*="fixed"],aside,section')||el;
+            if(box)box.remove();
+          });
+          root.querySelectorAll('iframe').forEach(function(fr){
+            var lbl=[fr.src||'',fr.title||'',fr.name||'',fr.getAttribute('aria-label')||''].join(' ').toLowerCase();
+            var r=fr.getBoundingClientRect();
+            var st=getComputedStyle(fr);
+            if(/netlify|powered by/i.test(lbl)||(st.position==='fixed'&&r.width>60&&r.width<340&&r.height>18&&r.height<140&&window.innerWidth-r.right<160&&window.innerHeight-r.bottom<180)){fr.remove();}
+          });
+          root.querySelectorAll('div,aside,section,a,span').forEach(function(el){
+            var st=getComputedStyle(el);
+            if(st.position!=='fixed')return;
+            var r=el.getBoundingClientRect();
+            if(r.width>60&&r.width<340&&r.height>18&&r.height<140&&window.innerWidth-r.right<160&&window.innerHeight-r.bottom<180){
+              var txt=(el.textContent||'').toLowerCase();
+              if(txt.indexOf('netlify')>=0||txt.indexOf('powered by')>=0)el.remove();
+            }
+          });
+          [].forEach.call([],function(el){
+            if(el.shadowRoot){
+              var srTxt=(el.shadowRoot.textContent||'').toLowerCase();
+              if(srTxt.indexOf('netlify')>=0||srTxt.indexOf('powered by')>=0){el.remove();return;}
+              sweep(el.shadowRoot);
+            }
+          });
+        };
+        sweep(document);
+      }catch(e){}
+    }
+    window.addEventListener('load',function(){rewriteLinks();sendH();removeNetlifyBadge();if(!isNativeSurface)darkenLightSurfaces();});
+    window.addEventListener('resize',function(){sendH();});
+    window.addEventListener('storage',syncTheme);
+    document.addEventListener('toggle',function(){setTimeout(sendH,40);},true);
+    document.addEventListener('click',function(){setTimeout(sendH,40);});
+    document.addEventListener('input',function(){setTimeout(sendH,40);});
+    document.addEventListener('DOMContentLoaded',function(){
+      syncTheme();
+      rewriteLinks();
+      sendH();
+      removeNetlifyBadge();
+      if(typeof ResizeObserver!=='undefined'&&document.body){new ResizeObserver(sendH).observe(document.body);}
+      if(typeof MutationObserver!=='undefined'&&document.body){var _rxMoT=0;new MutationObserver(function(){clearTimeout(_rxMoT);_rxMoT=setTimeout(function(){rewriteLinks();sendH();},140);}).observe(document.body,{childList:true,subtree:true});}
+      try{if(window.parent&&window.parent!==window&&window.parent.document){new MutationObserver(syncTheme).observe(window.parent.document.documentElement,{attributes:true,attributeFilter:['data-theme','data-surface']});}}catch(e){}
+      setTimeout(sendH,150);
+      setTimeout(sendH,400);
+      setTimeout(sendH,1000);
+      
+    });
+  }catch(e){}})();</script><style id="rx-embed-v4-fix">
+/* Roxsel v5 Dark Mode button/control parity & embed layout cleanup */
+html:not([data-rx-native-surface])[data-surface="dark"] button:not(.primary):not(.navitem):not(.active):not(.selected):not(.danger):not(.btn):not(.seatbtn):not(.ghost):not(.text):not(.current):not(.launchcard):not(.choice):not([aria-pressed="true"]),
+html:not([data-rx-native-surface])[data-surface="dark"] .btn.alt,
+html:not([data-rx-native-surface])[data-surface="dark"] .chips button:not(.selected) {
+  background: #182534 !important;
+  border-color: #31465c !important;
+  color: #eef4f8 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button:not(.primary):not(.navitem):not(.active):not(.selected):not(.danger):not(.btn):not(.seatbtn):not(.ghost):not(.text):not(.current):not(.launchcard):not(.choice):not([aria-pressed="true"]):hover,
+html:not([data-rx-native-surface])[data-surface="dark"] .btn.alt:hover,
+html:not([data-rx-native-surface])[data-surface="dark"] .chips button:not(.selected):hover {
+  background: #223447 !important;
+  border-color: var(--rx-embed-mint, #74d0bf) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button:disabled,
+html:not([data-rx-native-surface])[data-surface="dark"] .btn:disabled {
+  opacity: 0.48 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.danger,
+html:not([data-rx-native-surface])[data-surface="dark"] .btn.danger {
+  background: #2d1419 !important;
+  border-color: #632530 !important;
+  color: #fca5a5 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.danger:hover,
+html:not([data-rx-native-surface])[data-surface="dark"] .btn.danger:hover {
+  background: #3f1c23 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.primary,
+html:not([data-rx-native-surface])[data-surface="dark"] .btn.primary,
+html:not([data-rx-native-surface])[data-surface="dark"] .btn:not(.alt):not(.danger) {
+  background: var(--rx-embed-accent, #176b65) !important;
+  border-color: var(--rx-embed-accent, #176b65) !important;
+  color: var(--rx-embed-accent-ink, #ffffff) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.ghost,
+html:not([data-rx-native-surface])[data-surface="dark"] button.text {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: #d6e2ec !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.navitem,
+html:not([data-rx-native-surface])[data-surface="dark"] aside nav button {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: #d2dcea !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.navitem:hover,
+html:not([data-rx-native-surface])[data-surface="dark"] aside nav button:hover {
+  background: #22354c !important;
+  color: #ffffff !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.navitem.active,
+html:not([data-rx-native-surface])[data-surface="dark"] aside nav button.active {
+  background: var(--rx-embed-accent, #1c4747) !important;
+  color: #eef8f5 !important;
+  border-color: transparent !important;
+  box-shadow: inset 3px 0 var(--rx-embed-mint, #74d0bf) !important;
+}
+html[data-theme="petrol"]:not([data-rx-native-surface])[data-surface="dark"] button.navitem.active,
+html[data-theme="petrol"]:not([data-rx-native-surface])[data-surface="dark"] aside nav button.active,
+html:not([data-theme]):not([data-rx-native-surface])[data-surface="dark"] button.navitem.active,
+html:not([data-theme]):not([data-rx-native-surface])[data-surface="dark"] aside nav button.active {
+  background: #1c4747 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .wizardsteps button {
+  background: #182534 !important;
+  border-color: #31465c !important;
+  color: #dbe7ef !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .wizardsteps button:hover {
+  background: #223447 !important;
+  border-color: var(--rx-embed-mint, #74d0bf) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .wizardsteps button.current {
+  background: var(--rx-embed-accent, #173c3a) !important;
+  border-color: var(--rx-embed-mint, #74d0bf) !important;
+  color: #ffffff !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .wizardsteps button small {
+  color: #9db0bd !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .wizardsteps button.current small {
+  color: var(--rx-embed-mint, #b8f2da) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.nav,
+html:not([data-rx-native-surface])[data-surface="dark"] button.step {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: #b8cad6 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.nav.active {
+  background: var(--rx-embed-accent, #173c3a) !important;
+  color: #ffffff !important;
+  border-left: 2px solid var(--rx-embed-mint, #74d0bf) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.step.active {
+  color: var(--rx-embed-mint, #b8f2da) !important;
+  border-bottom: 2px solid var(--rx-embed-mint, #74d0bf) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .tabs button.active,
+html:not([data-rx-native-surface])[data-surface="dark"] .chips button.selected {
+  background: #173c3a !important;
+  border-color: var(--rx-embed-mint, #74d0bf) !important;
+  color: var(--rx-embed-mint, #b8f2da) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .eventbar,
+html:not([data-rx-native-surface])[data-surface="dark"] .top,
+html:not([data-rx-native-surface])[data-surface="dark"] .side,
+html:not([data-rx-native-surface])[data-surface="dark"] .org,
+html:not([data-rx-native-surface])[data-surface="dark"] .module,
+html:not([data-rx-native-surface])[data-surface="dark"] .metric,
+html:not([data-rx-native-surface])[data-surface="dark"] .area-card,
+html:not([data-rx-native-surface])[data-surface="dark"] .optioncard,
+html:not([data-rx-native-surface])[data-surface="dark"] .option-dropdown,
+html:not([data-rx-native-surface])[data-surface="dark"] .selection-card,
+html:not([data-rx-native-surface])[data-surface="dark"] .choicebox label,
+html:not([data-rx-native-surface])[data-surface="dark"] .previewform .checks label,
+html:not([data-rx-native-surface])[data-surface="dark"] .choice,
+html:not([data-rx-native-surface])[data-surface="dark"] .upload,
+html:not([data-rx-native-surface])[data-surface="dark"] .launchcard,
+html:not([data-rx-native-surface])[data-surface="dark"] .distribution,
+html:not([data-rx-native-surface])[data-surface="dark"] .ticketmock,
+html:not([data-rx-native-surface])[data-surface="dark"] .selectedvenue,
+html:not([data-rx-native-surface])[data-surface="dark"] dialog,
+html:not([data-rx-native-surface])[data-surface="dark"] .modal,
+html:not([data-rx-native-surface])[data-surface="dark"] .modalhead,
+html:not([data-rx-native-surface])[data-surface="dark"] .modalbody,
+html:not([data-rx-native-surface])[data-surface="dark"] .modalfoot {
+  background: #141f2b !important;
+  border-color: #253647 !important;
+  color: #eef4f8 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .org,
+html:not([data-rx-native-surface])[data-surface="dark"] .metric,
+html:not([data-rx-native-surface])[data-surface="dark"] .module,
+html:not([data-rx-native-surface])[data-surface="dark"] .optioncard,
+html:not([data-rx-native-surface])[data-surface="dark"] .choicebox label,
+html:not([data-rx-native-surface])[data-surface="dark"] .previewform .checks label,
+html:not([data-rx-native-surface])[data-surface="dark"] .selection-card,
+html:not([data-rx-native-surface])[data-surface="dark"] .area-card,
+html:not([data-rx-native-surface])[data-surface="dark"] .choice,
+html:not([data-rx-native-surface])[data-surface="dark"] .upload,
+html:not([data-rx-native-surface])[data-surface="dark"] .launchcard {
+  background: #182534 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .choicebox label:has(input:checked),
+html:not([data-rx-native-surface])[data-surface="dark"] .previewform .checks label:has(input:checked),
+html:not([data-rx-native-surface])[data-surface="dark"] .choice:has(input:checked) {
+  background: #173c3a !important;
+  border-color: var(--rx-embed-mint, #74d0bf) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .hint {
+  background: #132928 !important;
+  border-color: #26534e !important;
+  color: #b8ece2 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .warning,
+html:not([data-rx-native-surface])[data-surface="dark"] .notice:not(.good) {
+  background: #2b2113 !important;
+  border-color: #5c431f !important;
+  color: #fde68a !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .notice.good,
+html:not([data-rx-native-surface])[data-surface="dark"] .notice[style*="#eaf7f0"],
+html:not([data-rx-native-surface])[data-surface="dark"] .notice[style*="#0c3d29"],
+html:not([data-rx-native-surface])[data-surface="dark"] div[style*="#eaf7f0"] {
+  background: #122d27 !important;
+  border-color: #285d4d !important;
+  color: #86efac !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .readonly-note {
+  background: #172330 !important;
+  border-color: #2b3f54 !important;
+  color: #cbd8e3 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .pill.green {
+  background: #122d27 !important;
+  border-color: #285d4d !important;
+  color: #6ee7b7 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .pill.gold,
+html:not([data-rx-native-surface])[data-surface="dark"] .pill.amber {
+  background: #332512 !important;
+  border-color: #61451d !important;
+  color: #fde68a !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .pill.off,
+html:not([data-rx-native-surface])[data-surface="dark"] .pill.gray,
+html:not([data-rx-native-surface])[data-surface="dark"] .pill.neutral,
+html:not([data-rx-native-surface])[data-surface="dark"] .tag {
+  background: #1d2b3a !important;
+  border-color: #31465c !important;
+  color: #cbd8e3 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .module .icon {
+  background: #173c3a !important;
+  color: var(--rx-embed-mint, #b8f2da) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .seatbtn {
+  background: #182534 !important;
+  border-color: #31465c !important;
+  color: #eef4f8 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .seatbtn.chosen {
+  background: #126b70 !important;
+  border-color: #74d0bf !important;
+  color: #ffffff !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .seatbtn.unavailable {
+  background: #0f1722 !important;
+  border-color: #253647 !important;
+  color: #64748b !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .seatbtn.blocked {
+  background: #332512 !important;
+  border-color: #61451d !important;
+  color: #fde68a !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .inventory-bar,
+html:not([data-rx-native-surface])[data-surface="dark"] .reportbar,
+html:not([data-rx-native-surface])[data-surface="dark"] .bar,
+html:not([data-rx-native-surface])[data-surface="dark"] .progress {
+  background: #1f2f40 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .switch input {
+  background: #334155 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .switch input:checked {
+  background: var(--rx-embed-accent, #176b65) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .error {
+  color: #fca5a5 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .sidefoot,
+html:not([data-rx-native-surface])[data-surface="dark"] .subtle,
+html:not([data-rx-native-surface])[data-surface="dark"] .smallnote,
+html:not([data-rx-native-surface])[data-surface="dark"] .footnote {
+  color: #9db0bd !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .empty {
+  border-color: #31465c !important;
+  color: #9db0bd !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .divider,
+html:not([data-rx-native-surface])[data-surface="dark"] .receiptrow,
+html:not([data-rx-native-surface])[data-surface="dark"] .optionrow,
+html:not([data-rx-native-surface])[data-surface="dark"] .lineitem,
+html:not([data-rx-native-surface])[data-surface="dark"] .moneyrow,
+html:not([data-rx-native-surface])[data-surface="dark"] .reviewline {
+  border-color: #253647 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .stat.em {
+  background: #141f2b !important;
+  border: 1px solid #253647 !important;
+  border-top: 3px solid var(--rx-embed-accent, #176b65) !important;
+  color: var(--rx-embed-mint, #b8f2da) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .stat.em .label {
+  color: #9db0bd !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .stat.em strong {
+  color: var(--rx-embed-mint, #b8f2da) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .total,
+html:not([data-rx-native-surface])[data-surface="dark"] .selection-complete,
+html:not([data-rx-native-surface])[data-surface="dark"] .eyebrow {
+  color: var(--rx-embed-mint, #b8f2da) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .td-ticket:not(.dark) {
+  background: #ffffff !important;
+  color: #211d1b !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .td-ticket:not(.dark) h3,
+html:not([data-rx-native-surface])[data-surface="dark"] .td-ticket:not(.dark) strong,
+html:not([data-rx-native-surface])[data-surface="dark"] .td-ticket:not(.dark) b {
+  color: #211d1b !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .td-ticket:not(.dark) small,
+html:not([data-rx-native-surface])[data-surface="dark"] .td-ticket:not(.dark) .td-tagline,
+html:not([data-rx-native-surface])[data-surface="dark"] .td-ticket:not(.dark) .td-message,
+html:not([data-rx-native-surface])[data-surface="dark"] .td-ticket:not(.dark) .td-foot {
+  color: #655b54 !important;
+}
+html:not([data-rx-native-surface]) .rx-embed-hidden { display: none !important; }
+/* Common dark-mode cleanup: prevent connecting header/footer/grid sub-divs inside cards & panels from rendering mismatched boxes */
+html:not([data-rx-native-surface])[data-surface="dark"] .steps,
+html:not([data-rx-native-surface])[data-surface="dark"] .step-top,
+html:not([data-rx-native-surface])[data-surface="dark"] .step-head,
+html:not([data-rx-native-surface])[data-surface="dark"] .step-body,
+html:not([data-rx-native-surface])[data-surface="dark"] .step-foot,
+html:not([data-rx-native-surface])[data-surface="dark"] .buyersteps,
+html:not([data-rx-native-surface])[data-surface="dark"] .b-step,
+html:not([data-rx-native-surface])[data-surface="dark"] .wizardsteps,
+html:not([data-rx-native-surface])[data-surface="dark"] .featuregrid,
+html:not([data-rx-native-surface])[data-surface="dark"] .featuretop,
+html:not([data-rx-native-surface])[data-surface="dark"] .featurefoot,
+html:not([data-rx-native-surface])[data-surface="dark"] .feature-list,
+html:not([data-rx-native-surface])[data-surface="dark"] .future-list,
+html:not([data-rx-native-surface])[data-surface="dark"] .loginfeatures,
+html:not([data-rx-native-surface])[data-surface="dark"] .cards,
+html:not([data-rx-native-surface])[data-surface="dark"] .card-head,
+html:not([data-rx-native-surface])[data-surface="dark"] .card-body,
+html:not([data-rx-native-surface])[data-surface="dark"] .card-foot,
+html:not([data-rx-native-surface])[data-surface="dark"] .selection-cards,
+html:not([data-rx-native-surface])[data-surface="dark"] .paneltop,
+html:not([data-rx-native-surface])[data-surface="dark"] .panel-head,
+html:not([data-rx-native-surface])[data-surface="dark"] .panel-body,
+html:not([data-rx-native-surface])[data-surface="dark"] .panel-foot,
+html:not([data-rx-native-surface])[data-surface="dark"] .choicebox,
+html:not([data-rx-native-surface])[data-surface="dark"] .value-grid,
+html:not([data-rx-native-surface])[data-surface="dark"] .metrics-grid,
+html:not([data-rx-native-surface])[data-surface="dark"] .capgrid,
+html:not([data-rx-native-surface])[data-surface="dark"] .portal-list,
+html:not([data-rx-native-surface])[data-surface="dark"] .box-row,
+html:not([data-rx-native-surface])[data-surface="dark"] .box-grid,
+html:not([data-rx-native-surface])[data-surface="dark"] .tile-head,
+html:not([data-rx-native-surface])[data-surface="dark"] .tile-grid,
+html:not([data-rx-native-surface])[data-surface="dark"] .tile-row,
+html:not([data-rx-native-surface])[data-surface="dark"] .band-inner,
+html:not([data-rx-native-surface])[data-surface="dark"] .band-grid,
+html:not([data-rx-native-surface])[data-surface="dark"] .wallet-card-action,
+html:not([data-rx-native-surface])[data-surface="dark"] .eyebrow,
+html:not([data-rx-native-surface])[data-surface="dark"] .filters,
+html:not([data-rx-native-surface])[data-surface="dark"] .step .number,
+html:not([data-rx-native-surface])[data-surface="dark"] .step .icon {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .eyebrow {
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.6px !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .filters {
+  border-color: #253647 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .filter[aria-pressed="true"] {
+  background: var(--rx-embed-accent, #176b65) !important;
+  border-color: var(--rx-embed-accent, #176b65) !important;
+  color: #ffffff !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .feature {
+  background: #141f2b !important;
+  border-color: #253647 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .feature:hover {
+  border-color: var(--rx-embed-accent, #176b65) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .featurefoot {
+  border-top-color: #253647 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .step {
+  background: #141f2b !important;
+  border-color: #253647 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .step.featured {
+  background: #141f2b !important;
+  border-color: var(--rx-embed-accent, #f45119) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .step:hover {
+  border-color: var(--rx-embed-accent, #f45119) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .tileicon {
+  background: #1b2a3b !important;
+  border: 1px solid #2b3f54 !important;
+  color: var(--rx-embed-mint, #b8f2da) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .step .number {
+  color: var(--rx-embed-mint, #ffd2bd) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .buy-event {
+  background: #182534 !important;
+  border-color: #253647 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .journeybar,
+html:not([data-rx-native-surface])[data-surface="dark"] .ribbon,
+html:not([data-rx-native-surface])[data-surface="dark"] .metrics,
+html:not([data-rx-native-surface])[data-surface="dark"] .values,
+html:not([data-rx-native-surface])[data-surface="dark"] .buyer {
+  background: #0f1722 !important;
+  border-color: #253647 !important;
+}
+</style><style id="rx-astryx-embed-motion">:root{--rx-tempo:1;--duration-fast-min:calc(120ms * var(--rx-tempo));--duration-fast:calc(170ms * var(--rx-tempo));--duration-fast-max:calc(220ms * var(--rx-tempo));--ease-standard:cubic-bezier(0.24,1,0.4,1);--ease-entry:cubic-bezier(0.23,1,0.32,1);--radius-inner:8px;--radius-element:12px;--radius-container:16px;}button,.btn,.nav,.navitem,.tab,.chip{transition:background-color var(--duration-fast-min) ease,border-color var(--duration-fast-min) ease,color var(--duration-fast-min) ease;}button:active:not(:disabled),.btn:active:not(:disabled){transform:scale(0.985);}dialog,.modal{animation:rxEmbIn var(--duration-fast-max) var(--ease-entry) both;}@keyframes rxEmbIn{from{opacity:0;transform:translate3d(0,6px,0) scale(0.985);}to{opacity:1;transform:none;}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0.06s!important;animation-duration:0.06s!important;}}</style><script id="rx-astryx-embed-sync">(function(){function apply(c,t){try{if(c)document.documentElement.setAttribute('data-motion',c);var n=parseFloat(t||'');if(!isNaN(n)&&n>=0.7&&n<=1.5)document.documentElement.style.setProperty('--rx-tempo',String(n));}catch(e){}}try{apply(localStorage.getItem('roxsel_motion_character'),localStorage.getItem('roxsel_motion_tempo'));}catch(e){}window.addEventListener('message',function(ev){if(ev&&ev.data&&ev.data.type==='rx-motion-sync')apply(ev.data.character,ev.data.tempo);});})();</script><script id="rx-embed-v4-layout">(function(){try{var q=new URLSearchParams(location.search);if(q.get('embed')==='1'){var es=document.createElement('style');es.textContent='html,body{overflow-y:hidden!important;background:transparent!important;}.side .brand{display:none!important;}.side,aside{position:static!important;height:auto!important;overflow:visible!important;}.content,.wide,main{max-width:none!important;}.app{min-height:0!important;}html[data-surface="dark"] .app,html[data-surface="dark"] body{background:#0b1118!important;}html[data-surface="dark"] .side,html[data-surface="dark"] aside{border-right:1px solid #253647!important;}';document.head.appendChild(es);var lastH=0,hTimer=0;var postFullH=function(){try{var h=Math.ceil(Math.max(document.body?document.body.scrollHeight:0,document.body?document.body.offsetHeight:0));if(h>120&&Math.abs(h-lastH)>8&&window.parent&&window.parent!==window){lastH=h;window.parent.postMessage({type:'rx-embed-height',href:location.href,height:h},'*');}}catch(err){}};var queueH=function(){clearTimeout(hTimer);hTimer=setTimeout(postFullH,100);};window.addEventListener('load',function(){postFullH();setTimeout(postFullH,260);});document.addEventListener('DOMContentLoaded',function(){postFullH();if(typeof ResizeObserver!=='undefined'&&document.body)new ResizeObserver(queueH).observe(document.body);});document.addEventListener('click',queueH);}}catch(e){}})();</script></head><body><div class="app"><aside class="side" id="side"><div class="brand"><div class="mark">R</div><div><strong>roxsel<span style="color:#e7bb75">.</span></strong><small>TICKETS</small></div></div><div class="sectionlabel">EVENT WORKSPACE</div><nav id="nav"></nav></aside><main class="main"><header class="top"><div class="inline"><button class="mobilemenu small" onclick="document.getElementById('side').classList.toggle('open')">Menu</button><div class="crumb">Events / <span id="eventCrumb">Annual Gala Dinner Dance</span> / <b id="crumb">Ticket types</b></div></div><div class="profile"><span>Organiser administrator</span><div class="avatar">AE</div></div></header><div class="eventbar"><div><h2><span id="eventTitle">Annual Gala Dinner Dance 2027</span> <span class="pill gold">Draft</span></h2><p><span id="eventMeta">18 September 2027 · London, UK</span> · <span id="admissionLabel">Admission configuration</span></p></div><div class="actions"><select id="eventPicker" aria-label="Current event" onchange="switchEvent(this.value)"></select><button onclick="createEvent()">+ Event</button><button onclick="go('preview')">Preview booking</button><button class="small" onclick="resetDemo()">Reset demo</button></div></div><div class="content" id="content"></div></main></div><dialog id="dialog" class="modal"><form id="editor"><div class="modalhead"><h2 id="modalTitle"></h2><button type="button" class="small" onclick="closeModal()" aria-label="Close">Close</button></div><div id="modalBody" class="modalbody"></div><div class="modalfoot"><div id="deleteArea"></div><div class="actions"><button type="button" onclick="closeModal()">Cancel</button><button type="submit" class="primary">Save changes</button></div></div></form></dialog><div id="toast" class="toast" role="status"></div>
+<script>
+const nav=[['admission','00','Admission & seating'],['inventory','00B','Inventory & allocations'],['tickets','01','Ticket types'],['options','02','Ticket options'],['addons','03','Add-on products'],['questions','04','Custom questions'],['info','05','Information & instructions'],['requests','06','Customer requests'],['templates','07','Templates'],['preview','08','Preview & validation'],['reports','09','Reports & fulfilment']];
+const modules=[['options','02','Ticket options','Included meal choices, desserts and other selectable entitlements.'],['addons','03','Add-on products','Sell optional items with independent stock and prices.'],['questions','04','Custom questions','Collect structured guest or booking information.'],['info','05','Information & instructions','Show ticket-specific messages in the booking journey.'],['requests','06','Customer requests','Collect and manage optional special requests.'],['templates','07','Templates','Reuse a configuration across ticket types and events.']];
+const seed={tickets:[{id:'adult',name:'Adult dinner ticket',price:75,qty:200,sold:126,status:'Active',desc:'Three-course meal and entertainment included.'},{id:'vip',name:'VIP dinner ticket',price:110,qty:80,sold:48,status:'Active',desc:'Premium table and dinner experience.'},{id:'child',name:'Child dinner ticket',price:35,qty:40,sold:18,status:'Active',desc:'Children’s menu included.'}],enabled:{options:true,addons:true,questions:true,info:true,requests:true,templates:true},options:[{id:'starter',name:'Starter',required:true,scope:'ticket',kind:'single',tickets:['adult','vip'],deadline:'2027-09-11',choices:[{name:'Soup of the day',price:0,stock:''},{name:'Prawn cocktail',price:0,stock:''},{name:'Garden salad',price:0,stock:''}]},{id:'main',name:'Main course',required:true,scope:'ticket',kind:'single',tickets:['adult','vip'],deadline:'2027-09-11',choices:[{name:'Roasted chicken',price:0,stock:120},{name:'Grilled salmon',price:0,stock:60},{name:'Vegetarian risotto',price:0,stock:50},{name:'Vegan curry',price:0,stock:40}]},{id:'dessert',name:'Dessert',required:true,scope:'ticket',kind:'single',tickets:['adult','vip','child'],deadline:'2027-09-11',choices:[{name:'Cheesecake',price:0,stock:''},{name:'Chocolate cake',price:0,stock:''},{name:'Fruit salad',price:0,stock:''}]},{id:'kids',name:'Children’s main course',required:true,scope:'ticket',kind:'single',tickets:['child'],deadline:'2027-09-11',choices:[{name:'Pasta',price:0,stock:''},{name:'Chicken bites',price:0,stock:''}]}],addons:[{id:'park',name:'Car parking pass',price:10,stock:50,scope:'order',tickets:['adult','vip','child'],desc:'One vehicle per pass.'},{id:'drink',name:'Premium drinks package',price:15,stock:100,scope:'ticket',tickets:['adult','vip'],desc:'Optional drinks upgrade.'}],questions:[{id:'guest',name:'Guest name',kind:'text',required:false,scope:'ticket',tickets:['adult','vip','child'],choices:'',sensitive:false,help:'Enter the attendee name if known.'},{id:'diet',name:'Dietary requirements / allergies',kind:'textarea',required:false,scope:'ticket',tickets:['adult','vip','child'],choices:'',sensitive:true,help:'Only share information necessary for catering.'}],info:[{id:'mealnote',name:'Meal pre-orders',text:'Meals must be pre-ordered. Alternative meals may not be available on the day.',tickets:['adult','vip','child'],places:['selection','checkout','confirmation'],ack:false}],requests:[{id:'special',name:'Special requests',scope:'order',required:false,tickets:['adult','vip','child'],help:'For example, seating preferences or celebrations. Requests are subject to availability.',limit:500}],requestStatus:{}};
+const templateModules=[['options','Ticket options'],['addons','Add-on products'],['questions','Custom questions'],['info','Information & instructions'],['requests','Customer requests']];
+const builtInTemplates=[{id:'dinner',name:'Dinner dance',desc:'Starter, main course and dessert',items:seed.options.filter(x=>['starter','main','dessert'].includes(x.id)).map(x=>({module:'options',config:templateConfig(x)}))},{id:'conference',name:'Conference delegate',desc:'Lunch and workshop selections',items:[{module:'options',config:{name:'Lunch',required:true,scope:'ticket',kind:'single',deadline:'',choices:['Standard','Vegetarian'].map(name=>({name,price:0,stock:''}))}},{module:'options',config:{name:'Workshop',required:true,scope:'ticket',kind:'single',deadline:'',choices:['Session A','Session B'].map(name=>({name,price:0,stock:''}))}}]},{id:'concert',name:'Concert admission',desc:'Arrival information and optional seating request',items:[{module:'info',config:{name:'Arrival information',text:'Please arrive 30 minutes before the event.',places:['selection'],ack:false}},{module:'requests',config:{name:'Seating requests',scope:'order',required:false,help:'Subject to availability.',limit:500}}]}];
+function templateConfig(x){let {id,tickets,templateSource,assignmentSources,archived,...cfg}=x;return structuredClone(cfg)}
+function initTemplates(){state.templates??=structuredClone(builtInTemplates);state.templateAssignments??={};for(let [module] of templateModules)for(let x of state[module]){if(x.assignmentSources)continue;x.assignmentSources={};for(let target of x.tickets){let matches=(state.templateAssignments[target]||[]).filter(a=>state.templates.find(t=>t.id===a.id)?.items.some(i=>i.module===module&&sameConfig(i.config,templateConfig(x)))).map(a=>a.id);let source=x.templateSource&&(state.templateAssignments[target]||[]).some(a=>a.id===x.templateSource)?x.templateSource:null;if(source&&!matches.includes(source))matches.push(source);x.assignmentSources[target]={manual:!source,templates:matches};}}}
+function sourceFor(x,target){x.assignmentSources??={};return x.assignmentSources[target]??={manual:x.tickets.includes(target),templates:[]}}
+function linkTemplate(x,target,tid){let a=sourceFor(x,target);if(!a.templates.includes(tid))a.templates.push(tid);if(!x.tickets.includes(target))x.tickets.push(target)}
+function unlinkItem(x,target){x.tickets=x.tickets.filter(z=>z!==target);if(x.assignmentSources)delete x.assignmentSources[target]}
+function releaseTemplate(target,tid){let removed=0,kept=0;for(let [module] of templateModules)for(let x of state[module]){let a=x.assignmentSources?.[target];if(!a?.templates.includes(tid))continue;a.templates=a.templates.filter(z=>z!==tid);if(!a.manual&&!a.templates.length){unlinkItem(x,target);removed++}else kept++;}state.templateAssignments[target]=(state.templateAssignments[target]||[]).filter(a=>a.id!==tid);return {removed,kept}}
+function assignmentTags(t){return (state.templateAssignments[t.id]||[]).map(a=>`<span class="tag">${esc(a.name)}</span> ${btn('Unassign',`unassignTemplate('${t.id}','${a.id}')`,'small danger')}`).join(' ')}
+function unassignTemplate(target,tid){let t=state.tickets.find(x=>x.id===target),a=(state.templateAssignments[target]||[]).find(x=>x.id===tid);if(!t||!a)return;let affected=0,retained=0;for(let [module] of templateModules)for(let x of state[module]){let src=x.assignmentSources?.[target];if(src?.templates.includes(tid)){if(src.manual||src.templates.some(z=>z!==tid))retained++;else affected++;}}$('modalTitle').textContent='Unassign '+a.name;$('modalBody').innerHTML=`<p>Remove this template from <b>${esc(t.name)}</b>?</p><div class="hint">${affected} template-only configuration item(s) will be detached. ${retained} item(s) will remain because they are manually assigned or shared with another template. Other ticket types and the template library are unchanged.</div><p class="muted">Existing bookings are not modified. Detached items remain in their configuration modules for reuse.</p>`;$('deleteArea').innerHTML='';$('editor').onsubmit=e=>{e.preventDefault();let r=releaseTemplate(target,tid);preview.errors=[];save();closeModal();render();toast(`Template unassigned: ${r.removed} detached, ${r.kept} retained.`)};$('dialog').showModal()}
+ 
+function activeTickets(){return state.tickets.filter(t=>t.status==='Active')}
+function ensurePreviewTicket(){if(!activeTickets().some(t=>t.id===preview.ticket)){preview.ticket=activeTickets()[0]?.id||'';preview.guest=0;preview.errors=[];}}
+let eventStore;try{eventStore=JSON.parse(localStorage.getItem('roxsel-demo-v6-events'))}catch{};if(!eventStore?.events?.length){let legacy;try{legacy=JSON.parse(localStorage.getItem('roxsel-demo-v5')||localStorage.getItem('roxsel-demo-v1'))}catch{};eventStore={current:'gala',events:[{id:'gala',name:'Annual Gala Dinner Dance 2027',meta:'18 September 2027 · London, UK',data:legacy||structuredClone(seed),sample:true}]}}let currentEvent=eventStore.events.find(e=>e.id===eventStore.current)||eventStore.events[0],state=currentEvent.data;let page='tickets',preview={ticket:'adult',qty:2,guest:0,answers:{},extras:{},ack:{},errors:[]},reportTab='summary',reportFilter='all',reportSearch='',requestFilter='all';initTemplates();
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),money=v=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(Number(v)||0),id=()=>Math.random().toString(36).slice(2,10);function save(){currentEvent.data=state;eventStore.current=currentEvent.id;try{localStorage.setItem('roxsel-demo-v6-events',JSON.stringify(eventStore))}catch{}}function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2600)}function go(p){page=p;location.hash=p;render();$('side').classList.remove('open');window.scrollTo(0,0)}window.addEventListener('hashchange',()=>{let p=location.hash.slice(1);if(nav.some(n=>n[0]===p)&&p!==page){page=p;render()}});function resetDemo(){if(confirm('Reset this event’s prototype configurations and selections?')){state=currentEvent.sample?structuredClone(seed):emptyEvent();initTemplates();initAdmission();initUsage();preview={ticket:'adult',qty:2,guest:0,answers:{},extras:{},ack:{},errors:[]};save();go('tickets');toast('Demo reset')}}
+function heading(n,t,d,actions=''){return `<div class="headline"><div><div class="eyebrow">Module ${n} / Ticket configuration</div><h1>${t}</h1><p>${d}</p></div><div class="actions">${actions}</div></div>`}const btn=(t,a,cl='')=>`<button class="${cl}" onclick="${a}">${t}</button>`;function tags(ids){return ids.map(t=>`<span class="tag">${esc(state.tickets.find(x=>x.id===t)?.name||'Removed ticket')}</span>`).join('')||'<span class="subtle">No ticket types assigned</span>'}function pill(t,c='green'){return `<span class="pill ${c}">${esc(t)}</span>`}function enabledNotice(k){return state.enabled[k]?'':`<div class="hint">This module is disabled. Configuration is retained but hidden from the booking preview. ${btn('Enable module',`toggle('${k}',true)`,'small')}</div>`}function toggle(k,v){state.enabled[k]=v;save();render();toast(v?'Module enabled':'Module disabled; configuration retained')}
+function render(){renderEventHeader();ensurePreviewTicket();normalisePreview();$('nav').innerHTML=nav.map(([k,n,t])=>`<button class="navitem ${k===page?'active':''}" onclick="go('${k}')"><span class="num">${n}</span>${t}</button>`).join('');$('admissionLabel').textContent=admissionLabel();$('crumb').textContent=nav.find(n=>n[0]===page)[2];$('content').innerHTML=({admission:admissionScreen,inventory:inventoryScreen,tickets:ticketScreen,options:optionScreen,addons:addonScreen,questions:questionScreen,info:infoScreen,requests:requestScreen,templates:templateScreen,preview:previewScreen,reports:reportScreen}[page])();applyLibraryFilter();decorateLibrary()}
+function ticketScreen(){let qty=state.tickets.reduce((a,t)=>a+t.qty,0),sold=state.tickets.reduce((a,t)=>a+t.sold,0);return heading('01','Ticket types','Create the core ticket first. Enable advanced features only when you need them.',btn('+ Create ticket type',"edit('tickets')",'primary'))+`<div class="metrics">${[['Ticket types',state.tickets.length,'Configured for this event'],['Total ticket inventory',qty,'Sample allocations'],['Tickets issued',sold,'Illustrative existing sales'],['Optional modules',Object.values(state.enabled).filter(Boolean).length,'Enabled for this event']].map(([a,b,c])=>`<div class="metric"><span>${a}</span><strong>${b}</strong><small>${c}</small></div>`).join('')}</div><section class="panel"><div class="paneltop"><div><h3>Ticket inventory</h3><p>Configure prices, capacity and availability separately from additional options.</p></div></div><div class="tablewrap"><table><thead><tr><th>Ticket type</th><th>Price</th><th>Capacity</th><th>Issued</th><th>Status</th><th></th></tr></thead><tbody>${state.tickets.map(t=>`<tr><td><strong>${esc(t.name)}</strong><small>${esc(t.desc)}</small>${assignmentTags(t)}</td><td>${money(t.price)}</td><td>${t.qty}</td><td>${t.sold}</td><td>${pill(t.status,t.status==='Active'?'green':'off')}</td><td class="right">${btn('Edit',`edit('tickets','${t.id}')`,'small')} ${btn('Template',`chooseTemplate('${t.id}')`,'small')}</td></tr>`).join('')||'<tr><td colspan="6">Create your first ticket type.</td></tr>'}</tbody></table></div></section><section class="panel"><div class="paneltop"><div><h3>Optional ticket features</h3><p>Enable modules at event level, then assign individual configurations to ticket types.</p></div></div><div class="cards">${modules.map(([k,n,t,d])=>`<div class="module"><span class="icon">M${n}</span><h4>${t}</h4><p>${d}</p><div class="bottom"><label class="switch"><input type="checkbox" ${state.enabled[k]?'checked':''} onchange="toggle('${k}',this.checked)">${state.enabled[k]?'Enabled':'Disabled'}</label>${btn('Configure',`go('${k}')`,'small')}</div></div>`).join('')}</div></section>`}
+function optionScreen(){return heading('02','Ticket options','Define included or premium selections that belong to specific tickets.',btn('+ Add option group',"edit('options')",'primary'))+enabledNotice('options')+`<div class="hint">Example: a £75 dinner ticket includes a starter, main course and dessert. Each guest can select independently without creating separate ticket types.</div><div class="twocol"><section class="panel"><div class="paneltop"><div><h3>Option groups</h3><p>${state.options.length} groups · Assign now or reuse later</p></div></div><div class="stack">${state.options.map(o=>`<div class="optioncard"><div class="paneltop" style="margin-bottom:5px"><div><h4>${esc(o.name)} ${o.required?pill('Required','gold'):pill('Optional','off')}</h4><div class="meta">${o.kind==='single'?'Choose one':'Choose multiple'} · ${scopeName(o.scope)}${o.deadline?' · Amend by '+esc(o.deadline):''}</div></div>${btn('Edit',`edit('options','${o.id}')`,'small')}</div><div>${tags(o.tickets)}</div>${o.choices.map(c=>`<div class="optionrow"><span>${esc(c.name)}</span><span>${Number(c.price)?money(c.price)+' extra':'Included'} ${c.stock!==''?`<span class="tag">Cap ${esc(c.stock)}</span>`:''}</span></div>`).join('')}</div>`).join('')||'<div class="empty">No option groups yet.</div>'}</div></section><div><section class="panel"><h3>Configuration guidance</h3><p class="muted">Create one option group for each distinct selection. Reuse a group across tickets with the same choices.</p><div class="divider"></div><div class="receiptrow"><span>Per ticket</span><b>Each guest</b></div><div class="receiptrow"><span>Per order</span><b>Once per booking</b></div><div class="receiptrow"><span>Per table / group</span><b>Once per group</b></div><p class="footnote">Selection caps are configuration limits only in this prototype. Live inventory enforcement must be server-side.</p></section><section class="panel"><h3>Reusable configurations</h3><p class="muted">Apply a dinner template rather than recreating all groups.</p><br>${btn('Browse templates',"go('templates')")}</section></div></div>`}
+function scopeName(s){return ({ticket:'Per ticket',order:'Per order',table:'Per table / group'})[s]||s}function addonScreen(){return heading('03','Add-on products','Sell independent optional products without increasing admission capacity.',btn('+ Create product',"edit('addons')",'primary'))+enabledNotice('addons')+`<section class="panel"><div class="paneltop"><div><h3>Products & stock</h3><p>Independent prices and available quantities</p></div></div><div class="tablewrap"><table><thead><tr><th>Product</th><th>Price</th><th>Stock cap</th><th>Selection level</th><th>Eligible tickets</th><th></th></tr></thead><tbody>${state.addons.map(a=>`<tr><td><strong>${esc(a.name)}</strong><small>${esc(a.desc)}</small></td><td>${money(a.price)}</td><td>${a.stock===''?'Unlimited':esc(a.stock)}</td><td>${scopeName(a.scope)}</td><td>${tags(a.tickets)}</td><td>${btn('Edit',`edit('addons','${a.id}')`,'small')}</td></tr>`).join('')||'<tr><td colspan="6">No products configured.</td></tr>'}</tbody></table></div></section><div class="hint">Use ticket options for included choices or upgrades tied to a ticket. Use add-ons for independent purchases, such as parking or merchandise, with their own fulfilment records.</div>`}
+function questionScreen(){return heading('04','Custom questions','Build structured forms without modifying the application code.',btn('+ Add question',"edit('questions')",'primary'))+enabledNotice('questions')+`<section class="panel"><div class="paneltop"><div><h3>Booking form questions</h3><p>Collect only the information required for your event.</p></div></div><div class="tablewrap"><table><thead><tr><th>Question</th><th>Field type</th><th>Scope</th><th>Requirement</th><th>Eligible tickets</th><th></th></tr></thead><tbody>${state.questions.map(q=>`<tr><td><strong>${esc(q.name)}</strong>${q.sensitive?'<small>Restricted information</small>':''}</td><td>${esc(q.kind)}</td><td>${scopeName(q.scope)}</td><td>${pill(q.required?'Required':'Optional',q.required?'gold':'off')}</td><td>${tags(q.tickets)}</td><td>${btn('Edit',`edit('questions','${q.id}')`,'small')}</td></tr>`).join('')||'<tr><td colspan="6">No custom questions configured.</td></tr>'}</tbody></table></div></section><div class="hint">Sensitive dietary or accessibility responses require restricted access, data minimisation and retention controls in the production system.</div>`}
+function infoScreen(){return heading('05','Information & instructions','Show important organiser-defined messages at the right stage of booking.',btn('+ Add instruction',"edit('info')",'primary'))+enabledNotice('info')+`<div class="twocol"><section class="panel"><div class="paneltop"><div><h3>Display messages</h3><p>Separate public information from customer responses.</p></div></div><div class="stack">${state.info.map(i=>`<div class="optioncard"><div class="paneltop"><h4>${esc(i.name)}</h4>${btn('Edit',`edit('info','${i.id}')`,'small')}</div><div class="hint">${esc(i.text)}</div><div>${tags(i.tickets)}</div><div class="meta">Show: ${i.places.map(esc).join(', ')} · ${i.ack?'Acknowledgement required':'Information only'}</div></div>`).join('')||'<div class="empty">No instructions configured.</div>'}</div></section><section class="panel"><h3>Customer preview</h3><div class="divider"></div><b>Adult dinner ticket</b><p>${money((state.tickets.find(t=>t.id==='adult')||state.tickets[0]||{id:'std',name:'Standard admission',price:0})?.price)}</p>${state.enabled.info?state.info.filter(i=>i.tickets.includes('adult')&&i.places.includes('selection')).map(i=>`<div class="hint"><b>${esc(i.name)}</b><br>${esc(i.text)}</div>`).join(''):''}<p class="subtle">Instructions can be optional and scoped to specific ticket types. The booking preview also demonstrates checkout placement.</p></section></div>`}
+const sampleSeed=[{id:'T-1001',guest:'Guest 1',type:'adult',table:'T01',main:'Roasted chicken',dessert:'Cheesecake',request:'Seat near friends',diet:'',status:'confirmed'},{id:'T-1002',guest:'Guest 2',type:'adult',table:'T01',main:'Grilled salmon',dessert:'Fruit salad',request:'',diet:'Gluten-free request',status:'confirmed'},{id:'T-1003',guest:'Guest 3',type:'vip',table:'T02',main:'Vegetarian risotto',dessert:'Fruit salad',request:'Birthday celebration',diet:'',status:'confirmed'},{id:'T-1004',guest:'Guest 4',type:'vip',table:'T02',main:'Vegan curry',dessert:'Chocolate cake',request:'',diet:'No dairy',status:'confirmed'},{id:'T-1005',guest:'Guest 5',type:'adult',table:'T03',main:'Roasted chicken',dessert:'Cheesecake',request:'',diet:'',status:'confirmed'},{id:'T-1006',guest:'Guest 6',type:'adult',table:'T03',main:'',dessert:'',request:'Accessible seating requested',diet:'',status:'confirmed'},{id:'T-1007',guest:'Guest 7',type:'child',table:'T03',main:'Pasta',dessert:'Fruit salad',request:'',diet:'',status:'confirmed'},{id:'T-1008',guest:'Guest 8',type:'adult',table:'T04',main:'Roasted chicken',dessert:'Cheesecake',request:'',diet:'',status:'cancelled'}];let sample=currentEvent.sample?sampleSeed:[];
+function requestScreen(){let req=sample.filter(x=>x.request&&x.status==='confirmed'&&(requestFilter==='all'||(state.requestStatus[x.id]||'New')===requestFilter));return heading('06','Customer requests','Configure customer comments and manage requests separately from standard questions.',btn('+ Add comments field',"edit('requests')",'primary'))+enabledNotice('requests')+`<section class="panel"><div class="paneltop"><div><h3>Comments fields</h3><p>Choose the label, scope and eligible ticket types.</p></div></div>${state.requests.map(r=>`<div class="optioncard" style="margin-bottom:10px"><div class="paneltop"><div><h4>${esc(r.name)}</h4><div class="meta">${scopeName(r.scope)} · ${r.required?'Required':'Optional'} · ${r.limit} characters</div></div>${btn('Edit',`edit('requests','${r.id}')`,'small')}</div><p class="muted">${esc(r.help)}</p>${tags(r.tickets)}</div>`).join('')||'<div class="empty">No comments fields configured.</div>'}</section><section class="panel"><div class="paneltop"><div><h3>Requests inbox</h3><p>Sample confirmed booking requests · No real customer data</p></div><select aria-label="Filter requests" onchange="requestFilter=this.value;render()">${['all','New','In review','Resolved','Unable to fulfil'].map(s=>`<option value="${s}" ${s===requestFilter?'selected':''}>${s==='all'?'All statuses':s}</option>`).join('')}</select></div><div class="tablewrap"><table><thead><tr><th>Ticket</th><th>Guest</th><th>Request</th><th>Action status</th></tr></thead><tbody>${req.map(r=>`<tr><td>${r.id}</td><td>${r.guest}</td><td class="requestnote">${esc(r.request)}</td><td><select aria-label="Status for ${r.id}" onchange="state.requestStatus['${r.id}']=this.value;save();render();toast('Request status saved')">${['New','In review','Resolved','Unable to fulfil'].map(s=>`<option ${s===(state.requestStatus[r.id]||'New')?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')||'<tr><td colspan="4">No matching requests.</td></tr>'}</tbody></table></div></section>`}
+function templateScreen(){return heading('07','Templates','Create reusable configurations, then assign them to one or more ticket types.',btn('+ Create template',"editTemplate()",'primary'))+enabledNotice('templates')+`<section class="panel"><div class="paneltop"><div><h3>Template library</h3><p>Templates store reusable snapshots of options, products, questions, instructions and requests.</p></div></div><div class="cards">${state.templates.map(t=>{let applied=state.tickets.filter(x=>(state.templateAssignments[x.id]||[]).some(a=>a.id===t.id));return `<div class="module"><span class="icon">${['dinner','conference','concert'].includes(t.id)?'STARTER':'CUSTOM'}</span><h4>${esc(t.name)}</h4><p>${esc(t.desc)}</p><p><b>${t.items.length} configuration item${t.items.length===1?'':'s'}</b> · ${esc([...new Set(t.items.map(i=>templateModules.find(m=>m[0]===i.module)?.[1]))].join(', '))}</p><p class="subtle">Applied to: ${applied.length?applied.map(x=>esc(x.name)).join(', '):'None'}</p><div class="actions" style="flex-wrap:wrap"><button class="primary small" onclick="templateDialog('${t.id}')" ${!state.enabled.templates||!state.tickets.length?'disabled':''}>Assign to tickets</button>${btn('Edit',`editTemplate('${t.id}')`,'small')}${btn('Duplicate',`editTemplate('${t.id}',true)`,'small')}${btn('Delete',`deleteTemplate('${t.id}')`,'small danger')}</div></div>`}).join('')||'<p>No templates yet. Create one to get started.</p>'}</div></section><section class="panel"><div class="paneltop"><div><h3>Ticket template assignments</h3><p>Shows previously applied snapshots. Editing a template does not automatically change ticket configurations.</p></div></div><div class="tablewrap"><table><thead><tr><th>Ticket type</th><th>Status</th><th>Applied templates</th><th></th></tr></thead><tbody>${state.tickets.map(t=>`<tr><td><b>${esc(t.name)}</b></td><td>${pill(t.status,t.status==='Active'?'green':'off')}</td><td>${assignmentTags(t)||'—'}</td><td>${btn('Assign template',`chooseTemplate('${t.id}')`,'small')} ${t.status==='Active'?btn('Preview',`openTicketPreview('${t.id}')`,'small'):''}</td></tr>`).join('')||'<tr><td colspan="4">Create a ticket type first.</td></tr>'}</tbody></table></div></section><div class="hint">Create your options, products and questions in their own modules, then select them when building a template. Assigning copies configuration into the selected ticket types; inactive tickets remain hidden from booking preview.</div>`}
+function openTicketPreview(t){if(!activeTickets().some(x=>x.id===t))return toast('Activate this ticket to preview it.');preview.ticket=t;preview.guest=0;preview.errors=[];go('preview')}
+let templateCandidates=[];
+function editTemplate(tid,duplicate=false){let t=state.templates.find(x=>x.id===tid),keep=t?.items||[];templateCandidates=[];let seen=new Set();function add(module,config,selected,source){let key=module+':'+JSON.stringify(config);if(seen.has(key))return;seen.add(key);templateCandidates.push({module,config:structuredClone(config),selected,source})}keep.forEach(i=>add(i.module,i.config,true,'Saved snapshot'));for(let [m] of templateModules)for(let x of state[m].filter(x=>!x.archived))add(m,templateConfig(x),false,'Event configuration');$('modalTitle').textContent=duplicate?'Duplicate template':t?'Edit template':'Create template';$('modalBody').innerHTML=field('Template name','name',t?(duplicate?t.name+' (copy)':t.name):'','text','required maxlength="100"')+area('Description','desc',t?.desc||'')+`<p class="muted">Choose existing configuration items to include. Each selected item is saved as an independent snapshot.</p>${templateModules.map(([m,label])=>{let rows=templateCandidates.map((x,i)=>({...x,i})).filter(x=>x.module===m);return `<div class="field"><span><b>${label}</b></span><div class="checks" style="display:grid;gap:6px">${rows.map(x=>`<label><input type="checkbox" name="items" value="${x.i}" ${x.selected?'checked':''}> <span>${esc(x.config.name)} <small>${esc(x.source)}${x.config.choices?Array.isArray(x.config.choices)?' · '+esc(x.config.choices.map(c=>c.name).join(', ')):'':''}</small></span></label>`).join('')||'<small>No items configured in this module.</small>'}</div></div>`}).join('')}`;$('deleteArea').innerHTML='';$('editor').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),name=String(f.get('name')||'').trim(),desc=String(f.get('desc')||'').trim(),items=f.getAll('items').map(i=>{let {module,config}=templateCandidates[Number(i)];return {module,config:structuredClone(config)}});if(!name||!items.length)return toast('Enter a name and select at least one configuration item.');if(new Set(items.map(i=>i.module+':'+norm(i.config.name))).size!==items.length)return toast('Select only one version of each named configuration item.');let targetId=t&&!duplicate?t.id:id();if(state.templates.some(x=>x.id!==targetId&&norm(x.name)===norm(name)))return toast('A template with this name already exists.');let out={id:targetId,name,desc,items};if(t&&!duplicate)state.templates=state.templates.map(x=>x.id===t.id?out:x);else state.templates.push(out);save();closeModal();render();toast('Template saved. Assign it to ticket types when ready.')};$('dialog').showModal()}
+function norm(s){return String(s||'').trim().toLowerCase()}
+function sameConfig(a,b){function canonical(x){return Array.isArray(x)?x.map(canonical):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x}return JSON.stringify(canonical(a))===JSON.stringify(canonical(b))}
+function deleteTemplate(tid){let t=state.templates.find(x=>x.id===tid);if(!t)return;if(state.tickets.some(x=>(state.templateAssignments[x.id]||[]).some(a=>a.id===tid)))return toast('Template is assigned. Unassign it from every ticket first.');if(!confirm('Delete this template? Previously applied ticket configurations will be retained.'))return;state.templates=state.templates.filter(x=>x.id!==tid);save();render();toast('Template deleted. Existing ticket configurations retained.')}
+function chooseTemplate(target){if(!state.enabled.templates)return toast('Enable the templates module first.');if(!state.templates.length)return toast('Create a template first.');$('modalTitle').textContent='Choose a template';$('modalBody').innerHTML=selectField('Template','template',state.templates[0].id,state.templates.map(t=>[t.id,t.name]));$('deleteArea').innerHTML='';$('editor').onsubmit=e=>{e.preventDefault();let tid=new FormData(e.target).get('template');closeModal();templateDialog(tid,target)};$('dialog').showModal()}
+function templateDialog(tid,target){let t=state.templates.find(x=>x.id===tid);if(!t||!state.enabled.templates)return toast('Template unavailable.');$('modalTitle').textContent='Assign '+t.name;$('modalBody').innerHTML=ticketChecks(target?[target]:[])+`<div class="field"><span>Matching configuration names</span><select name="mode"><option value="replace">Replace matching items for selected tickets only</option><option value="skip">Keep existing matching items</option></select><small>Other ticket types and non-matching items are unchanged. Identical items are reused; duplicates are not added.</small></div><div class="hint"><b>Includes ${t.items.length} item(s)</b><br>${t.items.map(i=>esc(i.config.name)+' · '+esc(templateModules.find(m=>m[0]===i.module)?.[1])).join('<br>')}</div><p class="muted">This will enable the applicable modules. Existing bookings are not changed (prototype has no live bookings).</p>`;$('deleteArea').innerHTML='';$('editor').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),targets=f.getAll('tickets').filter(id=>state.tickets.some(x=>x.id===id)),replace=f.get('mode')==='replace';if(!targets.length)return toast('Select at least one ticket type.');let added=0,reused=0,skipped=0;for(let target of targets){let targetSkipped=0;for(let [module] of templateModules)for(let x of state[module]){let a=x.assignmentSources?.[target];if(a?.templates.includes(tid)&&!t.items.some(i=>i.module===module&&sameConfig(i.config,templateConfig(x)))){a.templates=a.templates.filter(z=>z!==tid);if(!a.manual&&!a.templates.length)unlinkItem(x,target);}}for(let {module,config} of t.items){let list=state[module],matches=list.filter(x=>x.tickets.includes(target)&&norm(x.name)===norm(config.name)),exact=matches.find(x=>sameConfig(templateConfig(x),config));if(matches.length&&!replace){if(exact&&matches.length===1){linkTemplate(exact,target,tid);reused++;}else{skipped++;targetSkipped++;}state.enabled[module]=true;continue}let chosen=exact||list.find(x=>!x.archived&&sameConfig(templateConfig(x),config));if(!chosen){chosen={...structuredClone(config),id:id(),tickets:[],templateSource:tid};list.push(chosen);added++}else reused++;for(let x of matches)if(x!==chosen)unlinkItem(x,target);linkTemplate(chosen,target,tid);state[module]=list;state.enabled[module]=true}let a=state.templateAssignments[target]||[];state.templateAssignments[target]=[...a.filter(x=>x.id!==tid),{id:tid,name:t.name+(targetSkipped?' (partial)':''),date:new Date().toISOString()}];}preview.errors=[];save();closeModal();render();toast(`Applied to ${targets.length} ticket type(s): ${added} new, ${reused} reused, ${skipped} skipped.`)};$('dialog').showModal()}
+function field(label,name,value='',type='text',extra=''){return `<div class="field"><label for="f-${name}">${label}</label><input id="f-${name}" name="${name}" type="${type}" value="${esc(value)}" ${extra}></div>`}function area(label,name,value='',extra=''){return `<div class="field"><label for="f-${name}">${label}</label><textarea id="f-${name}" name="${name}" ${extra}>${esc(value)}</textarea></div>`}function selectField(label,name,value,options){return `<div class="field"><label for="f-${name}">${label}</label><select id="f-${name}" name="${name}">${options.map(([k,v])=>`<option value="${esc(k)}" ${k===value?'selected':''}>${esc(v)}</option>`).join('')}</select></div>`}function check(label,name,val){return `<label class="checkline" style="margin:8px 0 13px"><input type="checkbox" name="${name}" ${val?'checked':''}>${label}</label>`}function ticketChecks(ids){return `<div class="field"><span>Apply to ticket types (optional for library items)</span><small>Leave unassigned to reuse later or include in a template.</small><div class="checks">${state.tickets.map(t=>`<label><input type="checkbox" name="tickets" value="${t.id}" ${ids.includes(t.id)?'checked':''}>${esc(t.name)}${t.status!=='Active'?' (inactive)':''}</label>`).join('')}</div></div>`}function scopeField(v,table=true){return selectField('Collection level','scope',v,[['ticket','Per individual ticket'],['order','Per order'],...(table?[['table','Per table / group']]:[])])}function choiceRow(c={name:'',price:0,stock:''}){return `<div class="choiceedit" style="display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:6px;margin-bottom:7px"><input aria-label="Choice name" name="choiceName" placeholder="Choice name" value="${esc(c.name)}" required><input aria-label="Additional price" name="choicePrice" type="number" min="0" step="0.01" placeholder="£ extra" value="${esc(c.price)}" required><input aria-label="Choice stock cap" name="choiceStock" type="number" min="0" step="1" placeholder="No cap" value="${esc(c.stock)}"><button type="button" class="small danger" onclick="this.parentElement.remove()">×</button></div>`}function addChoice(){$('choiceList').insertAdjacentHTML('beforeend',choiceRow())}function closeModal(){$('dialog').close()}
+function edit(k,itemId){let obj=state[k].find(x=>x.id===itemId)||{},existing=!!itemId;if(obj.archived)return toast('Restore this archived configuration before editing.');let labels={tickets:'ticket type',options:'option group',addons:'add-on product',questions:'custom question',info:'instruction',requests:'comments field'};$('modalTitle').textContent=(existing?'Edit ':'Create ')+labels[k];let html=field('Name / label','name',obj.name||'','text','required maxlength="100"');if(k==='tickets'){return editTicketV5(obj,existing)}else{html+=ticketChecks((obj.tickets||[]).filter(t=>obj.assignmentSources?.[t]?.manual??true))+`<p class="smallnote">Direct assignments only. Template-supplied assignments remain until the template is unassigned.</p>`;if(k==='options'){html+=`<div class="formgrid">${scopeField(obj.scope||'ticket')}${selectField('Selection type','kind',obj.kind||'single',[['single','Select one'],['multiple','Select multiple']])}${field('Amendment deadline','deadline',obj.deadline||'','date')}</div>${check('Mandatory selection','required',obj.required??true)}<div class="field"><span>Available choices</span><small>Name / additional price (£) / inventory cap (blank = no cap)</small><div id="choiceList">${(obj.choices||[{name:'',price:0,stock:''},{name:'',price:0,stock:''}]).map(choiceRow).join('')}</div><button type="button" onclick="addChoice()">+ Add choice</button></div>`}else if(k==='addons'){html+=`<div class="formgrid">${field('Price (£)','price',obj.price??0,'number','required min="0" step="0.01"')}${field('Stock cap (blank = unlimited)','stock',obj.stock??'','number','min="0" step="1"')}${scopeField(obj.scope||'order',false)}</div>${area('Product description','desc',obj.desc||'')}`}else if(k==='questions'){html+=`<div class="formgrid">${selectField('Answer type','kind',obj.kind||'text',[['text','Short text'],['textarea','Long text'],['select','Dropdown'],['number','Number'],['date','Date'],['checkbox','Yes / no']])}${scopeField(obj.scope||'ticket')}</div>${area('Dropdown choices (one per line, if applicable)','choices',obj.choices||'')}${field('Help text','help',obj.help||'')}${check('Mandatory answer','required',obj.required)}${check('Sensitive information (restricted access in production)','sensitive',obj.sensitive)}`}else if(k==='info'){html+=area('Message to display','text',obj.text||'','required')+`<div class="field"><span>Display locations</span><div class="checks">${['selection','checkout','confirmation','PDF ticket'].map(p=>`<label><input type="checkbox" name="places" value="${p}" ${(obj.places||['selection']).includes(p)?'checked':''}>${p}</label>`).join('')}</div></div>${check('Require customer acknowledgement','ack',obj.ack)}`}else if(k==='requests'){html+=scopeField(obj.scope||'order')+field('Maximum characters','limit',obj.limit||500,'number','required min="1" max="2000" step="1"')+area('Help text / limitations','help',obj.help||'')+check('Mandatory response','required',obj.required)}}$('modalBody').innerHTML=html+(existing?usageNotice(k,obj):'');$('deleteArea').innerHTML=existing?`<button type="button" class="danger" onclick="removeItem('${k}','${itemId}')">Delete</button>${historical(k,obj)?` <button type="button" onclick="archiveItem('${k}','${itemId}')">Archive</button>`:''}`:'';$('editor').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),v=n=>String(f.get(n)||'').trim(),num=n=>Number(v(n)),base={id:itemId||id(),name:v('name')};if(!base.name)return toast('Enter a name');if(k!=='tickets'){base.tickets=f.getAll('tickets');}let out;if(k==='tickets')out={...base,price:num('price'),qty:num('qty'),sold:obj.sold||0,status:v('status'),desc:v('desc')};if(k==='options'){let names=f.getAll('choiceName'),prices=f.getAll('choicePrice'),stocks=f.getAll('choiceStock');if(!names.length||names.some(n=>!n.trim()))return toast('Add at least one named choice');if(new Set(names.map(n=>n.trim().toLowerCase())).size!==names.length)return toast('Choice names must be unique');out={...base,scope:v('scope'),kind:v('kind'),required:f.has('required'),deadline:v('deadline'),choices:names.map((n,i)=>({name:n.trim(),price:Number(prices[i]),stock:stocks[i]===''?'':Number(stocks[i])}))}}if(k==='addons')out={...base,price:num('price'),stock:v('stock')===''?'':num('stock'),scope:v('scope'),desc:v('desc')};if(k==='questions'){if(v('kind')==='select'&&!v('choices'))return toast('Enter dropdown choices');out={...base,kind:v('kind'),scope:v('scope'),required:f.has('required'),sensitive:f.has('sensitive'),choices:v('choices'),help:v('help')}}if(k==='info'){let places=f.getAll('places');if(!places.length)return toast('Select at least one display location');if(f.has('ack')&&!places.some(p=>['selection','checkout'].includes(p)))return toast('Acknowledgement requires selection or checkout placement');out={...base,text:v('text'),places,ack:f.has('ack')}}if(k==='requests')out={...base,scope:v('scope'),limit:num('limit'),help:v('help'),required:f.has('required')};if(k!=='tickets'){let direct=new Set(out.tickets);out.tickets=[...new Set([...out.tickets,...(obj.tickets||[]).filter(t=>obj.assignmentSources?.[t]?.templates?.length)])];out.assignmentSources=Object.fromEntries(out.tickets.map(t=>[t,{manual:direct.has(t),templates:[...(obj.assignmentSources?.[t]?.templates||[])]}]));if(obj.templateSource)out.templateSource=obj.templateSource;}if(existing&&historical(k,obj)&&!sameConfig(templateConfig(obj),templateConfig(out)))return toast('Historical usage: definition is protected. Create a new configuration for future bookings.');if(existing)state[k]=state[k].map(x=>x.id===itemId?out:x);else state[k].push(out);save();closeModal();render();toast('Configuration saved')};$('dialog').showModal()}
+function removeItem(k,itemId){let obj=state[k].find(x=>x.id===itemId);if(!obj)return;if(k!=='tickets'){if(obj.tickets.length)return toast('Cannot delete: assigned to ticket types. Remove assignments first.');if(historical(k,obj))return toast('Cannot delete: historical usage. Archive this configuration instead.');if(templateRefs(k,obj).length)return toast('Cannot delete: included in a saved template snapshot. Remove it from the template first.');}if(k==='tickets'&&(state.tickets.find(t=>t.id===itemId)?.sold||0)>0)return toast('Tickets with issued inventory cannot be deleted. Set inactive instead.');if(!confirm('Delete this prototype configuration?'))return;state[k]=state[k].filter(x=>x.id!==itemId);if(k==='tickets')delete state.templateAssignments[itemId];if(k==='tickets')for(let x of ['options','addons','questions','info','requests'])state[x].forEach(i=>unlinkItem(i,itemId));save();closeModal();render();toast('Configuration removed')}
+function applicable(k){return state.enabled[k]?state[k].filter(x=>!x.archived&&x.tickets.includes(preview.ticket)):[]}function keyFor(o,guest=preview.guest){return `${preview.ticket}:${o.id}:${o.scope==='ticket'?guest:o.scope}`};function setAns(k,v){preview.answers[k]=v;preview.errors=[];updateTotal()}function multiAns(k,v,checked){let a=preview.answers[k]||[];preview.answers[k]=checked?[...a,v]:a.filter(x=>x!==v);preview.errors=[];updateTotal()}function setExtra(k,v){preview.extras[k]=Math.max(0,Math.floor(Number(v)||0));preview.errors=[];updateTotal()}function updateTotal(){document.querySelectorAll('[data-multi-label]').forEach(el=>{let v=preview.answers[el.dataset.multiLabel];el.textContent=Array.isArray(v)&&v.length?v.join(', '):'Choose one or more'});if($('previewSummary'))$('previewSummary').innerHTML=summaryContent();if($('validationErrors'))$('validationErrors').innerHTML=''}function scopes(o){return o.scope==='ticket'?Array.from({length:guestCount()},(_,i)=>i):[0]}function totals(){let t=state.tickets.find(t=>t.id===preview.ticket),base=(t?.price||0)*preview.qty,extras=0;for(let o of applicable('options'))for(let g of scopes(o)){let ans=preview.answers[keyFor(o,g)],arr=Array.isArray(ans)?ans:[ans];extras+=o.choices.filter(c=>arr.includes(c.name)).reduce((a,c)=>a+Number(c.price),0)}for(let a of applicable('addons'))for(let g of scopes(a))extras+=(preview.extras[keyFor(a,g)]||0)*a.price;return {base,extras,total:base+extras}}function summaryContent(){let t=state.tickets.find(x=>x.id===preview.ticket),a=totals(),opts=applicable('options'),ads=applicable('addons');function rows(g,scope){let os=opts.filter(o=>scope==='ticket'?o.scope==='ticket':o.scope!=='ticket'),as=ads.filter(o=>scope==='ticket'?o.scope==='ticket':o.scope!=='ticket');return os.map(o=>{let v=preview.answers[keyFor(o,g)],chosen=o.choices.filter(c=>(Array.isArray(v)?v:[v]).includes(c.name));return `<div class="selection-row"><span>${esc(o.name)}</span><b class="${chosen.length?'':'unselected'}">${chosen.length?chosen.map(c=>esc(c.name)+(Number(c.price)?' (+'+money(c.price)+')':'')).join('<br>'):o.required?'Not selected':'—'}</b></div>`}).join('')+as.filter(o=>preview.extras[keyFor(o,g)]>0).map(o=>`<div class="selection-row"><span>${esc(o.name)}</span><b>${preview.extras[keyFor(o,g)]} × ${money(o.price)}</b></div>`).join('')}
+return `<h3>Booking summary</h3><div class="receiptrow"><span>${preview.qty} × ${esc(t?.name||'Ticket')}</span><b>${money(a.base)}</b></div>${readyForGuests(t)&&[...opts,...ads,...applicable('questions'),...applicable('requests')].some(o=>o.scope==='ticket')?`<div class="divider"></div><h4>All guest selections</h4><div class="selection-cards">${Array.from({length:guestCount()},(_,g)=>{let pending=[...opts,...applicable('questions'),...applicable('requests')].filter(o=>o.scope==='ticket'&&o.required&&!validResponse(o,g)).length;return `<div class="selection-card"><div class="selection-head"><b>${esc(guestLabel(g))}</b><span class="${pending?'unselected':'selection-complete'}">${pending?pending+' outstanding':'Complete'}</span><button class="small" onclick="preview.guest=${g};render()">Edit</button></div>${rows(g,'ticket')}${responseSummary(g,'ticket')}</div>`}).join('')}</div>`:''}${scopeSummary()}${responseSummary(0,'order')}${readyForGuests(t)?groupIds().map((g,i)=>responseSummary(i,'table')).join(''):''}${opts.length||ads.length?`<div class="receiptrow"><span>Options & add-ons</span><b>${money(a.extras)}</b></div>`:''}${seatSummary()}<div class="receiptrow total"><span>Total</span><span>${money(a.total)}</span></div><button class="primary" style="width:100%;margin-top:10px" onclick="validatePreview()">Validate booking</button><p class="footnote">Preview only. No payment or live order will be created.</p>`}
+function changePreviewTicket(v){if(!activeTickets().some(t=>t.id===v)){ensurePreviewTicket();render();return toast('Only active ticket types can be selected.')}preview.ticket=v;preview.guest=0;preview.errors=[];render()}function changePreviewQty(v){preview.qty=Math.max(1,Math.min(10,Number(v)||1));preview.guest=Math.min(preview.guest,preview.qty-1);preview.errors=[];render()}function optionInput(o){let k=keyFor(o),v=preview.answers[k],required=o.required?' *':' (optional)',label=esc(o.name)+required;let choiceLabel=c=>esc(c.name)+(Number(c.price)?' (+'+money(c.price)+')':'');return `<div class="field"><span>${label} <span class="subtle">${scopeName(o.scope)}</span></span>${o.kind==='multiple'?`<details class="option-dropdown"><summary aria-label="${esc(o.name)}"><span data-multi-label="${esc(k)}">${Array.isArray(v)&&v.length?esc(v.join(', ')):'Choose one or more'}</span><span aria-hidden="true">⌄</span></summary><div class="checks dropdown-choices">${o.choices.map(c=>`<label><input type="checkbox" name="${esc(k)}" ${Array.isArray(v)&&v.includes(c.name)?'checked':''} data-choice="${esc(c.name)}" onchange="multiAns('${k}',this.dataset.choice,this.checked)">${choiceLabel(c)}</label>`).join('')}</div></details>`:`<select aria-label="${esc(o.name)}" onchange="setAns('${k}',this.value)"><option value="">Choose ${esc(o.name.toLowerCase())}</option>${o.choices.map(c=>`<option value="${esc(c.name)}" ${v===c.name?'selected':''}>${choiceLabel(c)}</option>`).join('')}</select>`}</div>`}function applyGuestOptions(){for(let o of applicable('options').filter(o=>o.scope==='ticket')){let v=preview.answers[keyFor(o)];if(v!==undefined)for(let g=0;g<guestCount();g++)preview.answers[keyFor(o,g)]=Array.isArray(v)?[...v]:v}preview.errors=[];render();toast('Selected ticket options copied to all guests')}
+function questionInput(q,isRequest=false){let k=keyFor(q),v=preview.answers[k]??'',type=isRequest?'textarea':q.kind,html;if(type==='textarea')html=`<textarea aria-label="${esc(q.name)}" maxlength="${q.limit||2000}" oninput="setAns('${k}',this.value)">${esc(v)}</textarea>`;else if(type==='select')html=`<select aria-label="${esc(q.name)}" onchange="setAns('${k}',this.value)"><option value="">Choose an option</option>${q.choices.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>`<option ${s===v?'selected':''}>${esc(s)}</option>`).join('')}</select>`;else if(type==='checkbox')html=`<select aria-label="${esc(q.name)}" onchange="setAns('${k}',this.value)"><option value="">Select</option><option ${v==='Yes'?'selected':''}>Yes</option><option ${v==='No'?'selected':''}>No</option></select>`;else html=`<input aria-label="${esc(q.name)}" type="${['number','date'].includes(type)?type:'text'}" value="${esc(v)}" oninput="setAns('${k}',this.value)">`;return `<div class="field"><span>${esc(q.name)} ${q.required?'*':'(optional)'} <span class="subtle">${scopeName(q.scope)}</span></span>${q.help?`<small>${esc(q.help)}</small>`:''}${html}</div>`}function addonInput(a){let k=keyFor(a);return `<div class="field"><span>${esc(a.name)} · ${money(a.price)} <span class="subtle">${scopeName(a.scope)}</span></span><small>${esc(a.desc)}</small><input aria-label="${esc(a.name)} quantity" type="number" min="0" max="${a.stock===''?100:a.stock}" step="1" value="${preview.extras[k]||0}" onchange="setExtra('${k}',this.value)"></div>`}function infoBlock(place){return applicable('info').filter(i=>i.places.includes(place)).map(i=>`<div class="hint"><b>${esc(i.name)}</b><br>${esc(i.text)}${i.ack?`<label class="checkline" style="margin-top:8px"><input type="checkbox" ${preview.ack[i.id]?'checked':''} onchange="preview.ack['${i.id}']=this.checked;updateTotal()">I have read and understood this information.</label>`:''}</div>`).join('')}
+function previewScreen(){let t=state.tickets.find(x=>x.id===preview.ticket),opts=applicable('options'),qs=applicable('questions'),rs=applicable('requests'),ads=applicable('addons'),fields=[...opts,...qs,...rs,...ads],hasGuest=fields.some(o=>o.scope==='ticket'),hasGroup=fields.some(o=>o.scope!=='ticket');if(!t||t.status!=='Active')return heading('08','Preview & validation','No active ticket types are available.')+`<section class="panel"><h3>No tickets available</h3><p class="muted">Activate or create a ticket type before testing the customer booking experience. Inactive tickets are hidden from customers.</p>${btn('Manage ticket types',"go('tickets')",'primary')}</section>`;return heading('08','Preview & validation','Test the assembled customer journey. No live transaction is created.',btn('Reset selections',"clearSelections();render()")+btn('Export preview selections','exportPreview()'))+`<div class="twocol"><section class="panel previewform"><div class="previewhead"><small>${esc((window._rxOrgName||'ROXSEL BOX OFFICE').toUpperCase())}</small><h2>${esc(currentEvent.name)}</h2><p>${esc(currentEvent.meta)}</p></div><div class="formgrid">${`<div class="field"><label>Ticket type</label><select onchange="changePreviewTicket(this.value)">${activeTickets().map(t=>`<option value="${t.id}" ${t.id===preview.ticket?'selected':''}>${esc(t.name)} · ${money(t.price)}</option>`).join('')}</select></div><div class="field"><label>${t.unit==='table'?'Number of tables':'Quantity'}</label><select onchange="changePreviewQty(this.value)">${Array.from({length:Math.min(10,ticketAvailable(t))},(_,i)=>`<option ${i+1===preview.qty?'selected':''}>${i+1}</option>`).join('')||'<option value="0">Sold out</option>'}</select></div>`}</div><p class="muted" style="margin-bottom:12px">${esc(t.desc)}</p>${t.status!=='Active'?'<div class="hint">This ticket is inactive and cannot pass booking validation.</div>':''}${infoBlock('selection')}${seatPicker(t)}${hasGuest&&readyForGuests(t)?`<div class="divider"></div><div class="paneltop"><div><h3>Individual guest details</h3><p>Every ticket has its own selections.</p></div></div><div class="tabs">${Array.from({length:guestCount()},(_,i)=>`<button class="small ${i===preview.guest?'active':''}" onclick="preview.guest=${i};render()">${esc(guestLabel(i))}</button>`).join('')}</div>${opts.filter(o=>o.scope==='ticket').map(optionInput).join('')}${guestCount()>1&&opts.some(o=>o.scope==='ticket')?`<button class="small" onclick="applyGuestOptions()">Apply selected options to all guests</button><p class="footnote">Copies ticket options only, not guest details or dietary notes.</p>`:''}${qs.filter(q=>q.scope==='ticket').map(q=>questionInput(q)).join('')}${ads.filter(a=>a.scope==='ticket').map(addonInput).join('')}${rs.filter(q=>q.scope==='ticket').map(q=>questionInput(q,true)).join('')}`:''}${hasGroup?groupFields(opts,qs,ads,rs,t):''}${infoBlock('checkout')}<div id="validationErrors">${preview.errors.map(e=>`<div class="error">${esc(e)}</div>`).join('')}</div></section><div class="summary"><section class="panel" id="previewSummary">${summaryContent()}</section>${applicable('info').some(i=>i.places.includes('confirmation')||i.places.includes('PDF ticket'))?`<section class="panel"><h3>Confirmation / ticket text</h3><p class="muted">Configured messages appear here as a preview of downstream outputs.</p><div class="divider"></div>${applicable('info').filter(i=>i.places.includes('confirmation')||i.places.includes('PDF ticket')).map(i=>`<div class="hint"><b>${esc(i.name)}</b><br>${esc(i.text)}<div class="subtle">${i.places.filter(p=>p==='confirmation'||p==='PDF ticket').join(' · ')}</div></div>`).join('')||'<p class="muted">No messages configured.</p>'}<p class="footnote">Seating and availability are simulated locally. No live seats are held or booked.</p></section>`:''}</div></div>`}
+function validatePreview(){let errors=[],t=state.tickets.find(x=>x.id===preview.ticket);if(!t||t.status!=='Active'){ensurePreviewTicket();render();return toast('No active ticket selected. Booking cannot be validated.');}errors.push(...admissionErrors(t));for(let o of [...applicable('options'),...applicable('questions'),...applicable('requests')])if(o.required)for(let g of scopes(o)){let v=preview.answers[keyFor(o,g)];if(v===undefined||v===''||(Array.isArray(v)&&!v.length)||typeof v==='string'&&!v.trim())errors.push(`${o.scope==='ticket'?guestLabel(g)+': ':o.scope==='table'?groupLabel(g)+': ':''}${o.name} is required.`)}for(let i of applicable('info'))if(i.ack&&!preview.ack[i.id])errors.push('Please acknowledge: '+i.name);for(let o of applicable('options'))for(let g of scopes(o)){let v=preview.answers[keyFor(o,g)],arr=Array.isArray(v)?v:v?[v]:[];if(arr.some(n=>!o.choices.some(c=>c.name===n)))errors.push(`${o.name}: select a currently available choice.`)}for(let o of applicable('options'))for(let c of o.choices)if(c.stock!==''){let q=scopes(o).filter(g=>{let v=preview.answers[keyFor(o,g)];return Array.isArray(v)?v.includes(c.name):v===c.name}).length;if(q>Number(c.stock))errors.push(`${c.name} exceeds its configured option cap.`)}for(let a of applicable('addons'))if(a.stock!==''&&scopes(a).reduce((s,g)=>s+(preview.extras[keyFor(a,g)]||0),0)>Number(a.stock))errors.push(`${a.name} exceeds its configured stock cap.`);preview.errors=errors;if(errors.length){render();$('validationErrors').scrollIntoView({block:'nearest'});toast('Review '+errors.length+' validation issue(s)')}else toast('Booking configuration validated. No order created.')}
+function reportRows(){return sample.filter(r=>r.status==='confirmed'&&(reportFilter==='all'||r.type===reportFilter)&&[r.id,r.guest,r.table,r.main,r.dessert,r.request,r.diet].join(' ').toLowerCase().includes(reportSearch.toLowerCase()))}function counts(rows,key){return Object.entries(rows.reduce((a,r)=>{let k=r[key]||'Not selected';a[k]=(a[k]||0)+1;return a},{}))}function reportScreen(){let rows=reportRows(),selected=rows.filter(r=>r.main).length;let tabs=[['summary','Catering summary'],['detail','Attendee selections'],['table','Table-wise catering'],['requests','Special requests']];let body='';if(reportTab==='summary'){body=`<div class="metrics">${[['Confirmed guests',rows.length],['Main selected',selected],['Outstanding',rows.length-selected],['Special requests',rows.filter(r=>r.request).length]].map(([t,v])=>`<div class="metric"><span>${t}</span><strong>${v}</strong><small>Filtered sample records</small></div>`).join('')}</div><div class="twocol">${[['main','Main course'],['dessert','Dessert']].map(([k,t])=>`<section class="panel"><h3>${t} selections</h3><div class="divider"></div>${counts(rows,k).map(([n,v])=>`<div class="receiptrow"><span>${esc(n)}</span><b>${v}</b></div><div class="bar"><i style="width:${v/Math.max(rows.length,1)*100}%"></i></div>`).join('')||'<p class="muted">No matching records.</p>'}</section>`).join('')}</div>`}else if(reportTab==='detail'){body=`<section class="panel"><div class="tablewrap"><table><thead><tr><th>Ticket</th><th>Guest</th><th>Table</th><th>Ticket type</th><th>Main course</th><th>Dessert</th><th>Dietary / allergy notes*</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.id}</td><td>${r.guest}</td><td>${r.table}</td><td>${esc(state.tickets.find(t=>t.id===r.type)?.name||r.type)}</td><td>${r.main||'Outstanding'}</td><td>${r.dessert||'Outstanding'}</td><td>${esc(r.diet||'—')}</td></tr>`).join('')}</tbody></table></div><p class="footnote">*Production access must be restricted to authorised staff.</p></section>`}else if(reportTab==='table'){let tables=[...new Set(rows.map(r=>r.table))];body=`<section class="panel"><div class="tablewrap"><table><thead><tr><th>Table</th><th>Guests</th><th>Main course breakdown</th><th>Dessert breakdown</th></tr></thead><tbody>${tables.map(t=>{let r=rows.filter(x=>x.table===t);return `<tr><td><strong>${t}</strong></td><td>${r.length}</td><td>${counts(r,'main').map(([n,v])=>`${esc(n)} × ${v}`).join('<br>')}</td><td>${counts(r,'dessert').map(([n,v])=>`${esc(n)} × ${v}`).join('<br>')}</td></tr>`}).join('')}</tbody></table></div></section>`}else body=`<section class="panel"><div class="tablewrap"><table><thead><tr><th>Ticket</th><th>Guest</th><th>Table</th><th>Request</th><th>Status</th></tr></thead><tbody>${rows.filter(r=>r.request).map(r=>`<tr><td>${r.id}</td><td>${r.guest}</td><td>${r.table}</td><td>${esc(r.request)}</td><td>${pill(state.requestStatus[r.id]||'New','off')}</td></tr>`).join('')}</tbody></table></div></section>`;return heading('09','Reports & fulfilment','Operational reports for catering, table service and special requests.',btn('Export current report (CSV)','exportReport()','primary'))+`<div class="hint">Sample historical records only. Cancelled tickets are excluded. Preview selections do not create live orders or change these reports.</div><div class="tabs">${tabs.map(([k,t])=>`<button class="${reportTab===k?'active':''}" onclick="reportTab='${k}';render()">${t}</button>`).join('')}</div><div class="filters"><select aria-label="Filter ticket type" onchange="reportFilter=this.value;render()"><option value="all">All ticket types</option>${state.tickets.map(t=>`<option value="${t.id}" ${reportFilter===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select><input aria-label="Search report" placeholder="Search ticket, guest or table" value="${esc(reportSearch)}" onchange="reportSearch=this.value;render()">${btn('Clear filters',"reportFilter='all';reportSearch='';render()",'small')}</div>${body}`}
+function exportReport(){let r=reportRows(),data;if(reportTab==='summary')data=[['Option group','Choice','Quantity'],...['main','dessert'].flatMap(k=>counts(r,k).map(([n,v])=>[k,n,v]))];else if(reportTab==='table')data=[['Table','Guests','Main selections','Dessert selections'],...[...new Set(r.map(x=>x.table))].map(t=>{let a=r.filter(x=>x.table===t);return [t,a.length,counts(a,'main').map(([n,v])=>`${n}: ${v}`).join('; '),counts(a,'dessert').map(([n,v])=>`${n}: ${v}`).join('; ')]})];else if(reportTab==='requests')data=[['Ticket','Guest','Table','Request','Status'],...r.filter(x=>x.request).map(x=>[x.id,x.guest,x.table,x.request,state.requestStatus[x.id]||'New'])];else data=[['Ticket','Guest','Table','Ticket type','Main course','Dessert','Dietary notes'],...r.map(x=>[x.id,x.guest,x.table,state.tickets.find(t=>t.id===x.type)?.name||x.type,x.main,x.dessert,x.diet])];let csv=data.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n'),url=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=`roxsel-${reportTab}-sample.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('CSV report exported')}
+
+/* V5 admission and optional assignment extensions */
+const libraryFilter={};
+function applyLibraryFilter(){if(!templateModules.some(([m])=>m===page))return;let panel=$('content');let controls=document.createElement('div');controls.className='filters';controls.innerHTML=`<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" ${libraryFilter[page]?'checked':''} onchange="libraryFilter[page]=this.checked;applyLibraryFilter()"> Show unassigned configurations only</label>`;panel.querySelector('[data-library-filter]')?.remove();controls.dataset.libraryFilter='1';panel.querySelector('.headline').after(controls);for(let row of panel.querySelectorAll('.optioncard,tbody tr')){if(!row.querySelector('button[onclick^="edit("]'))continue;row.style.display=libraryFilter[page]&&!row.textContent.includes('No ticket types assigned')?'none':''}}
+function validResponse(o,g){let v=preview.answers[keyFor(o,g)];return Array.isArray(v)?v.length>0:v!==undefined&&String(v).trim()!==''}
+function responseSummary(g,scope){let fields=[...applicable('questions'),...applicable('requests')].filter(o=>o.scope===scope);if(!fields.length)return '';let rows=fields.map(o=>{let v=preview.answers[keyFor(o,g)];return `<div class="selection-row"><span>${esc(o.name)}</span><b>${esc(v||'—')}</b></div>`}).join('');return scope==='ticket'?rows:`<div class="selection-card"><b>${scope==='order'?'Booking responses':esc(groupLabel(g))+' responses'}</b>${rows}</div>`}
+function exportPreview(){let t=state.tickets.find(t=>t.id===preview.ticket);if(!t||!readyForGuests(t))return toast('Select the required seats or tables first.');let a=areaOf(t),fields=[...applicable('options'),...applicable('questions'),...applicable('requests'),...applicable('addons')],rows=[['Ticket type','Admission area','Guest','Seat','Table','Scope','Field','Selection']];for(let o of fields)for(let g of scopes(o)){let seat=o.scope==='ticket'?selectedPlaces(t)[g]:null,v=applicable('addons').includes(o)?preview.extras[keyFor(o,g)]||0:preview.answers[keyFor(o,g)]??'';rows.push([t.name,a.name,o.scope==='ticket'?g+1:'',seat?.label||'',a.kind==='table'?(seat?.group||(o.scope==='table'?groupLabel(g):'')):'',o.scope,o.name,Array.isArray(v)?v.join('; '):v])}if(!fields.length)for(let g=0;g<guestCount();g++){let seat=selectedPlaces(t)[g];rows.push([t.name,a.name,g+1,seat?.label||'',a.kind==='table'?seat?.group||'':'','','',''])}let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""').replace(/^[=+@-]/,m=>"'"+m)+'"').join(',')).join('\r\n'),url=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='roxsel-preview-selections-v5.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Preview selection report exported (not a live booking).')}
+
+const kindNames={ga:'General admission',reserved:'Reserved seating',table:'Table seating',zone:'Zonal admission'};
+function initAdmission(){if(!state.areas){state.areas=[{id:'ga-main',name:'General admission',kind:'ga',capacity:state.tickets.reduce((n,t)=>n+Number(t.qty||0),0)||320}];for(let t of state.tickets){t.area='ga-main';t.unit='person';t.limit=t.qty}}for(let a of state.areas){a.seatStatus??={}}for(let t of state.tickets){t.area??=state.areas[0]?.id;t.unit??='person';t.limit??=null}preview.seats??=[];preview.tables??=[];preview.group??=0;}
+function areaOf(t){return state.areas.find(a=>a.id===t?.area)}
+function seatList(a){if(!a||!['reserved','table'].includes(a.kind))return [];let out=[];if(a.kind==='reserved'){for(let r=1;r<=a.rows;r++)for(let n=1;n<=a.perRow;n++){let label=`R${r}-${n}`;out.push({id:label,label,group:'R'+r,status:a.seatStatus[label]||'free'})}}else for(let r=1;r<=a.tables;r++)for(let n=1;n<=a.perTable;n++){let group='T'+String(r).padStart(2,'0'),label=group+'-'+n;out.push({id:label,label,group,status:a.seatStatus[label]||'free'})}return out}
+function areaCapacity(a){return ['reserved','table'].includes(a.kind)?seatList(a).length:Number(a.capacity||0)}
+function areaStats(a){let seats=seatList(a),seated=['reserved','table'].includes(a.kind),sold=seated?seats.filter(s=>s.status==='sold').length:state.tickets.filter(t=>t.area===a.id).reduce((n,t)=>n+(t.sold||0),0),blocked=seated?seats.filter(s=>s.status==='blocked').length:0,capacity=areaCapacity(a);return {capacity,sold,blocked,free:Math.max(0,capacity-sold-blocked)}}
+function tableGroups(a){let seats=seatList(a);return [...new Set(seats.map(s=>s.group))].map(g=>({id:g,seats:seats.filter(s=>s.group===g)}))}
+function ticketAvailable(t){let a=areaOf(t);if(!a)return 0;let n=t.unit==='table'?tableGroups(a).filter(g=>g.seats.every(s=>s.status==='free')).length:areaStats(a).free;return Math.max(0,Math.min(n,t.limit==null?n:Math.max(0,t.limit-(t.sold||0))))}
+function admissionLabel(){let kinds=[...new Set(state.areas.map(a=>a.kind))];return kinds.length===1?kindNames[kinds[0]]:kinds.length?'Mixed admission':'No admission areas'}
+function admissionScreen(){return heading('00','Admission & seating','Define physical admission areas before creating ticket types.',btn('+ Add admission area','editArea()','primary')+btn('Load mixed-event example','loadMixedDemo()'))+`<div class="metrics">${[['Admission model',admissionLabel()],['Physical capacity',state.areas.reduce((n,a)=>n+areaCapacity(a),0)],['Admission areas',state.areas.length],['Available places',state.areas.reduce((n,a)=>n+areaStats(a).free,0)]].map(([k,v])=>`<div class="metric"><span>${k}</span><strong style="font-size:22px">${v}</strong><small>Local sample inventory</small></div>`).join('')}</div><div class="hint">Each area owns its inventory. Multiple price categories can share an area. For reserved seating and tables, capacity is calculated from the layout. Create multiple area types to support a mixed event. These examples use a local seat map, not a live seating provider.</div><section class="panel"><div class="paneltop"><div><h3>Admission areas</h3><p>Configure capacity, layouts and access areas independently of price.</p></div></div>${state.areas.map(a=>{let st=areaStats(a);return `<div class="area-card"><div class="paneltop"><div><h4>${esc(a.name)} ${pill(kindNames[a.kind],'off')}</h4><p>${st.capacity} places · ${st.sold} sold · ${st.blocked} blocked · ${st.free} available</p></div><div class="actions">${btn('Edit',`editArea('${a.id}')`,'small')}${btn('Remove',`removeArea('${a.id}')`,'small danger')}</div></div>${['reserved','table'].includes(a.kind)?`<details><summary>View / manage sample seat map</summary><p class="smallnote">Click a seat to toggle available → blocked → available. Sold seats cannot be changed here.</p>${layoutHtml(a,null,true)}</details>`:''}<p class="smallnote">Linked tickets: ${state.tickets.filter(t=>t.area===a.id).map(t=>esc(t.name)).join(', ')||'None yet'}</p></div>`}).join('')||'<div class="empty">Create an admission area first.</div>'}</section>`}
+function editArea(aid){let a=state.areas.find(x=>x.id===aid)||{},locked=state.tickets.some(t=>t.area===aid),kind=a.kind||'ga';$('modalTitle').textContent=aid?'Edit admission area':'Create admission area';$('modalBody').innerHTML=field('Area name','name',a.name||'','text','required maxlength="100"')+selectField('Admission type','kind',kind,Object.entries(kindNames))+`<div id="areaFields"></div><div class="hint">Physical capacity is shared by all linked ticket types. A linked layout cannot be structurally changed in this prototype; create a new area instead.</div>`;$('f-kind').disabled=locked;$('f-kind').onchange=()=>areaFields(a,locked);areaFields(a,locked);$('deleteArea').innerHTML='';$('editor').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),k=locked?a.kind:f.get('kind'),name=String(f.get('name')||'').trim();if(!name)return toast('Enter area name.');let out={...a,id:aid||id(),name,kind:k,seatStatus:a.seatStatus||{}};if(k==='ga'||k==='zone'){out.capacity=Number(f.get('capacity'));if(!Number.isInteger(out.capacity)||out.capacity<1||out.capacity<areaStats({...out,id:aid}).sold)return toast('Capacity must cover all issued admissions.')}else if(!locked){let x=Number(f.get('count')),y=Number(f.get('per'));if(!Number.isInteger(x)||!Number.isInteger(y)||x<1||y<1||x*y>1200)return toast('Use a positive layout of at most 1,200 places.');if(k==='reserved'){out.rows=x;out.perRow=y}else{out.tables=x;out.perTable=y}out.seatStatus={}}if(aid)state.areas=state.areas.map(x=>x.id===aid?out:x);else state.areas.push(out);clearSelections();save();closeModal();render();toast('Admission area saved')};$('dialog').showModal()}
+function areaFields(a,locked){let k=locked?a.kind:$('f-kind').value;if(k==='ga'||k==='zone')$('areaFields').innerHTML=field('Physical capacity','capacity',a.capacity??500,'number','required min="1" step="1"');else{let x=k==='reserved'?a.rows:a.tables,y=k==='reserved'?a.perRow:a.perTable;$('areaFields').innerHTML=`<div class="formgrid">${field(k==='reserved'?'Number of rows':'Number of tables','count',x??6,'number',`required min="1" max="120" step="1" ${locked?'disabled':''}`)}${field(k==='reserved'?'Seats per row':'Seats per table','per',y??10,'number',`required min="1" max="50" step="1" ${locked?'disabled':''}`)}</div><p class="muted">Capacity is derived from the generated layout.</p>`}}
+function removeArea(aid){if(state.tickets.some(t=>t.area===aid))return toast('Remove or move linked ticket types first.');if(!confirm('Remove this admission area?'))return;state.areas=state.areas.filter(a=>a.id!==aid);clearSelections();save();render()}
+function loadMixedDemo(){if(!confirm('Replace current prototype data with the mixed-event sample? This resets local configuration.'))return;state=structuredClone(seed);currentEvent.sample=true;sample=sampleSeed;initTemplates();initAdmission();initUsage();state.areas=[{id:'ga-main',name:'General admission',kind:'ga',capacity:320,seatStatus:{}},{id:'aud',name:'Gold auditorium',kind:'reserved',rows:5,perRow:10,seatStatus:{'R1-1':'sold','R1-2':'sold','R2-5':'blocked'}},{id:'banquet',name:'Dinner tables',kind:'table',tables:6,perTable:10,seatStatus:{'T01-1':'sold','T01-2':'sold','T02-1':'blocked'}},{id:'vipzone',name:'VIP standing zone',kind:'zone',capacity:100,seatStatus:{}}];let newTickets=[{id:'goldseat',name:'Gold reserved seat',price:90,area:'aud',unit:'person',limit:null,sold:0,status:'Active',desc:'Select an allocated seat.'},{id:'tableguest',name:'Dinner table seat',price:75,area:'banquet',unit:'person',limit:null,sold:0,status:'Active',desc:'Select individual seats.'},{id:'fulltable',name:'Full dinner table (10 guests)',price:700,area:'banquet',unit:'table',limit:null,sold:0,status:'Active',desc:'Reserve an entire table.'},{id:'zonevip',name:'VIP standing',price:50,area:'vipzone',unit:'person',limit:null,sold:0,status:'Active',desc:'Admission to VIP zone.'}];state.tickets.push(...newTickets);for(let [m] of templateModules)for(let x of state[m])if(x.tickets.includes('adult'))for(let t of ['goldseat','tableguest','fulltable']){x.tickets.push(t);x.assignmentSources[t]={manual:true,templates:[]}}clearSelections();save();go('admission');toast('Mixed-event example loaded')}
+function inventoryScreen(){return heading('00B','Inventory & allocations','Monitor shared capacity, available seats and individual ticket sales limits.',btn('Manage admission areas',"go('admission')"))+`<div class="hint">Availability shown for each ticket type is not additive when types share an admission area. Full tables and individual table seats consume the same underlying seats.</div>${state.areas.map(a=>{let st=areaStats(a);return `<section class="panel"><div class="paneltop"><div><h3>${esc(a.name)}</h3><p>${kindNames[a.kind]} · ${st.capacity} total places · ${st.free} available</p></div>${pill(st.free?'Available':'Sold out',st.free?'green':'off')}</div><div class="inventory-bar"><i style="width:${100*(st.sold+st.blocked)/Math.max(1,st.capacity)}%"></i></div><p class="smallnote">${st.sold} sold · ${st.blocked} blocked${a.kind==='table'?' · '+tableGroups(a).filter(g=>g.seats.every(s=>s.status==='free')).length+' whole tables available':''}</p><div class="tablewrap"><table><thead><tr><th>Ticket type</th><th>Purchase unit</th><th>Sales limit</th><th>Currently available</th><th></th></tr></thead><tbody>${state.tickets.filter(t=>t.area===a.id).map(t=>`<tr><td>${esc(t.name)}</td><td>${t.unit==='table'?'Full table':'Individual admission'}</td><td>${t.limit??'Shared pool only'}</td><td><b>${ticketAvailable(t)}</b></td><td>${btn('Edit',`edit('tickets','${t.id}')`,'small')}</td></tr>`).join('')||'<tr><td colspan="5">No ticket types linked.</td></tr>'}</tbody></table></div></section>`}).join('')}`}
+function ticketScreen(){let total=state.areas.reduce((n,a)=>n+areaCapacity(a),0),free=state.areas.reduce((n,a)=>n+areaStats(a).free,0);return heading('01','Ticket types','Set prices and sales rules. Capacity is managed by admission areas.',btn('+ Create ticket type',"edit('tickets')",'primary'))+`<div class="metrics">${[['Ticket types',state.tickets.length],['Physical capacity',total],['Available places',free],['Optional modules',Object.values(state.enabled).filter(Boolean).length]].map(([k,v])=>`<div class="metric"><span>${k}</span><strong>${v}</strong><small>Event configuration</small></div>`).join('')}</div><section class="panel"><div class="paneltop"><div><h3>Ticket inventory</h3><p>Availability is derived from the linked inventory pool and optional sales limit.</p></div>${btn('View inventory',"go('inventory')",'small')}</div><div class="tablewrap"><table><thead><tr><th>Ticket type</th><th>Price</th><th>Admission area</th><th>Available</th><th>Status</th><th>Actions</th></tr></thead><tbody>${state.tickets.map(t=>`<tr><td><strong>${esc(t.name)}</strong><small>${esc(t.desc)}</small>${assignmentTags(t)}</td><td>${money(t.price)}${t.unit==='table'?'<small>per table</small>':''}</td><td>${esc(areaOf(t)?.name||'Unlinked')}<small>${kindNames[areaOf(t)?.kind]||''}${t.unit==='table'?' · Full table':''}</small></td><td><b>${ticketAvailable(t)}</b><small>${t.limit==null?'Shared pool': 'Limit '+t.limit}</small></td><td>${pill(t.status,t.status==='Active'?'green':'off')}</td><td>${btn('Edit',`edit('tickets','${t.id}')`,'small')} ${btn('Template',`chooseTemplate('${t.id}')`,'small')} ${btn('Features',`assignFeatures('${t.id}')`,'small')}</td></tr>`).join('')||'<tr><td colspan="6">Create your first ticket type.</td></tr>'}</tbody></table></div></section><section class="panel"><div class="paneltop"><div><h3>Optional ticket features</h3><p>Enable modules at event level, then assign individual configurations to ticket types.</p></div></div><div class="cards">${modules.map(([k,n,t,d])=>`<div class="module"><span class="icon">M${n}</span><h4>${t}</h4><p>${d}</p><div class="bottom"><label class="switch"><input type="checkbox" ${state.enabled[k]?'checked':''} onchange="toggle('${k}',this.checked)">${state.enabled[k]?'Enabled':'Disabled'}</label>${btn('Configure',`go('${k}')`,'small')}</div></div>`).join('')}</div></section>`}
+function editTicketV5(obj,existing){if(!state.areas.length)return toast('Create an admission area first.');let locked=!!obj.sold;$('modalBody').innerHTML=field('Ticket name','name',obj.name||'','text','required maxlength="100"')+selectField('Admission area','area',obj.area||state.areas[0].id,state.areas.map(a=>[a.id,a.name+' · '+kindNames[a.kind]]))+`<div id="unitFields"></div><div class="formgrid">${field('Price (£)','price',obj.price??0,'number','required min="0" step="0.01"')}${selectField('Status','status',obj.status||'Active',[['Active','Active'],['Inactive','Inactive']])}${field('Optional sales allocation limit (blank = shared pool)','limit',obj.limit??'','number',`min="${obj.sold||0}" step="1"`)}</div>${area('Ticket description','desc',obj.desc||'')}<div class="hint">Physical capacity is derived from the admission area. A sales limit restricts this ticket type without increasing physical inventory.</div>`+featureFields(obj.id);$('f-area').disabled=locked;let update=()=>{let a=state.areas.find(a=>a.id===$('f-area').value);$('unitFields').innerHTML=(a.kind==='table'?selectField('Purchase unit','unit',obj.unit||'person',[['person','Individual seat'],['table','Whole table']]):'<p class="muted">Purchase unit: individual admission</p>')+`<div class="hint"><b>${areaCapacity(a)} physical places</b> · ${areaStats(a).free} available in shared area (read-only).</div>`;if(locked&&$('f-unit'))$('f-unit').disabled=true};$('f-area').onchange=update;update();$('deleteArea').innerHTML=existing?`<button type="button" class="danger" onclick="removeItem('tickets','${obj.id}')">Delete</button>`:'';$('editor').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),a=state.areas.find(x=>x.id===$('f-area').value),unit=a.kind==='table'?$('f-unit').value:'person',lim=f.get('limit')===''?null:Number(f.get('limit')),cap=unit==='table'?a.tables:areaCapacity(a),name=String(f.get('name')).trim();if(!name)return toast('Enter ticket name.');if(lim!==null&&(!Number.isInteger(lim)||lim<(obj.sold||0)||lim>cap))return toast('Sales allocation limit must not exceed the physical purchase-unit capacity or be below issued units.');let t={...obj,id:obj.id||id(),name,area:a.id,unit,limit:lim,qty:cap,sold:obj.sold||0,price:Number(f.get('price')),status:f.get('status'),desc:f.get('desc')};if(existing)state.tickets=state.tickets.map(x=>x.id===t.id?t:x);else state.tickets.push(t);applyDirectFeatures(t.id,f.getAll('feature'));clearSelections();save();closeModal();render();toast('Ticket saved')};$('dialog').showModal()}
+function assignFeatures(tid){let t=state.tickets.find(t=>t.id===tid);if(!t)return;$('modalTitle').textContent='Assign features · '+t.name;$('modalBody').innerHTML=featureFields(tid);$('deleteArea').innerHTML='';$('editor').onsubmit=e=>{e.preventDefault();applyDirectFeatures(tid,new FormData(e.target).getAll('feature'));save();closeModal();render();toast('Direct feature assignments saved')};$('dialog').showModal()}
+function featureFields(tid){return `<div class="divider"></div><h3>Optional event configurations</h3><p class="muted">Select existing items from this event. Template-supplied items remain until the template is unassigned. Disabled modules remain hidden in checkout; assignment does not enable them automatically.</p>${templateModules.map(([m,n])=>`<details class="area-card" ${m==='options'?'open':''}><summary><b>${n}</b> · ${state[m].filter(x=>!x.archived&&x.tickets.includes(tid)).length} linked</summary><div class="assign-grid" style="margin-top:9px">${state[m].filter(x=>!x.archived).map(x=>{let a=x.assignmentSources?.[tid];return `<label><input type="checkbox" name="feature" value="${m}:${esc(x.id)}" ${a?.manual?'checked':''}>${esc(x.name)} ${a?.templates?.length?'<small>(also supplied by template)</small>':''}</label>`}).join('')||'<small>No available items in this event.</small>'}</div></details>`).join('')}`}
+function applyDirectFeatures(tid,selected){for(let [m] of templateModules)for(let x of state[m]){if(x.archived)continue;let on=selected.includes(m+':'+x.id),a=x.assignmentSources?.[tid];if(on){sourceFor(x,tid).manual=true;if(!x.tickets.includes(tid))x.tickets.push(tid)}else if(a){a.manual=false;if(!a.templates.length)unlinkItem(x,tid)}}}
+
+function clearSelections(){preview.answers={};preview.extras={};preview.ack={};preview.errors=[];preview.seats=[];preview.tables=[];preview.guest=0;preview.group=0}
+function normalisePreview(){let t=state.tickets.find(t=>t.id===preview.ticket);if(!t)return;let key=t.id+'|'+t.area+'|'+t.unit;if(preview.admissionKey!==key){clearSelections();preview.admissionKey=key}let a=areaOf(t),free=seatList(a).filter(s=>s.status==='free').map(s=>s.id);preview.seats=(preview.seats||[]).filter(x=>free.includes(x));preview.tables=(preview.tables||[]).filter(x=>tableGroups(a).some(g=>g.id===x&&g.seats.every(s=>s.status==='free')));preview.qty=Math.min(Math.max(1,preview.qty),Math.min(10,ticketAvailable(t)));preview.guest=Math.max(0,Math.min(preview.guest,guestCount()-1))}
+function selectedPlaces(t=state.tickets.find(t=>t.id===preview.ticket)){let a=areaOf(t);return t?.unit==='table'?preview.tables.flatMap(g=>seatList(a).filter(s=>s.group===g)):preview.seats.map(id=>seatList(a).find(s=>s.id===id)).filter(Boolean)}
+function guestCount(){let t=state.tickets.find(t=>t.id===preview.ticket);return t?.unit==='table'?selectedPlaces(t).length:preview.qty}
+function guestLabel(i){let s=selectedPlaces()[i];return s?'Guest '+(i+1)+' · '+s.label:'Guest '+(i+1)}
+function readyForGuests(t){let a=areaOf(t);return preview.qty>0&&(!['reserved','table'].includes(a?.kind)||(t.unit==='table'?preview.tables.length===preview.qty:preview.seats.length===preview.qty))}
+function groupIds(){let t=state.tickets.find(t=>t.id===preview.ticket),a=areaOf(t);return a?.kind==='table'?[...new Set(selectedPlaces(t).map(s=>s.group))]:['Booking group']}
+function groupLabel(g){return groupIds()[g]||'Group '+(g+1)}
+function keyFor(o,g){if(g===undefined)g=o.scope==='table'?preview.group:preview.guest;return `${preview.ticket}:${o.id}:${o.scope==='ticket'?(selectedPlaces()[g]?.id||g):o.scope==='table'?'table:'+groupLabel(g):o.scope}`}
+function scopes(o){if(o.scope==='ticket')return readyForGuests(state.tickets.find(t=>t.id===preview.ticket))?Array.from({length:guestCount()},(_,i)=>i):[];if(o.scope==='table')return groupIds().map((_,i)=>i);return [0]}
+function changePreviewTicket(v){if(!activeTickets().some(t=>t.id===v))return toast('Only active ticket types can be selected.');preview.ticket=v;clearSelections();preview.admissionKey='';render()}
+function changePreviewQty(v){preview.qty=Math.max(0,Math.min(10,Number(v)||0));preview.seats=preview.seats.slice(0,preview.qty);preview.tables=preview.tables.slice(0,preview.qty);preview.guest=0;preview.group=0;preview.errors=[];render()}
+function layoutHtml(a,t,admin=false){let seats=seatList(a),groups=tableGroups(a);let seat=s=>{let chosen=preview.seats.includes(s.id)&&!admin,cl=s.status==='sold'?'unavailable':s.status==='blocked'?'blocked':chosen?'chosen':'';return `<button type="button" class="seatbtn ${cl}" title="${esc(s.label)} · ${s.status}" aria-label="${esc(s.label)} · ${s.status}" ${s.status==='sold'||(!admin&&s.status!=='free')?'disabled':''} onclick="${admin?`toggleSeatStatus('${a.id}','${s.id}')`:`pickSeat('${s.id}')`}">${esc(s.label)}</button>`};return `<div class="seatlegend"><span><i></i>Available</span><span><i class="sel"></i>Selected</span><span><i class="off"></i>Sold</span><span><i class="blk"></i>Blocked</span></div><div class="seat-scroll">${a.kind==='reserved'?`<div class="seatstage">STAGE</div>${groups.map(g=>`<small>${g.id}</small><div class="seatgrid">${g.seats.map(seat).join('')}</div>`).join('')}`:`<div class="table-layout">${groups.map(g=>{let free=g.seats.filter(s=>s.status==='free').length,chosen=preview.tables.includes(g.id);return `<div class="area-card"><b>${g.id}</b><p class="smallnote">${free}/${g.seats.length} seats available</p>${!admin&&t?.unit==='table'?`<button type="button" class="${chosen?'primary':''}" ${free!==g.seats.length?'disabled':''} onclick="pickTable('${g.id}')">${chosen?'Selected · remove':free===g.seats.length?'Select full table':'Not available'}</button>`:`<div class="seatgrid">${g.seats.map(seat).join('')}</div>`}</div>`}).join('')}</div>`}</div>`}
+function toggleSeatStatus(aid,sid){let a=state.areas.find(x=>x.id===aid);if(a.seatStatus[sid]==='sold')return;let opened=document.querySelector('details[open]');a.seatStatus[sid]=a.seatStatus[sid]==='blocked'?'free':'blocked';clearSelections();save();render();if(opened)document.querySelectorAll('details').forEach(d=>{if(d.innerHTML.includes(`toggleSeatStatus('${aid}'`))d.open=true})}
+function seatPicker(t){let a=areaOf(t);if(!a)return '<div class="hint">No admission area assigned.</div>';if(!['reserved','table'].includes(a.kind))return `<div class="hint">${esc(a.name)} · ${ticketAvailable(t)} tickets currently available from shared capacity.</div>`;let n=t.unit==='table'?preview.tables.length:preview.seats.length;return `<div class="divider"></div><h3>${t.unit==='table'?'Choose your tables':'Choose your seats'}</h3><p class="muted">${n} of ${preview.qty} selected · ${esc(a.name)}${t.unit==='table'?' · '+a.perTable+' guests per table':''}</p>${layoutHtml(a,t)}${readyForGuests(t)?'<div class="hint">Selection complete. Continue below.</div>':'<p class="smallnote">Complete seat or table selection to show applicable guest details.</p>'}`}
+function pickSeat(sid){let t=state.tickets.find(t=>t.id===preview.ticket),a=areaOf(t);if(!seatList(a).some(s=>s.id===sid&&s.status==='free'))return;if(preview.seats.includes(sid))preview.seats=preview.seats.filter(s=>s!==sid);else if(preview.seats.length<preview.qty)preview.seats.push(sid);else return toast('All requested seats selected. Remove a seat first.');preview.guest=0;preview.group=0;preview.errors=[];render()}
+function pickTable(gid){let t=state.tickets.find(t=>t.id===preview.ticket),a=areaOf(t);if(!tableGroups(a).some(g=>g.id===gid&&g.seats.every(s=>s.status==='free')))return;if(preview.tables.includes(gid))preview.tables=preview.tables.filter(g=>g!==gid);else if(preview.tables.length<preview.qty)preview.tables.push(gid);else return toast('All requested tables selected. Remove a table first.');preview.guest=0;preview.group=0;preview.errors=[];render()}
+function admissionErrors(t){let e=[];if(preview.qty<1||preview.qty>ticketAvailable(t))e.push('Requested quantity exceeds available inventory.');if(!readyForGuests(t))e.push('Select the requested seats or tables before validation.');return e}
+function seatSummary(){let t=state.tickets.find(t=>t.id===preview.ticket),a=areaOf(t);if(!['reserved','table'].includes(a?.kind))return '';return `<div class="divider"></div><h4>${t.unit==='table'?'Selected tables':'Selected seats'}</h4><p class="muted">${esc((t.unit==='table'?preview.tables:preview.seats).join(', ')||'Not selected')}</p>${t.unit==='table'?`<p class="smallnote">${guestCount()} individual guest places</p>`:''}`}
+function groupFields(opts,qs,ads,rs,t){let arrays=[opts,qs,ads,rs],html='';function fields(scope){return opts.filter(x=>x.scope===scope).map(optionInput).join('')+qs.filter(x=>x.scope===scope).map(x=>questionInput(x)).join('')+ads.filter(x=>x.scope===scope).map(addonInput).join('')+rs.filter(x=>x.scope===scope).map(x=>questionInput(x,true)).join('')}if(arrays.some(a=>a.some(x=>x.scope==='order')))html+=`<div class="divider"></div><h3>Booking details</h3>${fields('order')}`;if(readyForGuests(t)&&arrays.some(a=>a.some(x=>x.scope==='table'))){let gs=groupIds();preview.group=Math.min(preview.group,gs.length-1);html+=`<div class="divider"></div><h3>Table / group details</h3>${gs.length>1?`<div class="tabs">${gs.map((g,i)=>btn(esc(g),`preview.group=${i};render()`,i===preview.group?'small active':'small')).join('')}</div>`:''}<p class="muted">${esc(groupLabel(preview.group))}</p>${fields('table')}`}return html}
+function scopeSummary(){let t=state.tickets.find(t=>t.id===preview.ticket),html='';for(let scope of ['order','table']){let opts=applicable('options').filter(o=>o.scope===scope),ads=applicable('addons').filter(o=>o.scope===scope);if(!(opts.length||ads.length))continue;for(let g of scope==='order'?[0]:groupIds().map((_,i)=>i)){let rows=opts.map(o=>{let v=preview.answers[keyFor(o,g)],c=o.choices.filter(c=>(Array.isArray(v)?v:[v]).includes(c.name));return `<div class="selection-row"><span>${esc(o.name)}</span><b>${c.length?c.map(x=>esc(x.name)).join(', '):'Not selected'}</b></div>`}).join('')+ads.filter(o=>preview.extras[keyFor(o,g)]).map(o=>`<div class="selection-row"><span>${esc(o.name)}</span><b>${preview.extras[keyFor(o,g)]} × ${money(o.price)}</b></div>`).join('');if(rows)html+=`<div class="selection-card"><b>${scope==='order'?'Booking options':esc(groupLabel(g))}</b>${rows}</div>`}}return html}
+
+function emptyEvent(){return {tickets:[],areas:[],enabled:{options:true,addons:true,questions:true,info:true,requests:true,templates:true},options:[],addons:[],questions:[],info:[],requests:[],requestStatus:{}}}
+function initUsage(){if(state.usage)return;state.usage={};for(let [m] of templateModules)for(let x of state[m]){let soldLinks=x.tickets.filter(t=>state.tickets.some(z=>z.id===t&&z.sold>0));if(soldLinks.length)state.usage[m+':'+x.id]={reason:'Possible historical use on issued tickets (conservative migration/sample protection)',ticketIds:soldLinks};}}
+function historical(k,x){return !!state.usage?.[k+':'+x.id]}
+function templateRefs(k,x){return state.templates.filter(t=>t.items.some(i=>i.module===k&&sameConfig(i.config,templateConfig(x))))}
+function usageNotice(k,x){let refs=templateRefs(k,x);return `<div class="hint"><b>Dependency check</b><br>${x.tickets.length} ticket assignment(s) · ${refs.length} matching saved template snapshot(s).<br>${historical(k,x)?'Protected: possible historical booking usage. Definition changes and permanent deletion are blocked; direct assignments may be changed.':'No known historical usage in this prototype.'}</div>`}
+function archiveItem(k,itemId){let x=state[k].find(z=>z.id===itemId);if(!x)return;if(x.tickets.length)return toast('Remove all ticket assignments (including templates) before archiving.');if(templateRefs(k,x).length)return toast('Remove matching items from saved templates before archiving.');if(!confirm('Archive this configuration? Historical records will be retained.'))return;x.archived=true;save();closeModal();render();toast('Configuration archived')}
+function restoreItem(k,itemId){let x=state[k].find(z=>z.id===itemId);if(!x)return;x.archived=false;save();render();toast('Configuration restored')}
+function decorateLibrary(){if(!templateModules.some(([m])=>m===page))return;for(let row of $('content').querySelectorAll('.optioncard,tbody tr')){let b=row.querySelector('button[onclick^="edit("]');if(!b)continue;let x=state[page].find(x=>b.getAttribute('onclick')===`edit('${page}','${x.id}')`);if(!x)continue;if(x.archived){b.outerHTML=btn('Restore',`restoreItem('${page}','${x.id}')`,'small');row.querySelector('button[onclick^="restoreItem("]')?.insertAdjacentHTML('afterend',' <span class="pill off">Archived</span>')}else if(historical(page,x)){b.insertAdjacentHTML('afterend',' <span class="pill gold" title="Possible historical booking usage">Protected</span>')}}}
+function renderEventHeader(){$('eventTitle').textContent=currentEvent.name;$('eventCrumb').textContent=currentEvent.name;$('eventMeta').textContent=currentEvent.meta||'Draft event';$('eventPicker').innerHTML=eventStore.events.map(e=>`<option value="${esc(e.id)}" ${e.id===currentEvent.id?'selected':''}>${esc(e.name)}</option>`).join('')}
+function switchEvent(eid){let target=eventStore.events.find(e=>e.id===eid);if(!target||target===currentEvent)return;save();currentEvent=target;state=target.data;sample=target.sample?sampleSeed:[];preview={ticket:'',qty:2,guest:0,answers:{},extras:{},ack:{},errors:[]};reportFilter='all';reportSearch='';requestFilter='all';initTemplates();initAdmission();initUsage();save();go('tickets');toast('Switched event workspace')}
+function createEvent(){let name=prompt('New event name');if(!name?.trim())return;let e={id:id(),name:name.trim().slice(0,120),meta:'Draft event',sample:false,data:emptyEvent()};eventStore.events.push(e);switchEvent(e.id)}
+initAdmission();initUsage();save();
+
+function rxInitials(name){return String(name||'RX').trim().split(/\s+/).map(w=>w[0]||'').join('').toUpperCase().slice(0,2)||'RX';}
+function rxSyncOrgAndEvents(){try{var ps=window.parent&&window.parent!==window&&window.parent.RoxselStore;if(!ps)return;var bo=ps.getBoxOffice&&ps.getBoxOffice();var orgName=(bo&&bo.name)||'Roxsel Box Office';window._rxOrgName=orgName;var av=document.querySelector('.profile .avatar');if(av)av.textContent=rxInitials(orgName);var evs=(ps.getEvents&&ps.getEvents())||[];var added=false;evs.forEach(function(ev){var slug=ev.slug;if(!slug)return;var existing=eventStore.events.find(function(x){return x.roxselSlug===slug;});if(!existing){var cap=Number(ev.capacity||200),sold=Number(ev.sold||0),price=ev.isFree?0:Number(ev.priceFrom||0);var eData=emptyEvent();eData.areas=[{id:'ga-main',name:'General admission',kind:'ga',capacity:cap,seatStatus:{}}];eData.tickets=[{id:'std',name:ev.isFree?'Free admission':'Standard admission',price:price,area:'ga-main',unit:'person',limit:null,qty:cap,sold:sold,status:'Active',desc:ev.venue||'Synced from Organiser Studio.'}];eData.templates=structuredClone(builtInTemplates);eData.templateAssignments={};var metaTxt=(ev.venue||'Venue TBC')+(ev.vtz?' · '+ev.vtz:'');eventStore.events.unshift({id:'rx-'+slug,roxselSlug:slug,name:ev.title||slug,meta:metaTxt,statusLabel:ev.status==='incomplete'?'Incomplete':'Published',sample:false,data:eData});added=true;}else{existing.name=ev.title||existing.name;existing.statusLabel=ev.status==='incomplete'?'Incomplete':'Published';}});var wantSlug=new URLSearchParams(location.search).get('event');var pick=wantSlug?eventStore.events.find(function(x){return x.roxselSlug===wantSlug||x.id===wantSlug;}):null;if(!pick&&evs.length&&added){pick=eventStore.events.find(function(x){return x.roxselSlug===evs[0].slug;});}if(pick&&pick.id!==currentEvent.id){currentEvent=pick;state=pick.data;sample=pick.sample?sampleSeed:[];initTemplates();initAdmission();initUsage();ensurePreviewTicket();save();}}catch(e){}}
+rxSyncOrgAndEvents();
+if(typeof save==='function'){var _origTcSave=save;save=function(){_origTcSave();try{var plat=window.parent&&window.parent!==window&&window.parent.RoxselPlatform;if(plat&&plat.updateEventDetails&&currentEvent&&currentEvent.roxselSlug&&state&&Array.isArray(state.tickets)&&state.tickets.length){var active=state.tickets.filter(function(t){return t.status!=='Archived';});var minP=active.length?Math.min.apply(null,active.map(function(t){return Number(t.price||0);})):0;var totCap=active.reduce(function(s,t){return s+Number(t.qty||0);},0);plat.updateEventDetails(currentEvent.roxselSlug,{title:currentEvent.name,priceFrom:minP,capacity:totCap>0?totCap:undefined});}}catch(e){}};}
+let _origRenderEvHdr=renderEventHeader;
+renderEventHeader=function(){_origRenderEvHdr();var badge=document.querySelector('.eventbar h2 .pill');if(badge){var stLbl=currentEvent.statusLabel||'Draft';badge.textContent=stLbl;badge.className='pill '+(stLbl==='Published'?'green':'gold');}};
+let initial=location.hash.slice(1);if(nav.some(n=>n[0]===initial))page=initial;render();
+</script></body></html>

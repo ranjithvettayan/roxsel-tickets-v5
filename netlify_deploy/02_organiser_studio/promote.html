@@ -1,0 +1,2297 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promotions &amp; Campaigns — Roxsel Tickets</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23082f35'/%3E%3Cpath d='M11 8.5H22.4C27.4 8.5 30.6 11.5 30.6 15.9C30.6 19.1 28.8 21.6 25.8 22.8L31.4 31.5H25.2L20.3 23.5H16V31.5H11V8.5ZM16 12.8V19.3H21.8C24.2 19.3 25.6 17.9 25.6 16C25.6 14.1 24.2 12.8 21.8 12.8H16Z' fill='%23b8f2da'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/roxsel-v3.css">
+<link rel="preload" as="font" type="font/ttf" href="../assets/fonts/Manrope-Variable.ttf" crossorigin>
+<link rel="preload" as="font" type="font/ttf" href="../assets/fonts/DMSans-Variable.ttf" crossorigin>
+<style>html[data-surface="dark"],html[data-surface="dark"] body{background:#0b1118;color-scheme:dark}</style>
+<script>(function(){try{var t=localStorage.getItem('roxsel_site_theme');if(t)document.documentElement.setAttribute('data-theme',t);var s=localStorage.getItem('roxsel_site_surface');if(s)document.documentElement.setAttribute('data-surface',s);}catch(e){}})();</script>
+<script src="../assets/astryx-motion-v4.js" defer></script>
+
+<style>
+  html, body, main, .rx-studio-wrap { max-width: 100%; overflow-x: clip; }
+  .rx-cal-cell { min-height: 78px; border: 1px solid var(--line, #dce4df); border-radius: 8px; padding: 8px; background: var(--white, #ffffff); }
+  .rx-cal-cell.has-ev { background: var(--mint-soft, #e1f1e9); }
+  @media (max-width: 1120px) {
+    .rx-studio-top-inner { height: auto !important; min-height: 58px; padding: 10px 18px !important; flex-wrap: wrap !important; gap: 10px !important; }
+    .rx-studio-top-inner > div:first-child { flex-wrap: wrap; max-width: 100%; min-width: 0; }
+    .rx-studio-nav { max-width: 100%; }
+    .rx-studio-right { flex-wrap: wrap; max-width: 100%; }
+  }
+  @media (max-width: 640px) {
+    #aiEvPrompt, #aiTcPrompt { min-width: 0 !important; }
+  }
+  html[data-surface="dark"] .card-warm,
+  html[data-surface="dark"] .card-orchid { background: #162432 !important; border-color: #284056 !important; color: #eef4f8 !important; }
+  html[data-surface="dark"] .rx-tab.is-active { color: var(--mint, #b8f2da) !important; border-bottom-color: var(--mint, #b8f2da) !important; }
+  html[data-surface="dark"] .rx-cal-cell { background: #141f2b !important; border-color: #253647 !important; color: #eef4f8 !important; }
+  html[data-surface="dark"] .rx-cal-cell.has-ev { background: #122924 !important; border-color: #2b5e4f !important; }
+  html[data-surface="dark"] .rx-studio-subbox,
+  html[data-surface="dark"] label[style*="#f7f8f4"],
+  html[data-surface="dark"] summary[style*="#f7f8f4"],
+  html[data-surface="dark"] #saPreview,
+  html[data-surface="dark"] #aiTcOut,
+  html[data-surface="dark"] #scIssuedBox { background: #182534 !important; border-color: #2a3d50 !important; color: #eef4f8 !important; }
+  html[data-surface="dark"] .rx-studio-hdrbar { background: #141f2b !important; border-color: #253647 !important; color: #eef4f8 !important; }
+  html[data-surface="dark"] #dsPreviewFrame { background: #182534 !important; border-color: #2a3d50 !important; color: #eef4f8 !important; }
+  html[data-surface="dark"] .rx-studio-tile { background: #182534 !important; border-color: #2a3d50 !important; color: #eef4f8 !important; }
+  html[data-surface="dark"] a[style*="#176b65"],
+  html[data-surface="dark"] span[style*="#176b65"],
+  html[data-surface="dark"] td[style*="#176b65"],
+  html[data-surface="dark"] div[style*="#176b65"] { color: var(--mint, #b8f2da) !important; }
+  html[data-surface="dark"] div[style*="#087448"],
+  html[data-surface="dark"] td[style*="#087448"],
+  html[data-surface="dark"] strong[style*="#087448"] { color: #6ee7b7 !important; }
+  html[data-surface="dark"] .rx-subtle { color: #9db0bd !important; }
+  html[data-surface="dark"] [style*="border-top:1px solid #dce4df"],
+  html[data-surface="dark"] [style*="border-bottom:1px solid #dce4df"] { border-color: #253647 !important; }
+</style>
+</head>
+<body class="">
+<a class="rx-skip" href="#mainContent">Skip to content</a>
+
+  <header class="rx-studio-top">
+    <div class="rx-studio-top-inner">
+      <div style="display:flex;align-items:center;gap:18px;">
+        <a class="rx-studio-brand" href="./index.html">
+          <span style="background:#ffffff;padding:3px 6px;border-radius:4px;display:inline-flex;align-items:center;"><img src="../assets/roxsel-wordmark.png" alt="Roxsel Tickets" style="height:22px;width:auto;display:block;flex-shrink:0;"></span>
+          <span>Studio</span>
+        </a>
+        <nav class="rx-studio-nav" aria-label="Organiser studio primary">
+          <a href="index.html" class="">Overview</a><a href="journey.html" class="">Journey <span id="studioJourneyNavBadge" class="badge">7/7</span></a><a href="events.html" class="">Events</a><a href="seller-connect.html" class="">Seller Connect</a><a href="ticket-config.html" class="">Ticket Config</a><a href="orders.html" class="">Orders</a><a href="promote.html" class="is-active">Promote</a><a href="reports.html" class="">Reports</a>
+          <a href="./settings-basics.html" class="">Settings</a>
+        </nav>
+      </div>
+      <div class="rx-studio-right">
+        <button type="button" data-rx-surface-toggle class="btn btn-sm btn-outline" onclick="window.rxToggleSurfaceMode && window.rxToggleSurfaceMode()" aria-label="Toggle Light and Dark mode">🌙 Dark</button>
+        <div style="display:inline-flex;align-items:center;gap:8px;">
+      <span class="badge" data-rx-user="organiser">ops@smokearts.org</span>
+      <button type="button" class="btn btn-sm btn-outline" onclick="window.rxLogout?window.rxLogout(false,'organiser'):(window.RoxselStore&&window.RoxselStore.logoutPortal('organiser','../01_public_web/index.html?auth=login'))">Sign out</button>
+    </div>
+        <a href="./event-create.html" class="btn btn-sm btn-amber">+ Create event</a>
+      </div>
+    </div>
+  </header>
+  <main id="mainContent" tabindex="-1" class="rx-studio-wrap">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:22px;">
+      <div>
+        <h1 class="rx-h2">Promotions &amp; Campaigns</h1>
+        <p class="rx-muted" style="margin:4px 0 0;">Create discount codes usable live at buyer checkout and manage SMS reminder campaigns.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><a href="../assets/promotions-v7.html" target="_blank" class="btn btn-sm btn-outline">Open Full Screen ↗</a><button type="button" class="btn btn-sm btn-mint" onclick="document.getElementById('promoDrawer').classList.add('is-open')">+ Create Discount Code</button></div>
+    </div>
+    
+      <div class="grid-3" style="margin-bottom:24px;">
+        <div class="card"><div class="rx-muted">Active Codes</div><div id="promoCnt" class="rx-h2 tabular" style="margin-top:6px;">2</div></div>
+        <div class="card"><div class="rx-muted">SMS Balance (preview)</div><div class="rx-h2 tabular" style="margin-top:6px;">£42.50 <span class="rx-subtle">(£0.05/SMS)</span></div></div>
+        <div class="card"><div class="rx-muted">Subscribed Fans</div><div class="rx-h2 tabular" style="margin-top:6px;">2,840</div></div>
+      </div>
+
+      <div class="rx-table-wrap" style="margin-bottom:24px;">
+        <table class="rx-table">
+          <thead><tr><th>Promo Code</th><th>Offer Details</th><th>Usage</th><th>Status</th></tr></thead>
+          <tbody id="promoBody"></tbody>
+        </table>
+      </div>
+
+      <iframe id="promoWorkbenchFrame" data-rx-autoheight="1" src="../assets/promotions-v7.html?embed=1" title="Roxsel Promotions and Offers Workbench" style="width:100%;height:880px;border:0;display:block;background:transparent;"></iframe>
+
+      <div id="promoDrawer" class="rx-drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
+        <div class="rx-drawer">
+          <div class="rx-drawer-hdr">
+            <h2 id="promoTitle" class="rx-h3">Create Discount Code</h2>
+            <button type="button" class="btn btn-sm btn-outline" onclick="document.getElementById('promoDrawer').classList.remove('is-open')" aria-label="Close">✕</button>
+          </div>
+          <div class="rx-drawer-body">
+            <div class="field"><label for="prCodeIn">Promo Code *</label><input id="prCodeIn" class="input mono" value="AUTUMN20"></div>
+            <div class="field"><label for="prValIn">Discount Description *</label><input id="prValIn" class="input" value="20% Off"></div>
+            <div class="field"><label for="prMaxIn">Max Uses</label><input id="prMaxIn" class="input tabular" type="number" value="150"></div>
+          </div>
+          <div class="rx-drawer-ftr">
+            <button type="button" class="btn btn-outline" onclick="document.getElementById('promoDrawer').classList.remove('is-open')">Cancel</button>
+            <button type="button" class="btn btn-mint" onclick="addPromoRow()">Save Code</button>
+          </div>
+        </div>
+      </div>
+  </main>
+  
+  <button type="button" id="rxChatFab" class="rx-chat-fab" onclick="window.rxToggleChat && window.rxToggleChat()" aria-label="Open Roxsel Assistant" title="Roxsel Assistant (Guided Preview)">
+    <span class="rx-chat-dot" aria-hidden="true"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M5 19l1-2.5L8.5 15.5 6 14.5 5 12l-1 2.5-2.5 1 2.5 1L5 19z"/></svg>
+  </button>
+  <aside id="rxChatPanel" class="rx-chat-panel" role="dialog" aria-label="Roxsel Assistant">
+    <div class="rx-chat-hdr">
+      <div>
+        <strong style="font-size:13.5px;display:block;">Roxsel Assistant</strong>
+        <span style="font-size:11px;color:var(--mint);">Guided Preview · Local Answers Only</span>
+      </div>
+      <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#ffffff;border:none;padding:4px 9px;" onclick="window.rxToggleChat && window.rxToggleChat()" aria-label="Close assistant">✕</button>
+    </div>
+    <div id="rxChatMsgs" class="rx-chat-msgs">
+      <div class="rx-chat-msg bot">Hello! I provide guided preview answers about pricing, seating, Klarna via Stripe, finding tickets, and organiser readiness. No live AI service is connected.</div>
+    </div>
+    <div class="rx-chat-chips" style="padding:8px 12px;border-top:1px solid var(--line);display:flex;gap:6px;flex-wrap:wrap;background:var(--white);">
+      <button type="button" class="rx-pill-choice" style="font-size:11px;padding:4px 8px;" onclick="window.rxSendChat('Pricing & charity fees')">Pricing</button>
+      <button type="button" class="rx-pill-choice" style="font-size:11px;padding:4px 8px;" onclick="window.rxSendChat('Find my tickets')">Find tickets</button>
+      <button type="button" class="rx-pill-choice" style="font-size:11px;padding:4px 8px;" onclick="window.rxSendChat('Klarna via Stripe')">Klarna BNPL</button>
+      <button type="button" class="rx-pill-choice" style="font-size:11px;padding:4px 8px;" onclick="window.rxSendChat('Organiser Journey readiness')">Readiness</button>
+    </div>
+    <form class="rx-chat-form" onsubmit="event.preventDefault();window.rxSendChat && window.rxSendChat();" style="display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--line);background:var(--white);">
+      <input id="rxChatInput" type="text" class="input" style="height:36px;font-size:12.5px;" placeholder="Ask a question..." aria-label="Ask Roxsel Assistant">
+      <button type="submit" class="btn btn-sm btn-dark">Send</button>
+    </form>
+  </aside>
+  <button type="button" id="rxSideTab" class="rx-side-tab" onclick="window.rxToggleSideDrawer && window.rxToggleSideDrawer()" aria-label="Theme and Banner Options" title="Theme &amp; Banner Options">Theme</button>
+  <aside id="rxSideDrawer" class="rx-side-drawer" role="dialog" aria-label="Site Theme and Banner Options">
+    <div class="rx-side-drawer-hdr">
+      <strong style="font-size:13.5px;color:var(--ink);">Theme &amp; Banner</strong>
+      <button type="button" class="btn btn-sm btn-outline" style="padding:3px 8px;" onclick="window.rxToggleSideDrawer && window.rxToggleSideDrawer()" aria-label="Close theme drawer">✕</button>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:700;color:var(--slate);margin-bottom:6px;">COLOUR PALETTE (SAVED FOR ALL PAGES)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="rx-pill-choice" data-rx-theme-opt="petrol" onclick="window.rxSetSiteTheme('petrol')"><span class="rx-swatch" style="background:#082f35;"></span>Petrol</button>
+        <button type="button" class="rx-pill-choice" data-rx-theme-opt="orange" onclick="window.rxSetSiteTheme('orange')"><span class="rx-swatch" style="background:#d9481f;"></span>Orange</button>
+        <button type="button" class="rx-pill-choice" data-rx-theme-opt="indigo" onclick="window.rxSetSiteTheme('indigo')"><span class="rx-swatch" style="background:#4f46e5;"></span>Indigo</button>
+        <button type="button" class="rx-pill-choice" data-rx-theme-opt="plum" onclick="window.rxSetSiteTheme('plum')"><span class="rx-swatch" style="background:#9333ea;"></span>Royal Plum</button>
+        <button type="button" class="rx-pill-choice" data-rx-theme-opt="crimson" onclick="window.rxSetSiteTheme('crimson')"><span class="rx-swatch" style="background:#be123c;"></span>Crimson</button>
+        <button type="button" class="rx-pill-choice" data-rx-theme-opt="ocean" onclick="window.rxSetSiteTheme('ocean')"><span class="rx-swatch" style="background:#0284c7;"></span>Oceanic</button>
+        <button type="button" class="rx-pill-choice" data-rx-theme-opt="gold" onclick="window.rxSetSiteTheme('gold')"><span class="rx-swatch" style="background:#b45309;"></span>Champagne</button>
+        <button type="button" class="rx-pill-choice" data-rx-theme-opt="ignite" onclick="window.rxSetSiteTheme('ignite')"><span class="rx-swatch" style="background:#F45119;"></span>Ignite Orange</button>
+        <button type="button" class="rx-pill-choice" data-rx-theme-opt="imperial" onclick="window.rxSetSiteTheme('imperial')"><span class="rx-swatch" style="background:#14263E;"></span>Signature Imperial</button>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:700;color:var(--slate);margin-bottom:6px;">HERO CONCEPT &amp; HEADLINE</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="rx-pill-choice" data-rx-concept-opt="0" onclick="window.rxSetHeroConcept(0)">Moment Count</button>
+        <button type="button" class="rx-pill-choice" data-rx-concept-opt="1" onclick="window.rxSetHeroConcept(1)">Fill Every Seat</button>
+        <button type="button" class="rx-pill-choice" data-rx-concept-opt="2" onclick="window.rxSetHeroConcept(2)">Your Rules</button>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:700;color:var(--slate);margin-bottom:6px;">HERO BANNER DISPLAY</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="rx-pill-choice" data-rx-banner-opt="images" onclick="window.rxSetBannerMode('images')">Images Only</button>
+        <button type="button" class="rx-pill-choice" data-rx-banner-opt="details" onclick="window.rxSetBannerMode('details')">Full Details</button>
+        <button type="button" class="rx-pill-choice" data-rx-banner-opt="paused" onclick="window.rxSetBannerMode('paused')">Paused</button>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:700;color:var(--slate);margin-bottom:6px;">CUSTOM BANNER IMAGE</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+        <button type="button" class="rx-pill-choice" onclick="window.rxSetCustomBannerImg('')">Default</button>
+        <button type="button" class="rx-pill-choice" onclick="window.rxSetCustomBannerImg('../assets/hero-symphony.jpg')">Symphony</button>
+        <button type="button" class="rx-pill-choice" onclick="window.rxSetCustomBannerImg('../assets/event-festival.jpg')">Festival</button>
+        <button type="button" class="rx-pill-choice" onclick="window.rxSetCustomBannerImg('../assets/event-charity.jpg')">Charity</button>
+      </div>
+      <label class="btn btn-sm btn-outline" style="width:100%;justify-content:center;cursor:pointer;">
+        Upload Own Image (≤ 1 MB)…
+        <input type="file" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="window.rxUploadCustomBanner(this)">
+      </label>
+    </div>
+  </aside>
+
+<script>
+
+(function() {
+  var STORE_KEY = 'roxsel_db_v4_sig';
+  var LEGACY_KEY = 'roxsel_db_v3_sig';
+
+  window.rxEsc = function(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  };
+
+  window.rxFormatDateUk = function(iso, tz) {
+    try {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso || 'TBC');
+      return new Intl.DateTimeFormat('en-GB', {
+        timeZone: tz || window.RoxselTZ || 'Europe/London',
+        day: '2-digit', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit', hour12: false
+      }).format(d);
+    } catch (e) { return String(iso || 'TBC'); }
+  };
+
+  var CUR_SYM = { GBP: '£', EUR: '€', USD: '$', AUD: 'A$', LKR: 'LKR ', INR: '₹' };
+  // GBP -> local currency display FX rates (consistent with local /api/public/pricing fallback)
+  var FX = { GBP: 1, EUR: 1.17, USD: 1.28, AUD: 1.95, LKR: 390, INR: 107 };
+  function formatCurrencyAmount(amount, currency) {
+    var cur = currency || 'GBP';
+    var num = Number(amount || 0);
+    var sym = CUR_SYM[cur] || (cur + ' ');
+    if (cur === 'LKR' || cur === 'INR') return sym + Math.round(num).toLocaleString('en-GB');
+    return sym + num.toFixed(2);
+  }
+  window.rxFormatCurrency = formatCurrencyAmount;
+
+  // Standards v1.0 Section 8.1: EAN-13 restricted circulation prefix 04 + 10 digits + mod-10 check digit
+  function calcEan13CheckDigit(first12) {
+    var sum = 0;
+    for (var i = 0; i < 12; i++) {
+      var digit = Number(first12.charAt(i));
+      sum += (i % 2 === 0) ? digit : digit * 3;
+    }
+    return String((10 - (sum % 10)) % 10);
+  }
+
+  function makeEan13(seqNum) {
+    var body = '04' + String(Math.max(1, Math.floor(Number(seqNum) || 1))).padStart(10, '0').slice(-10);
+    return body + calcEan13CheckDigit(body);
+  }
+
+  function isValidEan13(raw) {
+    var s = String(raw || '').trim();
+    if (!/^04\d{11}$/.test(s)) return false;
+    return calcEan13CheckDigit(s.slice(0, 12)) === s.charAt(12);
+  }
+
+  // Standards v1.0 Section 8.2: RFC 4648 base64url encoding of 32 random bytes (exact 43 unpadded chars)
+  function bytesToBase64Url(bytes) {
+    var alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+    var out = '';
+    for (var i = 0; i < bytes.length; i += 3) {
+      var b0 = bytes[i];
+      var b1 = i + 1 < bytes.length ? bytes[i + 1] : 0;
+      var b2 = i + 2 < bytes.length ? bytes[i + 2] : 0;
+      var triple = (b0 << 16) | (b1 << 8) | b2;
+      out += alpha.charAt((triple >>> 18) & 63);
+      out += alpha.charAt((triple >>> 12) & 63);
+      if (i + 1 < bytes.length) out += alpha.charAt((triple >>> 6) & 63);
+      if (i + 2 < bytes.length) out += alpha.charAt(triple & 63);
+    }
+    return out;
+  }
+
+  function makeQrToken(seedStr) {
+    var bytes = new Uint8Array(32);
+    try {
+      if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
+        crypto.getRandomValues(bytes);
+      } else {
+        throw new Error('no_crypto');
+      }
+    } catch (e) {
+      var h = 2166136261;
+      var src = String(seedStr || Date.now());
+      for (var i = 0; i < 32; i++) {
+        h ^= src.charCodeAt(i % src.length) + i;
+        h = Math.imul(h, 16777619);
+        bytes[i] = (h >>> 0) & 255;
+      }
+    }
+    return 'RXT1:' + bytesToBase64Url(bytes);
+  }
+
+  function isValidQrToken(raw) {
+    return /^RXT1:[A-Za-z0-9_-]{43}$/.test(String(raw || '').trim());
+  }
+
+  // Crisp inline SVG EAN-13 linear barcode (black bars on white quiet zone, BS ISO/IEC 15420 pattern)
+  var EAN_L = ['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'];
+  var EAN_G = ['0100111','0110011','0011011','0100001','0011101','0111001','0000101','0010001','0001001','0010111'];
+  var EAN_R = ['1110010','1100110','1101100','1000010','1011100','1001110','1010000','1000100','1001000','1110100'];
+  var EAN_PAR = ['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'];
+
+  window.rxRenderEan13Svg = function(code, width, height) {
+    var s = String(code || '0400000000015').trim();
+    if (!/^\d{13}$/.test(s)) s = makeEan13(1);
+    var first = Number(s.charAt(0));
+    var par = EAN_PAR[first] || EAN_PAR[0];
+    var bits = '101';
+    for (var i = 1; i <= 6; i++) {
+      var d = Number(s.charAt(i));
+      bits += (par.charAt(i - 1) === 'G' ? EAN_G[d] : EAN_L[d]);
+    }
+    bits += '01010';
+    for (var k = 7; k < 13; k++) {
+      bits += EAN_R[Number(s.charAt(k))];
+    }
+    bits += '101';
+    var qz = 9;
+    var totalW = bits.length + qz * 2;
+    var h = height || 42;
+    var w = width || 168;
+    var bars = '';
+    for (var m = 0; m < bits.length; m++) {
+      if (bits.charAt(m) === '1') {
+        bars += '<rect x="' + (m + qz) + '" y="0" width="1" height="' + h + '" fill="#000000"/>';
+      }
+    }
+    return '<div class="rx-ean13-box">'
+      + '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + totalW + ' ' + h + '" role="img" aria-label="EAN-13 barcode ' + s + '" style="background:#ffffff;">'
+      + '<rect width="' + totalW + '" height="' + h + '" fill="#ffffff"/>' + bars + '</svg>'
+      + '<span class="rx-ean13-digits">' + s + '</span>'
+      + '</div>';
+  };
+
+  // Visual QR preview SVG (preview-only deterministic mock, clearly labelled for camera testing honesty)
+  window.rxRenderCleanQrSvg = function(payload, size) {
+    var sz = size || 96;
+    var n = 25;
+    var qz = 4;
+    var grid = [];
+    for (var r = 0; r < n; r++) grid[r] = new Array(n).fill(false);
+    function finder(ox, oy) {
+      for (var y = 0; y < 7; y++) {
+        for (var x = 0; x < 7; x++) {
+          var border = (x === 0 || x === 6 || y === 0 || y === 6);
+          var inner = (x >= 2 && x <= 4 && y >= 2 && y <= 4);
+          grid[oy + y][ox + x] = border || inner;
+        }
+      }
+    }
+    finder(0, 0);
+    finder(n - 7, 0);
+    finder(0, n - 7);
+    for (var t = 8; t < n - 8; t++) {
+      grid[6][t] = (t % 2 === 0);
+      grid[t][6] = (t % 2 === 0);
+    }
+    var txt = String(payload || 'RXT1:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8');
+    var h = 2166136261;
+    for (var r2 = 0; r2 < n; r2++) {
+      for (var c2 = 0; c2 < n; c2++) {
+        var inFinder = (r2 < 8 && c2 < 8) || (r2 < 8 && c2 >= n - 8) || (r2 >= n - 8 && c2 < 8);
+        if (inFinder || r2 === 6 || c2 === 6) continue;
+        h ^= txt.charCodeAt((r2 * n + c2) % txt.length) + r2 * 31 + c2 * 17;
+        h = Math.imul(h, 16777619);
+        grid[r2][c2] = ((h >>> 0) % 100) < 49;
+      }
+    }
+    var rects = '';
+    for (var yy = 0; yy < n; yy++) {
+      for (var xx = 0; xx < n; xx++) {
+        if (grid[yy][xx]) rects += '<rect x="' + (xx + qz) + '" y="' + (yy + qz) + '" width="1" height="1" fill="#000000"/>';
+      }
+    }
+    var vb = n + qz * 2;
+    return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 ' + vb + ' ' + vb + '" role="img" aria-label="Preview QR credential (use text token or EAN-13 in scanner)" style="background:#ffffff;border-radius:6px;border:1px solid #e5e7eb;flex-shrink:0;">'
+      + '<rect width="' + vb + '" height="' + vb + '" fill="#ffffff"/>' + rects + '</svg>';
+  };
+
+  function defaultState() {
+    return {
+      schemaVersion: 3,
+      _savedAt: 0,
+      charityApproved: true,
+      vipTierOnSale: true,
+      nextTicketSeq: 128,
+      nextOrderSeq: 126,
+      activeRoleEmail: '',
+      isSubscriber: false,
+      newsletterSubscribed: false,
+      subscriberEmail: '',
+      userTypes: [],
+      accountRegistry: {
+        'ops@smokearts.org': { hasBoxOffice: true, name: 'Smoke Arts Ops', org: 'Smoke Arts Charitable Trust' }
+      },
+      journeyLog: {
+        visitorAt: '',
+        buyerAt: '',
+        organiserAt: '',
+        subscriberAt: '',
+        termsAcceptedAt: '',
+        boxOfficeCompletedAt: '',
+        billingMode: 'PAYG'
+      },
+      organiserJourneys: {
+        'ops@smokearts.org': {
+          steps: {
+            organisation: { status: 'Complete', at: '2026-12-10T09:15:00Z', detail: 'Smoke Arts Charitable Trust profile saved' },
+            contact: { status: 'Complete', at: '2026-12-10T09:18:00Z', detail: 'Support contact tickets@smokearts.org verified' },
+            identity: { status: 'Complete', at: '2026-12-11T11:30:00Z', detail: 'UK Charity No. 1184290 verified (preview)' },
+            settings: { status: 'Complete', at: '2026-12-12T10:05:00Z', detail: 'Box office defaults & Europe/London timezone saved' },
+            billing: { status: 'Complete', at: '2026-12-12T10:20:00Z', detail: 'Tokenised billing method ending 4242 & PAYG consent recorded' },
+            gateway: { status: 'Complete', at: '2026-12-12T10:35:00Z', detail: 'Stripe Connect account linked (sandbox preview)' },
+            bank: { status: 'Complete', at: '2026-12-12T10:42:00Z', detail: 'Settlement account ending 6789 confirmed (preview)' }
+          },
+          history: [
+            { at: '2026-12-12T10:42:00Z', actor: 'ops@smokearts.org', id: 'bank', from: 'Not started', to: 'Complete', detail: 'Settlement account ending 6789 confirmed (preview)' },
+            { at: '2026-12-12T10:35:00Z', actor: 'ops@smokearts.org', id: 'gateway', from: 'Not started', to: 'Complete', detail: 'Stripe Connect account linked (sandbox preview)' },
+            { at: '2026-12-12T10:20:00Z', actor: 'ops@smokearts.org', id: 'billing', from: 'Not started', to: 'Complete', detail: 'Tokenised billing method ending 4242 & PAYG consent recorded' },
+            { at: '2026-12-12T10:05:00Z', actor: 'ops@smokearts.org', id: 'settings', from: 'Not started', to: 'Complete', detail: 'Box office defaults & Europe/London timezone saved' },
+            { at: '2026-12-11T11:30:00Z', actor: 'admin@roxsel.co.uk', id: 'identity', from: 'Pending review', to: 'Complete', detail: 'UK Charity No. 1184290 verified (preview)' }
+          ]
+        }
+      },
+      pricingConfig: {
+        version: 'UK-draft-v4',
+        effectiveDate: '2026-12-07',
+        freeFee: 0,
+        paygTicketFee: 0.45,
+        paygSeatFee: 0.65,
+        lowValueThreshold: 5.00,
+        lowValueFee: 0.20,
+        prepaidFrom: 0.20,
+        printedFee: 0.10,
+        charityDiscountPct: 30,
+        domainFee: 0,
+        processingMarkupBps: 20,
+        vatPct: 20,
+        fixedOrderFee: 1.50
+      },
+      sessions: {
+        buyer: { email: 'ananya.patel@example.co.uk', name: 'Ananya Patel', active: false },
+        organiser: { email: 'ops@smokearts.org', org: 'Smoke Arts Charitable Trust', role: 'Box Office Admin', active: false },
+        admin: { email: 'admin@roxsel.co.uk', name: 'Ranjith Silva', method: 'Hardware Passkey', purpose: 'Charity Rate Review', active: false },
+        gatekeeper: { operator: 'Maya K.', gate: 'Royal Albert Hall · Gate A', active: false }
+      },
+      events: [
+        {
+          slug: 'autumn-gala-2026',
+          title: 'Autumn Gala & Symphonic Sessions',
+          venue: 'Royal Albert Hall, London',
+          cat: 'music',
+          iso: '2026-11-20T19:30:00Z',
+          vtz: 'Europe/London',
+          currency: 'GBP',
+          priceFrom: 35,
+          priceText: 'From £35.00',
+          img: '../assets/hero-symphony.jpg',
+          tag: 'Verified Charity',
+          tagCls: 'badge-gold',
+          isFree: false,
+          isCharity: true,
+          isPrivate: false,
+          passcode: '',
+          capacity: 1201,
+          sold: 712,
+          status: 'published',
+          hasSeatMap: true
+        },
+        {
+          slug: 'colombo-cricket-fiesta-2026',
+          title: 'Colombo Cricket Fiesta 2026',
+          venue: 'Sugathadasa Stadium, Colombo',
+          cat: 'sport',
+          iso: '2026-12-18T12:30:00Z',
+          vtz: 'Asia/Colombo',
+          currency: 'LKR',
+          priceFrom: 4500,
+          priceText: 'From LKR 4,500',
+          img: '../assets/event-festival.jpg',
+          tag: 'Stadium Oval · 4,170 Seats',
+          tagCls: 'badge-blue',
+          isFree: false,
+          isCharity: false,
+          isPrivate: false,
+          passcode: '',
+          capacity: 4170,
+          sold: 1920,
+          status: 'published',
+          hasSeatMap: true
+        },
+        {
+          slug: 'winter-carols-2026',
+          title: 'Winter Community Carols',
+          venue: 'Symphony Hall, Birmingham',
+          cat: 'free',
+          iso: '2026-12-20T17:00:00Z',
+          vtz: 'Europe/London',
+          currency: 'GBP',
+          priceFrom: 0,
+          priceText: 'FREE (£0.00)',
+          img: '../assets/event-charity.jpg',
+          tag: 'Free Admission · £0 Fee',
+          tagCls: 'badge-green',
+          isFree: true,
+          isCharity: true,
+          isPrivate: false,
+          passcode: '',
+          capacity: 872,
+          sold: 410,
+          status: 'published',
+          hasSeatMap: true
+        },
+        {
+          slug: 'chennai-margazhi-2026',
+          title: 'Chennai Margazhi Symphony Night',
+          venue: 'Music Academy, Chennai',
+          cat: 'music',
+          iso: '2026-12-27T13:00:00Z',
+          vtz: 'Asia/Kolkata',
+          currency: 'INR',
+          priceFrom: 2100,
+          priceText: 'From ₹2,100',
+          img: '../assets/hero-symphony.jpg',
+          tag: 'Reserved Auditorium',
+          tagCls: 'badge-gold',
+          isFree: false,
+          isCharity: false,
+          isPrivate: false,
+          passcode: '',
+          capacity: 946,
+          sold: 518,
+          status: 'published',
+          hasSeatMap: true
+        },
+        {
+          slug: 'london-festival-2026',
+          title: 'London Bollywood & Folk Fusion Night',
+          venue: 'Troxy Hall, London',
+          cat: 'music',
+          iso: '2026-12-12T18:30:00Z',
+          vtz: 'Europe/London',
+          currency: 'GBP',
+          priceFrom: 28,
+          priceText: 'From £28.00',
+          img: '../assets/event-festival.jpg',
+          tag: 'Family Packs',
+          tagCls: 'badge-slate',
+          isFree: false,
+          isCharity: false,
+          isPrivate: false,
+          passcode: '',
+          capacity: 9492,
+          sold: 2310,
+          status: 'published',
+          hasSeatMap: true
+        }
+      ],
+      promos: [
+        { code: 'EARLY15', label: '15% Early Bird', type: 'pct', value: 15, used: 42, max: 200, active: true },
+        { code: 'CHARITY10', label: '10% Patron Waiver', type: 'pct', value: 10, used: 18, max: 100, active: true }
+      ],
+      teamMembers: [
+        { name: 'Ranjith Silva', email: 'ops@smokearts.org', role: 'Box Office Admin', status: 'Active' },
+        { name: 'Maya K.', email: 'maya.k@smokearts.org', role: 'Door Scanner', status: 'Active' }
+      ],
+      gateDevices: [
+        { id: 'DEV-01', name: 'Gate A Handheld 01', zone: 'Royal Albert Hall · Gate A', status: 'Online', battery: '92%' },
+        { id: 'DEV-02', name: 'North Door Tablet', zone: 'Royal Albert Hall · North Door', status: 'Offline Sync', battery: '68%' }
+      ],
+      bannedEmails: [
+        { pattern: 'scalper@baddomain.com', kind: 'email', reason: 'Ticket Scalping / Bot Risk', added: '28 Nov 2026', expiry: 'Permanent', by: 'Ranjith Silva', status: 'Active' },
+        { pattern: '*@baddomain.com', kind: 'domain', reason: 'Chargeback Abuse Domain', added: '20 Nov 2026', expiry: '20 May 2027', by: 'Ananya Patel', status: 'Active' },
+        { pattern: 'old.test@example.org', kind: 'expired', reason: 'Dispute Settled', added: '12 Oct 2026', expiry: '12 Nov 2026', by: 'Ananya Patel', status: 'Expired' }
+      ],
+      orders: [
+        {
+          id: 'RXT-2026-000125',
+          buyer: 'Ananya Patel',
+          email: 'ananya.patel@example.co.uk',
+          eventKey: 'autumn-gala-2026',
+          eventName: 'Autumn Gala & Symphonic Sessions',
+          venue: 'Royal Albert Hall, London',
+          iso: '2026-11-20T19:30:00Z',
+          venueTz: 'Europe/London',
+          qty: 2,
+          currency: 'GBP',
+          total: 292.96,
+          refundedTotal: 0,
+          totalText: '£292.96',
+          paymentMethod: 'Stripe Card',
+          inventoryCounted: true,
+          status: 'Paid',
+          createdAt: '2026-11-29 14:12',
+          tickets: [
+            { ticketNumber: '0000125', barcode: '0400000000015', code: 'RXT1:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8', label: 'B7', category: 'Royal VIP Box', attendee: 'Ananya Patel', admitted: false, gateTime: '' },
+            { ticketNumber: '0000126', barcode: '0400000000022', code: 'RXT1:BBECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh9', label: 'B8', category: 'Royal VIP Box', attendee: 'Rohan Patel', admitted: true, gateTime: '19:02:14' }
+          ]
+        },
+        {
+          id: 'RXT-2026-000124',
+          buyer: 'David Mensah',
+          email: 'david.mensah@example.com',
+          eventKey: 'autumn-gala-2026',
+          eventName: 'Autumn Gala & Symphonic Sessions',
+          venue: 'Royal Albert Hall, London',
+          iso: '2026-11-20T19:30:00Z',
+          venueTz: 'Europe/London',
+          qty: 1,
+          currency: 'GBP',
+          total: 182.38,
+          refundedTotal: 0,
+          totalText: '£182.38',
+          paymentMethod: 'Offline BACS',
+          inventoryCounted: false,
+          status: 'Awaiting Bank Transfer',
+          createdAt: '2026-11-30 09:40',
+          tickets: [
+            { ticketNumber: '0000124', barcode: '0400000000039', code: 'RXT1:CCECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHiA', label: 'Family Pack #1', category: 'Family 4-Pack', attendee: 'David Mensah', admitted: false, gateTime: '' }
+          ]
+        },
+        {
+          id: 'RXT-2026-000123',
+          buyer: 'Ananya Patel',
+          email: 'ananya.patel@example.co.uk',
+          eventKey: 'winter-carols-2026',
+          eventName: 'Winter Community Carols',
+          venue: 'Symphony Hall, Birmingham',
+          iso: '2026-12-20T17:00:00Z',
+          venueTz: 'Europe/London',
+          qty: 2,
+          currency: 'GBP',
+          total: 0,
+          refundedTotal: 0,
+          totalText: 'FREE (£0.00)',
+          paymentMethod: 'Free Order',
+          inventoryCounted: true,
+          status: 'Paid (£0 Fee)',
+          createdAt: '2026-11-25 18:05',
+          tickets: [
+            { ticketNumber: '0000123', barcode: '0400000000046', code: 'RXT1:DDECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHiB', label: 'General #1', category: 'Free Admission', attendee: 'Ananya Patel', admitted: false, gateTime: '' }
+          ]
+        }
+      ],
+      priorityRegistrations: [],
+      enquiries: [],
+      scanAlerts: [
+        { id: 'SA-101', ticketNumber: '0000126', barcode: '0400000000022', gates: 'North Gate & South Door', note: 'Dual Offline Sync (6s)', resolved: false }
+      ],
+      auditLogs: [
+        { ts: '2026-12-17 09:14:22Z', req: 'act_812a', actor: 'Ranjith Silva (Admin)', action: 'Added email block rule for scalper@baddomain.com', org: 'Smoke Arts', outcome: 'Applied' },
+        { ts: '2026-12-17 09:10:08Z', req: 'act_810f', actor: 'Platform Staff', action: 'Verified 30% charity fee discount for Smoke Arts', org: 'Smoke Arts', outcome: 'Approved' },
+        { ts: '2026-12-17 09:02:44Z', req: 'act_809c', actor: 'Stripe Payment', action: 'Confirmed order #RXT-2026-000125 (Autumn Gala)', org: 'Smoke Arts', outcome: 'Paid' }
+      ],
+      privacy: {
+        emailMarketing: true,
+        smsMarketing: false,
+        whatsappMarketing: false,
+        legalHoldActive: true
+      },
+      locale: {
+        country: 'GB',
+        currency: 'GBP',
+        timezone: 'Europe/London'
+      },
+      cookieConsent: {
+        consentId: '',
+        boxOfficeScope: 'Roxsel Platform · /o/smoke-arts',
+        policyVersion: 'v4.0 (Dec 2026)',
+        source: '',
+        accepted: false,
+        mode: '',
+        necessary: true,
+        functional: false,
+        analytics: false,
+        marketing: false,
+        thirdParty: false,
+        savedAt: null
+      },
+      boxOffice: {
+        name: 'Smoke Arts Charitable Trust',
+        slug: 'smoke-arts',
+        contactEmail: 'tickets@smokearts.org',
+        country: 'GB',
+        currency: 'GBP',
+        annualTickets: '2k to 10k',
+        freeOnly: false,
+        designTheme: 'Base',
+        customLogo: '',
+        customDomain: '',
+        dateFmt: 'DD/MM/YYYY',
+        timeFmt: '24-hour',
+        weekStart: 'Monday',
+        showTz: 'Always show timezone',
+        lang: 'en-GB',
+        holdMinutes: 15,
+        orderFee: 1.50,
+        taxLabel: 'VAT (20%)',
+        taxMode: 'Inclusive',
+        emailTemplate: 'Default confirmation email with QR + EAN-13 credentials'
+      }
+    };
+  }
+
+  function load() {
+    var def = defaultState();
+    var best = null;
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        var p = JSON.parse(raw);
+        if (p && Number(p.schemaVersion || 0) >= 3 && Array.isArray(p.events) && Array.isArray(p.orders)) best = p;
+      }
+    } catch (e) {}
+    try {
+      if (typeof window !== 'undefined' && typeof window.name === 'string' && window.name.indexOf('ROXSEL_DB4:') === 0) {
+        var wp = JSON.parse(window.name.slice(11));
+        if (wp && Number(wp.schemaVersion || 0) >= 3 && Array.isArray(wp.events) && Array.isArray(wp.orders)) {
+          if (!best || Number(wp._savedAt || 0) > Number(best._savedAt || 0)) best = wp;
+        }
+      }
+    } catch (e) {}
+    if (best) {
+      best.sessions = Object.assign({}, def.sessions, best.sessions || {});
+      best.pricingConfig = Object.assign({}, def.pricingConfig, best.pricingConfig || {});
+      best.organiserJourneys = (best.organiserJourneys && typeof best.organiserJourneys === 'object') ? best.organiserJourneys : def.organiserJourneys;
+      best.accountRegistry = (best.accountRegistry && typeof best.accountRegistry === 'object') ? best.accountRegistry : def.accountRegistry;
+      best.priorityRegistrations = Array.isArray(best.priorityRegistrations) ? best.priorityRegistrations : [];
+      best.enquiries = Array.isArray(best.enquiries) ? best.enquiries : [];
+      best.scanAlerts = Array.isArray(best.scanAlerts) ? best.scanAlerts : def.scanAlerts;
+      best.teamMembers = Array.isArray(best.teamMembers) ? best.teamMembers : def.teamMembers;
+      best.gateDevices = Array.isArray(best.gateDevices) ? best.gateDevices : def.gateDevices;
+      best.userTypes = Array.isArray(best.userTypes) ? best.userTypes : [];
+      best.boxOffice = Object.assign({}, def.boxOffice, best.boxOffice || {});
+      best.locale = Object.assign({}, def.locale, best.locale || {});
+      return best;
+    }
+    return def;
+  }
+
+  function save(st) {
+    st._savedAt = Date.now();
+    var raw = '';
+    try { raw = JSON.stringify(st); } catch (e) {}
+    try { if (raw) localStorage.setItem(STORE_KEY, raw); } catch (e) {}
+    try { if (raw && typeof window !== 'undefined') window.name = 'ROXSEL_DB4:' + raw; } catch (e) {}
+    return st;
+  }
+
+  function logAudit(st, actor, action, outcome) {
+    var now = new Date().toISOString().replace('T', ' ').slice(0, 19) + 'Z';
+    st.auditLogs.unshift({
+      ts: now,
+      req: 'act_' + Math.floor(1000 + Math.random() * 9000),
+      actor: actor,
+      action: action,
+      org: (st.boxOffice && st.boxOffice.name) || 'Smoke Arts',
+      outcome: outcome || 'Recorded'
+    });
+  }
+
+  var JOURNEY_STEP_DEFS = [
+    ['organisation', 'Organisation details', 'Save your organisation name, country, and box office profile.', './onboarding.html'],
+    ['contact', 'Contact details', 'Confirm an operational and buyer support email address.', ''],
+    ['identity', 'Organisation verification', 'Complete identity or charity eligibility verification.', ''],
+    ['settings', 'Box office settings', 'Save validated timezone, date/time, and storefront defaults.', './settings-basics.html'],
+    ['billing', 'Billing method & consent', 'Confirm a tokenised billing method and PAYG fallback consent.', ''],
+    ['gateway', 'Payment gateway', 'Connect Stripe Connect or choose Roxsel managed gateway.', './settings-payments.html'],
+    ['bank', 'Payout / bank details', 'Verify a masked settlement bank account for payouts.', '']
+  ];
+
+  var JOURNEY_RULES = {
+    free: ['organisation', 'contact', 'identity', 'settings'],
+    paid: ['organisation', 'contact', 'identity', 'settings', 'billing', 'gateway', 'bank'],
+    credits: ['organisation', 'billing'],
+    payout: ['identity', 'gateway', 'bank']
+  };
+
+  window.RoxselStore = {
+    getState: function() { return load(); },
+    reset: function() {
+      try { localStorage.removeItem(STORE_KEY); localStorage.removeItem(LEGACY_KEY); } catch (e) {}
+      var d = defaultState();
+      return save(d);
+    },
+
+    calcEan13CheckDigit: calcEan13CheckDigit,
+    makeEan13: makeEan13,
+    isValidEan13: isValidEan13,
+    makeQrToken: makeQrToken,
+    isValidQrToken: isValidQrToken,
+    formatCurrencyAmount: formatCurrencyAmount,
+    FX: FX,
+
+    getPricingConfig: function() {
+      var st = load();
+      return Object.assign({}, defaultState().pricingConfig, st.pricingConfig || {});
+    },
+    savePricingConfig: function(patch, actor) {
+      var st = load();
+      var next = Object.assign({}, defaultState().pricingConfig, st.pricingConfig || {}, patch || {});
+      ['freeFee', 'paygTicketFee', 'paygSeatFee', 'lowValueFee', 'prepaidFrom', 'printedFee', 'fixedOrderFee', 'charityDiscountPct', 'vatPct'].forEach(function(k) {
+        var n = Number(next[k]);
+        if (!isFinite(n) || n < 0) next[k] = defaultState().pricingConfig[k];
+      });
+      next.effectiveDate = new Date().toISOString().slice(0, 10);
+      st.pricingConfig = next;
+      logAudit(st, actor || 'Platform Super Admin', 'Updated pricing configuration (' + (st.pricingConfig.version || 'UK-draft-v4') + '): GA £' + Number(st.pricingConfig.paygTicketFee).toFixed(2) + ', Seat £' + Number(st.pricingConfig.paygSeatFee).toFixed(2), 'Published');
+      save(st);
+      try { document.dispatchEvent(new CustomEvent('roxsel:pricingchange', { detail: st.pricingConfig })); } catch (e) {}
+      return st.pricingConfig;
+    },
+    formatFeeGbp: function(amount) {
+      return '£' + Number(amount || 0).toFixed(2);
+    },
+
+    getJourneyStepDefs: function() { return JOURNEY_STEP_DEFS.slice(); },
+    getJourneyAccounts: function() {
+      var st = load();
+      var keys = Object.keys(st.organiserJourneys || {});
+      Object.keys(st.accountRegistry || {}).forEach(function(em) {
+        if (st.accountRegistry[em] && st.accountRegistry[em].hasBoxOffice && keys.indexOf(em) < 0) keys.push(em);
+      });
+      return keys.length ? keys : ['ops@smokearts.org'];
+    },
+    getJourneyState: function(email) {
+      var st = load();
+      var em = String(email || (st.sessions && st.sessions.organiser && st.sessions.organiser.email) || 'ops@smokearts.org').toLowerCase();
+      return (st.organiserJourneys && st.organiserJourneys[em]) || { steps: {}, history: [] };
+    },
+    recordJourneyStep: function(stepId, status, detail, email, actor) {
+      var st = load();
+      var em = String(email || (st.sessions && st.sessions.organiser && st.sessions.organiser.email) || st.activeRoleEmail || 'ops@smokearts.org').toLowerCase();
+      st.organiserJourneys = (st.organiserJourneys && typeof st.organiserJourneys === 'object') ? st.organiserJourneys : {};
+      var j = st.organiserJourneys[em] || { steps: {}, history: [] };
+      var prev = (j.steps[stepId] && j.steps[stepId].status) || 'Not started';
+      var at = new Date().toISOString();
+      if (stepId !== 'activity') j.steps[stepId] = { status: status, at: at, detail: detail || '' };
+      j.history.unshift({ at: at, actor: actor || em, id: stepId, from: prev, to: status, detail: detail || '' });
+      st.organiserJourneys[em] = j;
+      logAudit(st, actor || em, 'Journey step "' + stepId + '": ' + prev + ' → ' + status + (detail ? ' (' + detail + ')' : ''), status);
+      save(st);
+      return j;
+    },
+    getMissingForAction: function(action, email) {
+      var j = this.getJourneyState(email);
+      var req = JOURNEY_RULES[action] || [];
+      return req.filter(function(k) { return !j.steps[k] || j.steps[k].status !== 'Complete'; }).map(function(k) {
+        var found = JOURNEY_STEP_DEFS.find(function(x) { return x[0] === k; });
+        return found ? found[1] : k;
+      });
+    },
+
+    // Strict registry check (H-7 fix: no wildcard email escalation)
+    hasBoxOfficeForEmail: function(email) {
+      var em = String(email || '').trim().toLowerCase();
+      if (!em) return false;
+      if (em === 'ops@smokearts.org') return true;
+      var st = load();
+      var reg = (st.accountRegistry && st.accountRegistry[em]) || null;
+      return !!(reg && reg.hasBoxOffice);
+    },
+
+    getEvents: function() { return load().events; },
+    getEvent: function(slug) {
+      var evs = load().events;
+      return evs.find(function(e) { return e.slug === slug; }) || evs[0];
+    },
+    addEvent: function(ev) {
+      var st = load();
+      var priceNum = Number(ev.price || 0);
+      var cur = ev.currency || 'GBP';
+      var sym = CUR_SYM[cur] || '£';
+      var isFree = priceNum <= 0;
+      var status = (ev.status === 'Draft' || ev.status === 'incomplete') ? 'incomplete' : (ev.status || 'published');
+      var newEv = {
+        slug: ev.slug || ('ev-' + Date.now()),
+        title: ev.title || 'Untitled Event',
+        venue: ev.venue || 'TBC',
+        cat: isFree ? 'free' : 'music',
+        iso: ev.iso || null,
+        vtz: ev.vtz || 'Europe/London',
+        currency: cur,
+        priceFrom: priceNum,
+        priceText: isFree ? 'FREE (' + sym + '0.00)' : ('From ' + sym + priceNum.toFixed(cur === 'LKR' || cur === 'INR' ? 0 : 2)),
+        img: '../assets/hero-symphony.jpg',
+        tag: isFree ? 'Free Admission · £0 Fee' : (ev.passcode ? 'Private Passcode' : (status === 'incomplete' ? 'Incomplete Draft' : 'New Event')),
+        tagCls: status === 'incomplete' ? 'badge-slate' : (isFree ? 'badge-green' : 'badge-gold'),
+        isFree: isFree,
+        isCharity: st.charityApproved,
+        isPrivate: !!ev.passcode,
+        passcode: ev.passcode || '',
+        capacity: Math.max(1, Number(ev.capacity || 500)),
+        sold: 0,
+        status: status,
+        description: ev.description || '',
+        hasSeatMap: ev.hasSeatMap !== false
+      };
+      st.events.unshift(newEv);
+      logAudit(st, (st.sessions.organiser && st.sessions.organiser.email) || 'Organiser Studio', (status === 'incomplete' ? 'Saved draft event: ' : 'Published event: ') + newEv.title + ' (' + newEv.priceText + ')', status);
+      save(st);
+      return newEv;
+    },
+
+    // Promos (H-9 fix: enforces usage cap)
+    findPromo: function(code) {
+      var c = String(code || '').trim().toUpperCase();
+      if (!c) return null;
+      return load().promos.find(function(p) {
+        if (p.code !== c || !p.active) return false;
+        var mx = Number(p.max || 0);
+        return mx <= 0 || Number(p.used || 0) < mx;
+      }) || null;
+    },
+    getPromos: function() { return load().promos; },
+    addPromo: function(code, label, maxUses) {
+      var st = load();
+      var c = String(code || '').trim().toUpperCase();
+      if (!c) return null;
+      var pctMatch = String(label || '').match(/(\d+)/);
+      var pct = pctMatch ? Math.min(90, Math.max(1, parseInt(pctMatch[1], 10))) : 20;
+      var existing = st.promos.find(function(p) { return p.code === c; });
+      if (existing) {
+        existing.label = label || (pct + '% Off');
+        existing.value = pct;
+        existing.max = Math.max(1, Number(maxUses || existing.max || 100));
+        existing.active = true;
+        save(st);
+        return existing;
+      }
+      var row = { code: c, label: label || (pct + '% Off'), type: 'pct', value: pct, used: 0, max: Math.max(1, Number(maxUses || 100)), active: true };
+      st.promos.unshift(row);
+      logAudit(st, 'Organiser Studio', 'Created promo code ' + c + ' (' + pct + '% off)', 'Active');
+      save(st);
+      return row;
+    },
+
+    // Banned Emails (deduplicated + expiry status check)
+    isEmailBanned: function(email) {
+      var v = String(email || '').trim().toLowerCase();
+      if (!v) return false;
+      var today = new Date().toISOString().slice(0, 10);
+      return load().bannedEmails.some(function(b) {
+        if (b.status !== 'Active') return false;
+        if (b.expiry && b.expiry !== 'Permanent') {
+          var d = new Date(b.expiry);
+          if (!isNaN(d.getTime()) && d.toISOString().slice(0, 10) < today) return false;
+        }
+        var pat = String(b.pattern || '').toLowerCase();
+        if (pat.indexOf('*@') === 0) return v.endsWith(pat.slice(1));
+        return v === pat;
+      });
+    },
+    getBans: function() { return load().bannedEmails; },
+    addBan: function(pattern, reason, expiry) {
+      var st = load();
+      var clean = String(pattern || '').trim().toLowerCase();
+      if (!clean) return null;
+      if (st.bannedEmails.some(function(b) { return b.pattern.toLowerCase() === clean && b.status === 'Active'; })) {
+        return { error: 'This email or domain is already blocked.' };
+      }
+      var expStr = expiry || 'Permanent';
+      var status = 'Active';
+      if (expStr !== 'Permanent') {
+        var dt = new Date(expStr);
+        if (!isNaN(dt.getTime()) && dt.toISOString().slice(0, 10) < new Date().toISOString().slice(0, 10)) {
+          status = 'Expired';
+        }
+      }
+      var item = {
+        pattern: clean,
+        kind: clean.indexOf('*@') === 0 ? 'domain' : 'email',
+        reason: reason || 'Security Restriction',
+        added: window.rxFormatDateUk(new Date().toISOString()).slice(0, 11),
+        expiry: expStr,
+        by: 'Box Office Admin',
+        status: status
+      };
+      st.bannedEmails.unshift(item);
+      logAudit(st, 'Box Office Admin', 'Blocked email/domain ' + clean + ' (' + status + ')', status);
+      save(st);
+      return item;
+    },
+    removeBan: function(pattern) {
+      var st = load();
+      var clean = String(pattern || '').trim().toLowerCase();
+      st.bannedEmails = st.bannedEmails.filter(function(b) { return b.pattern.toLowerCase() !== clean; });
+      logAudit(st, 'Box Office Admin', 'Removed block rule for ' + clean, 'Removed');
+      save(st);
+      return st.bannedEmails;
+    },
+
+    // Persisted Team & Scanner Devices (M-4 fix)
+    getTeam: function() { return load().teamMembers || []; },
+    addTeamMember: function(name, email, role) {
+      var st = load();
+      st.teamMembers = Array.isArray(st.teamMembers) ? st.teamMembers : [];
+      var em = String(email || '').trim().toLowerCase();
+      if (!em || st.teamMembers.some(function(m) { return m.email.toLowerCase() === em; })) return null;
+      var rec = { name: name || em.split('@')[0], email: em, role: role || 'Door Scanner', status: 'Invited' };
+      st.teamMembers.push(rec);
+      logAudit(st, 'Box Office Admin', 'Invited team member ' + em + ' (' + rec.role + ')', 'Invited');
+      save(st);
+      return rec;
+    },
+    removeTeamMember: function(email) {
+      var st = load();
+      var em = String(email || '').trim().toLowerCase();
+      st.teamMembers = (st.teamMembers || []).filter(function(m) { return m.email.toLowerCase() !== em; });
+      logAudit(st, 'Box Office Admin', 'Removed team member ' + em, 'Removed');
+      save(st);
+      return st.teamMembers;
+    },
+    getDevices: function() { return load().gateDevices || []; },
+    addDevice: function(name, zone) {
+      var st = load();
+      st.gateDevices = Array.isArray(st.gateDevices) ? st.gateDevices : [];
+      var id = 'DEV-' + String(st.gateDevices.length + 1).padStart(2, '0');
+      var rec = { id: id, name: name || ('Scanner ' + id), zone: zone || 'Main Gate', status: 'Online', battery: '100%' };
+      st.gateDevices.push(rec);
+      logAudit(st, 'Gatekeeper Supervisor', 'Paired handheld device ' + rec.name, 'Online');
+      save(st);
+      return rec;
+    },
+    removeDevice: function(id) {
+      var st = load();
+      st.gateDevices = (st.gateDevices || []).filter(function(d) { return d.id !== id; });
+      logAudit(st, 'Gatekeeper Supervisor', 'Unpaired handheld device ' + id, 'Removed');
+      save(st);
+      return st.gateDevices;
+    },
+
+    // Orders & Compensating Refunds (C-2, H-9, M-1 fixes)
+    getOrders: function() { return load().orders; },
+    findOrdersByEmail: function(email) {
+      var e = String(email || '').trim().toLowerCase();
+      if (!e) return [];
+      return load().orders.filter(function(o) { return String(o.email || '').toLowerCase() === e; });
+    },
+    placeOrder: function(orderInput) {
+      var st = load();
+      var evKey = orderInput.eventKey || 'autumn-gala-2026';
+      var evObj = st.events.find(function(e) { return e.slug === evKey; }) || null;
+      var seatList = Array.isArray(orderInput.seats) ? orderInput.seats : [];
+      var reqQty = seatList.length;
+
+      if (evObj && Number(evObj.capacity || 0) > 0 && reqQty > 0) {
+        var remainingCap = Math.max(0, Number(evObj.capacity) - Number(evObj.sold || 0));
+        if (reqQty > remainingCap) {
+          return { error: remainingCap === 0 ? 'This event is sold out.' : ('Only ' + remainingCap + ' ticket(s) remaining for ' + evObj.title + '.'), soldOut: remainingCap === 0 };
+        }
+      }
+
+      var ordSeq = Number(st.nextOrderSeq || 126);
+      st.nextOrderSeq = ordSeq + 1;
+      var oid = orderInput.orderId || ('RXT-2026-' + String(ordSeq).padStart(6, '0'));
+      var tixSeq = Number(st.nextTicketSeq || 128);
+      var tickets = seatList.map(function(s, idx) {
+        var seq = tixSeq + idx;
+        var tNum = String(seq).padStart(7, '0');
+        return {
+          ticketNumber: tNum,
+          barcode: makeEan13(seq),
+          code: makeQrToken(oid + ':' + tNum),
+          label: s.label || ('General #' + (idx + 1)),
+          category: s.category || 'Standard',
+          attendee: (orderInput.attendees && orderInput.attendees[idx]) || orderInput.buyer || 'Guest',
+          admitted: false,
+          gateTime: ''
+        };
+      });
+      st.nextTicketSeq = tixSeq + Math.max(1, tickets.length);
+
+      var isBacs = String(orderInput.paymentMethod || '').indexOf('BACS') >= 0 || String(orderInput.paymentMethod || '').indexOf('Bank') >= 0;
+      var isFreeOrder = !!(evObj && evObj.isFree);
+      var totalNum = isFreeOrder ? 0 : Math.max(0, Number(orderInput.totalNum || 0));
+      var cur = orderInput.currency || (evObj && evObj.currency) || 'GBP';
+      var status = orderInput.status || (totalNum === 0 ? 'Paid (£0 Fee)' : (isBacs ? 'Awaiting Bank Transfer' : 'Paid'));
+      var counted = !isBacs && reqQty > 0;
+      if (counted && evObj) {
+        evObj.sold = Math.min(Number(evObj.capacity || 999999), Number(evObj.sold || 0) + reqQty);
+      }
+
+      var ord = {
+        id: oid,
+        buyer: orderInput.buyer || 'Ananya Patel',
+        email: orderInput.email || 'ananya.patel@example.co.uk',
+        eventKey: evKey,
+        eventName: orderInput.eventName || (evObj && evObj.title) || 'Autumn Gala & Symphonic Sessions',
+        venue: orderInput.venue || (evObj && evObj.venue) || 'Royal Albert Hall, London',
+        iso: orderInput.iso || (evObj && evObj.iso) || '2026-11-20T19:30:00Z',
+        venueTz: orderInput.venueTz || (evObj && evObj.vtz) || 'Europe/London',
+        qty: tickets.length,
+        currency: cur,
+        total: totalNum,
+        refundedTotal: 0,
+        totalText: totalNum === 0 ? ('FREE (' + formatCurrencyAmount(0, cur) + ')') : (orderInput.totalText || formatCurrencyAmount(totalNum, cur)),
+        paymentMethod: orderInput.paymentMethod || 'Stripe Card',
+        channel: orderInput.channel || 'Online',
+        promoPending: isBacs && orderInput.promo ? orderInput.promo : '',
+        inventoryCounted: counted,
+        status: status,
+        createdAt: new Date().toISOString().replace('T', ' ').slice(0, 16),
+        tickets: tickets
+      };
+      st.orders.unshift(ord);
+      if (orderInput.promo && !isBacs) {
+        st.promos.forEach(function(p) {
+          if (p.code === orderInput.promo && (Number(p.max || 0) <= 0 || Number(p.used || 0) < Number(p.max))) {
+            p.used += 1;
+          }
+        });
+      }
+      st.userTypes = Array.isArray(st.userTypes) ? st.userTypes : [];
+      if (st.userTypes.indexOf('buyer') < 0) st.userTypes.push('buyer');
+      logAudit(st, ord.buyer, 'Placed order #' + oid + ' (' + ord.totalText + ', ' + ord.channel + ')', ord.status);
+      save(st);
+      return ord;
+    },
+    confirmBacsOrder: function(orderId, actorName) {
+      var st = load();
+      var target = st.orders.find(function(o) { return o.id === orderId; });
+      if (target && /awaiting/i.test(String(target.status || ''))) {
+        target.status = 'Paid (BACS Confirmed)';
+        if (!target.inventoryCounted && target.qty > 0) {
+          var evObj = st.events.find(function(e) { return e.slug === target.eventKey; });
+          if (evObj) evObj.sold = Math.min(Number(evObj.capacity || 999999), Number(evObj.sold || 0) + Number(target.qty || 0));
+          target.inventoryCounted = true;
+        }
+        if (target.promoPending) {
+          st.promos.forEach(function(p) {
+            if (p.code === target.promoPending && (Number(p.max || 0) <= 0 || Number(p.used || 0) < Number(p.max))) p.used += 1;
+          });
+          target.promoPending = '';
+        }
+        logAudit(st, actorName || 'Box Office Staff', 'Confirmed bank transfer for #' + orderId, 'Passes Issued');
+        save(st);
+      }
+      return target;
+    },
+    refundOrder: function(orderId, refundAmount, reason, actorName) {
+      var st = load();
+      var target = st.orders.find(function(o) { return o.id === orderId; });
+      if (!target) return { ok: false, error: 'Order not found' };
+      var cur = target.currency || 'GBP';
+      var total = Number(target.total || 0);
+      var already = Number(target.refundedTotal || 0);
+      var remaining = Math.max(0, +(total - already).toFixed(2));
+      var amt = Number(refundAmount);
+      if (!isFinite(amt) || amt <= 0) amt = remaining;
+      if (amt > remaining + 0.001) return { ok: false, error: 'Refund exceeds remaining refundable balance (' + formatCurrencyAmount(remaining, cur) + ')' };
+      target.refundedTotal = +(already + amt).toFixed(2);
+      target.status = (target.refundedTotal >= total - 0.001) ? 'Refunded' : 'Partially Refunded';
+      logAudit(st, actorName || 'Organiser Studio', 'Compensating refund of ' + formatCurrencyAmount(amt, cur) + ' on #' + orderId + ' (' + (reason || 'Customer requested') + ')', target.status);
+      save(st);
+      return { ok: true, order: target, refunded: amt };
+    },
+
+    getPriorityRegistrations: function(email) {
+      var all = load().priorityRegistrations || [];
+      if (!email) return all;
+      var em = String(email).toLowerCase();
+      return all.filter(function(r) { return String(r.email || '').toLowerCase() === em; });
+    },
+    addPriorityRegistration: function(entry) {
+      var st = load();
+      st.priorityRegistrations = Array.isArray(st.priorityRegistrations) ? st.priorityRegistrations : [];
+      var em = String(entry.email || '').trim().toLowerCase();
+      var evSlug = String(entry.eventSlug || '');
+      if (st.priorityRegistrations.some(function(r) { return r.eventSlug === evSlug && r.email === em && r.status === 'Waiting'; })) {
+        return { ok: false, error: 'You are already registered on the priority waitlist for this event.' };
+      }
+      var rec = {
+        id: 'PA-' + Math.floor(1000 + Math.random() * 8999),
+        eventSlug: evSlug,
+        eventName: entry.eventName || evSlug,
+        email: em,
+        preference: entry.preference || 'Any available category',
+        qty: Math.min(8, Math.max(1, Number(entry.qty || 1))),
+        status: 'Waiting',
+        createdAt: new Date().toISOString()
+      };
+      st.priorityRegistrations.unshift(rec);
+      logAudit(st, em || 'buyer', 'Registered Priority Access interest for ' + rec.eventName + ' (' + rec.qty + ' × ' + rec.preference + ')', 'Waiting');
+      save(st);
+      return { ok: true, record: rec };
+    },
+    withdrawPriorityRegistration: function(id, email) {
+      var st = load();
+      var rec = (st.priorityRegistrations || []).find(function(r) { return r.id === id && (!email || r.email === String(email).toLowerCase()); });
+      if (rec) {
+        rec.status = 'Withdrawn';
+        logAudit(st, rec.email || 'buyer', 'Withdrew Priority Access registration ' + rec.id, 'Withdrawn');
+        save(st);
+      }
+      return rec;
+    },
+
+    addEnquiry: function(enq) {
+      var st = load();
+      st.enquiries = Array.isArray(st.enquiries) ? st.enquiries : [];
+      var rec = {
+        id: 'ENQ-' + Math.floor(1000 + Math.random() * 8999),
+        name: enq.name || '',
+        email: enq.email || '',
+        type: enq.type || 'Book a demo',
+        message: enq.message || '',
+        createdAt: new Date().toISOString()
+      };
+      st.enquiries.unshift(rec);
+      logAudit(st, rec.email || 'visitor', 'Submitted platform enquiry: ' + rec.type, 'Logged');
+      save(st);
+      return rec;
+    },
+
+    getScanAlerts: function() { return load().scanAlerts || []; },
+    addScanAlert: function(ticketNumber, barcode, gates, note) {
+      var st = load();
+      st.scanAlerts = Array.isArray(st.scanAlerts) ? st.scanAlerts : [];
+      var rec = {
+        id: 'SA-' + Math.floor(100 + Math.random() * 900),
+        ticketNumber: ticketNumber || 'Unknown',
+        barcode: barcode || '',
+        gates: gates || 'Offline Gate Queue',
+        note: note || 'Queued offline check-in',
+        resolved: false
+      };
+      st.scanAlerts.unshift(rec);
+      logAudit(st, 'Gatekeeper Scanner', 'Logged offline scan alert ' + rec.id + ' (Ticket ' + rec.ticketNumber + ')', 'Pending');
+      save(st);
+      return rec;
+    },
+    resolveScanAlert: function(id) {
+      var st = load();
+      var a = (st.scanAlerts || []).find(function(x) { return x.id === id; });
+      if (a) {
+        a.resolved = true;
+        logAudit(st, 'Organiser Studio', 'Resolved offline scan alert ' + id + ' (Ticket ' + a.ticketNumber + ')', 'Resolved');
+        save(st);
+      }
+      return a;
+    },
+
+    getAllTickets: function() {
+      var st = load();
+      var list = [];
+      st.orders.forEach(function(o) {
+        (o.tickets || []).forEach(function(t) {
+          list.push({
+            ticketNumber: t.ticketNumber || '0000001',
+            barcode: t.barcode || makeEan13(1),
+            code: t.code,
+            orderId: o.id,
+            orderStatus: o.status,
+            eventKey: o.eventKey,
+            eventName: o.eventName,
+            label: t.label,
+            category: t.category,
+            attendee: t.attendee,
+            admitted: !!t.admitted,
+            gateTime: t.gateTime || ''
+          });
+        });
+      });
+      return list;
+    },
+    // C-1 FIX: Blocks unpaid BACS / refunded / cancelled orders & enforces exact QR token validation
+    scanPass: function(rawInput, isOverride, note) {
+      var clean = String(rawInput || '').trim();
+      if (!clean) return { ok: false, verdict: 'INVALID', reason: 'Empty credential' };
+
+      var isNumeric = /^\d+$/.test(clean);
+      if (isNumeric) {
+        if (clean.length !== 13) return { ok: false, verdict: 'INVALID', reason: 'EAN-13 length must be exactly 13 digits (got ' + clean.length + ')' };
+        if (clean.slice(0, 2) !== '04') return { ok: false, verdict: 'INVALID', reason: 'Unauthorised EAN-13 prefix (must use internal prefix 04)' };
+        if (!isValidEan13(clean)) return { ok: false, verdict: 'INVALID', reason: 'Invalid EAN-13 modulo-10 check digit' };
+      } else if (clean.indexOf('RXT1:') === 0 && !isValidQrToken(clean)) {
+        return { ok: false, verdict: 'INVALID', reason: 'Malformed RXT1 QR credential (expected 43 base64url characters)' };
+      }
+
+      var st = load();
+      var targetOrder = null, targetTicket = null;
+      for (var i = 0; i < st.orders.length; i++) {
+        var o = st.orders[i];
+        var t = (o.tickets || []).find(function(x) {
+          return isNumeric ? x.barcode === clean : x.code === clean;
+        });
+        if (t) { targetOrder = o; targetTicket = t; break; }
+      }
+      if (!targetTicket) return { ok: false, verdict: 'INVALID', reason: 'Credential not found for this event' };
+
+      var ordStatus = String(targetOrder.status || '');
+      if (/refunded|cancelled/i.test(ordStatus) && !isOverride) {
+        return { ok: false, verdict: 'REFUNDED / CANCELLED', reason: 'Order status is "' + ordStatus + '" — ticket invalidated', ticket: targetTicket, order: targetOrder };
+      }
+      if (/awaiting/i.test(ordStatus) && !isOverride) {
+        return { ok: false, verdict: 'UNPAID (BACS)', reason: 'Order #' + targetOrder.id + ' is awaiting bank transfer confirmation', ticket: targetTicket, order: targetOrder };
+      }
+
+      var nowStr = new Date().toTimeString().slice(0, 8);
+      if (targetTicket.admitted && !isOverride) {
+        return { ok: false, verdict: 'ALREADY USED', ticket: targetTicket, order: targetOrder };
+      }
+      targetTicket.admitted = true;
+      targetTicket.gateTime = nowStr;
+      if (isOverride) {
+        logAudit(st, 'Gatekeeper Supervisor', 'Override admission for Ticket #' + targetTicket.ticketNumber + ' (order ' + ordStatus + '): ' + (note || 'Verified ID'), 'Admitted');
+      }
+      save(st);
+      return { ok: true, verdict: isOverride ? 'OVERRIDE ADMITTED' : 'ADMITTED', ticket: targetTicket, order: targetOrder, via: isNumeric ? 'EAN-13' : 'QR (RXT1)' };
+    },
+    resetGateScans: function() {
+      var st = load();
+      st.orders.forEach(function(o) {
+        (o.tickets || []).forEach(function(t) {
+          t.admitted = (t.ticketNumber === '0000126');
+          t.gateTime = t.admitted ? '19:02:14' : '';
+        });
+      });
+      save(st);
+      return st;
+    },
+
+    setCharityApproved: function(approved, orgName) {
+      var st = load();
+      st.charityApproved = !!approved;
+      logAudit(st, 'Platform Super Admin', (approved ? 'Approved' : 'Revoked') + ' ' + st.pricingConfig.charityDiscountPct + '% charity discount for ' + (orgName || 'Smoke Arts'), approved ? 'Approved' : 'Revoked');
+      save(st);
+      return st.charityApproved;
+    },
+    setVipTierOnSale: function(onSale) {
+      var st = load();
+      st.vipTierOnSale = !!onSale;
+      logAudit(st, 'Organiser Mobile App', 'Set Royal VIP tier status to ' + (onSale ? 'ON SALE' : 'PAUSED'), 'Updated');
+      save(st);
+      return st.vipTierOnSale;
+    },
+    savePrivacy: function(patch) {
+      var st = load();
+      st.privacy = Object.assign({}, st.privacy, patch || {});
+      save(st);
+      return st.privacy;
+    },
+
+    getSession: function(portal) {
+      var st = load();
+      return (st.sessions && st.sessions[portal]) || null;
+    },
+    isAuthenticated: function(portal) {
+      var st = load();
+      if (!st.sessions || !st.sessions[portal]) return false;
+      return st.sessions[portal].active === true;
+    },
+    loginPortal: function(portal, info) {
+      var st = load();
+      var def = defaultState().sessions;
+      st.sessions = Object.assign({}, def, st.sessions || {});
+      st.sessions[portal] = Object.assign({}, def[portal] || {}, info || {}, { active: true });
+      var who = (info && (info.email || info.operator)) || portal;
+      logAudit(st, who, portal + ' workspace session started', 'Signed In');
+      save(st);
+      return st.sessions[portal];
+    },
+    logoutPortal: function(portal, redirectHref) {
+      var st = load();
+      var def = defaultState().sessions;
+      st.sessions = Object.assign({}, def, st.sessions || {});
+      var prev = st.sessions[portal] || def[portal] || {};
+      var who = prev.email || prev.operator || portal;
+      st.sessions[portal] = Object.assign({}, prev, { active: false });
+      if (portal === 'buyer' || portal === 'organiser') {
+        st.sessions.buyer = Object.assign({}, st.sessions.buyer || def.buyer, { active: false, role: '', hasBoxOffice: false, userTypes: [] });
+        st.sessions.organiser = Object.assign({}, st.sessions.organiser || def.organiser, { active: false, hasBoxOffice: false });
+        st.activeRoleEmail = '';
+        st.userTypes = [];
+      }
+      logAudit(st, who, 'Signed out of ' + portal + ' workspace', 'Locked');
+      save(st);
+      if (redirectHref && typeof window !== 'undefined') window.location.href = redirectHref;
+      return st.sessions[portal];
+    },
+    getUserTypes: function() {
+      var st = load();
+      var out = Array.isArray(st.userTypes) ? st.userTypes.slice() : [];
+      var add = function(t) { if (t && out.indexOf(t) < 0) out.push(t); };
+      if (st.isSubscriber) add('subscriber');
+      if (st.sessions && st.sessions.organiser && st.sessions.organiser.active) add('organiser');
+      if (st.sessions && st.sessions.buyer && st.sessions.buyer.active) {
+        if (st.sessions.buyer.role) add(st.sessions.buyer.role);
+        if (st.sessions.buyer.hasBoxOffice) add('organiser');
+      }
+      return out;
+    },
+    subscribeNewsletter: function(email) {
+      var st = load();
+      var clean = String(email || '').trim().toLowerCase() || st.subscriberEmail || 'subscriber@example.com';
+      st.isSubscriber = true;
+      st.newsletterSubscribed = true;
+      st.subscriberEmail = clean;
+      st.userTypes = Array.isArray(st.userTypes) ? st.userTypes : [];
+      if (st.userTypes.indexOf('subscriber') < 0) st.userTypes.push('subscriber');
+      if (st.sessions && st.sessions.buyer && st.sessions.buyer.active) {
+        st.sessions.buyer.isSubscriber = true;
+        st.sessions.buyer.userTypes = st.userTypes.slice();
+      }
+      logAudit(st, clean, 'Subscribed to Roxsel newsletter updates', 'Subscribed');
+      save(st);
+      return { email: clean, isSubscriber: true, newsletterSubscribed: true, userTypes: st.userTypes.slice() };
+    },
+    loginUnified: function(info) {
+      var st = load();
+      var def = defaultState().sessions;
+      st.sessions = Object.assign({}, def, st.sessions || {});
+      var opts = info || {};
+      var email = String(opts.email || 'ananya.patel@example.co.uk').trim();
+      var emailLower = email.toLowerCase();
+      var name = String(opts.name || '').trim() || email.split('@')[0];
+      var provider = opts.provider || 'Email';
+
+      var hasMatchingOrders = (st.orders || []).some(function(o) { return String(o.email || '').trim().toLowerCase() === emailLower; });
+      var prevEmail = String(st.activeRoleEmail || '').trim().toLowerCase();
+      var sameUser = !!(prevEmail && prevEmail === emailLower);
+      var prevOrg = !!(sameUser && st.sessions.organiser && st.sessions.organiser.active);
+      var prevTypes = sameUser && Array.isArray(st.userTypes) ? st.userTypes.slice() : [];
+      var reg = (st.accountRegistry && st.accountRegistry[emailLower]) || null;
+      var isKnownOrg = emailLower === 'ops@smokearts.org';
+      var hasBoxOffice = !!(opts.hasBoxOffice || opts.role === 'organiser' || prevOrg || (reg && reg.hasBoxOffice) || isKnownOrg);
+      var role = opts.role || (hasBoxOffice ? 'organiser' : (hasMatchingOrders ? 'buyer' : 'visitor'));
+      var orgActive = !!(role === 'organiser' || opts.hasBoxOffice || hasBoxOffice);
+
+      var types = prevTypes.slice();
+      var addType = function(t) { if (t && types.indexOf(t) < 0) types.push(t); };
+      if (Array.isArray(opts.userTypes)) opts.userTypes.forEach(addType);
+      addType(role);
+      if (hasMatchingOrders) addType('buyer');
+      if (orgActive) {
+        addType('organiser');
+        st.accountRegistry = (st.accountRegistry && typeof st.accountRegistry === 'object') ? st.accountRegistry : {};
+        st.accountRegistry[emailLower] = {
+          hasBoxOffice: true,
+          name: name,
+          org: opts.org || (st.boxOffice && st.boxOffice.name) || def.organiser.org
+        };
+      }
+      if (opts.isSubscriber || (st.isSubscriber && (!st.subscriberEmail || st.subscriberEmail.toLowerCase() === emailLower))) addType('subscriber');
+      st.activeRoleEmail = email;
+      st.userTypes = types;
+      st.journeyLog = Object.assign({}, defaultState().journeyLog, st.journeyLog || {});
+      var nowIso = new Date().toISOString();
+      if (!st.journeyLog.visitorAt) st.journeyLog.visitorAt = nowIso;
+      if (opts.termsAccepted && !st.journeyLog.termsAcceptedAt) st.journeyLog.termsAcceptedAt = nowIso;
+      if ((role === 'buyer' || hasMatchingOrders) && !st.journeyLog.buyerAt) st.journeyLog.buyerAt = nowIso;
+      if (orgActive && !st.journeyLog.organiserAt) st.journeyLog.organiserAt = nowIso;
+
+      st.sessions.buyer = Object.assign({}, def.buyer, {
+        email: email, name: name, role: orgActive ? 'organiser' : role,
+        hasBoxOffice: orgActive, isSubscriber: !!(st.isSubscriber || types.indexOf('subscriber') >= 0),
+        userTypes: types.slice(), provider: provider, active: true
+      });
+      if (orgActive) {
+        st.sessions.organiser = Object.assign({}, def.organiser, st.sessions.organiser || {}, {
+          email: email, name: name, org: opts.org || (st.boxOffice && st.boxOffice.name) || def.organiser.org,
+          role: 'Box Office Admin', hasBoxOffice: true, provider: provider, active: true
+        });
+      } else {
+        st.sessions.organiser = Object.assign({}, def.organiser, { active: false, hasBoxOffice: false });
+      }
+      logAudit(st, email, 'Unified single-identity sign in via ' + provider + ' (' + types.join(', ') + ')', 'Signed In');
+      save(st);
+      return st.sessions.buyer;
+    },
+
+    getLocale: function() { return load().locale || defaultState().locale; },
+    setLocale: function(patch) {
+      var st = load();
+      st.locale = Object.assign({}, defaultState().locale, st.locale || {}, patch || {});
+      save(st);
+      return st.locale;
+    },
+    convertMoneyText: function(amount, fromCur, toCur) {
+      var fromR = FX[fromCur || 'GBP'] || 1;
+      var toR = FX[toCur || 'GBP'] || 1;
+      var val = (Number(amount || 0) / fromR) * toR;
+      return formatCurrencyAmount(val, toCur || 'GBP');
+    },
+
+    getCookieConsent: function() { return load().cookieConsent || defaultState().cookieConsent; },
+    saveCookieConsent: function(mode, prefs, source) {
+      var st = load();
+      var isAll = mode === 'all';
+      var prev = st.cookieConsent || {};
+      st.cookieConsent = {
+        consentId: prev.consentId || ('CNS-' + Math.floor(100000 + Math.random() * 900000)),
+        boxOfficeScope: 'Roxsel Platform · /o/' + ((st.boxOffice && st.boxOffice.slug) || 'smoke-arts'),
+        policyVersion: 'v4.0 (Dec 2026)',
+        source: source || (mode === 'custom' ? 'Manage Preferences' : 'Initial Banner'),
+        accepted: true,
+        mode: mode || 'all',
+        necessary: true,
+        functional: isAll ? true : !!(prefs && prefs.functional),
+        analytics: isAll ? true : !!(prefs && prefs.analytics),
+        marketing: isAll ? true : !!(prefs && prefs.marketing),
+        thirdParty: isAll ? true : !!(prefs && prefs.thirdParty),
+        savedAt: new Date().toISOString()
+      };
+      logAudit(st, st.activeRoleEmail || 'visitor', 'Saved cookie preferences (' + st.cookieConsent.mode + ')', 'Recorded');
+      save(st);
+      try { document.dispatchEvent(new CustomEvent('roxsel:consentchange', { detail: st.cookieConsent })); } catch (e) {}
+      return st.cookieConsent;
+    },
+    logActivity: function(actor, action, outcome) {
+      var st = load();
+      logAudit(st, actor || st.activeRoleEmail || 'user', action, outcome || 'Logged');
+      save(st);
+      return st.auditLogs;
+    },
+    getBoxOffice: function() { return Object.assign({}, defaultState().boxOffice, load().boxOffice || {}); },
+    saveBoxOffice: function(patch) {
+      var st = load();
+      st.boxOffice = Object.assign({}, defaultState().boxOffice, st.boxOffice || {}, patch || {});
+      if (patch && patch.name) {
+        st.boxOffice.slug = patch.slug || patch.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'my-box-office';
+        st.sessions.organiser.org = st.boxOffice.name;
+      }
+      st.journeyLog = Object.assign({}, defaultState().journeyLog, st.journeyLog || {});
+      if (st.boxOffice && st.boxOffice.name && (st.boxOffice.contactEmail || (st.sessions && st.sessions.organiser && st.sessions.organiser.email))) {
+        st.journeyLog.boxOfficeCompletedAt = new Date().toISOString();
+      }
+      var orgEm = String((st.sessions && st.sessions.organiser && st.sessions.organiser.email) || st.activeRoleEmail || 'ops@smokearts.org').toLowerCase();
+      st.organiserJourneys = (st.organiserJourneys && typeof st.organiserJourneys === 'object') ? st.organiserJourneys : {};
+      var j = st.organiserJourneys[orgEm] || { steps: {}, history: [] };
+      var at = new Date().toISOString();
+      if (patch && patch.markOrganisationComplete) {
+        j.steps.organisation = { status: 'Complete', at: at, detail: st.boxOffice.name + ' profile saved' };
+        j.history.unshift({ at: at, actor: orgEm, id: 'organisation', from: 'Not started', to: 'Complete', detail: st.boxOffice.name + ' profile saved' });
+      }
+      if (patch && patch.markSettingsComplete) {
+        j.steps.settings = { status: 'Complete', at: at, detail: 'Box office defaults & timezone saved' };
+        j.history.unshift({ at: at, actor: orgEm, id: 'settings', from: 'Not started', to: 'Complete', detail: 'Box office defaults & timezone saved' });
+      }
+      st.organiserJourneys[orgEm] = j;
+      logAudit(st, orgEm, 'Updated box office settings (' + st.boxOffice.name + ')', 'Saved');
+      save(st);
+      return st.boxOffice;
+    },
+    getJourneyLog: function() {
+      var st = load();
+      return Object.assign({}, defaultState().journeyLog, st.journeyLog || {});
+    }
+  };
+})();
+
+
+(function() {
+  window.rxFormatIsoForTz = function(iso, tz) {
+    if (!iso) return 'Date TBC';
+    try {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso);
+      return new Intl.DateTimeFormat('en-GB', {
+        timeZone: tz, day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false
+      }).format(d);
+    } catch (e) { return String(iso); }
+  };
+
+  window.rxSyncPricingCopy = function() {
+    if (!window.RoxselStore || !window.RoxselStore.getPricingConfig) return;
+    var pc = window.RoxselStore.getPricingConfig();
+    var payg = Number(pc.paygTicketFee || 0.45);
+    var seat = Number(pc.paygSeatFee || 0.65);
+    var disc = Number(pc.charityDiscountPct || 30);
+    var charNet = +(payg * (1 - disc / 100)).toFixed(2);
+    var prepaid = Number(pc.prepaidFrom || 0.20);
+    var printed = Number(pc.printedFee || 0.10);
+    document.querySelectorAll('[data-rx-fee-payg]').forEach(function(el) { el.textContent = '£' + payg.toFixed(2); });
+    document.querySelectorAll('[data-rx-fee-seat]').forEach(function(el) { el.textContent = '£' + seat.toFixed(2); });
+    document.querySelectorAll('[data-rx-fee-charity]').forEach(function(el) { el.textContent = '£' + charNet.toFixed(2); });
+    document.querySelectorAll('[data-rx-fee-disc]').forEach(function(el) { el.textContent = String(disc) + '%'; });
+    document.querySelectorAll('[data-rx-fee-prepaid]').forEach(function(el) { el.textContent = '£' + prepaid.toFixed(2); });
+    document.querySelectorAll('[data-rx-fee-printed]').forEach(function(el) { el.textContent = '£' + printed.toFixed(2); });
+    var boPaidLabel = document.getElementById('rxBoPaidRateTxt');
+    if (boPaidLabel) boPaidLabel.textContent = 'Paid (from £' + payg.toFixed(2) + ')';
+  };
+
+  window.rxSyncTimezoneUi = function(tz) {
+    window.RoxselTZ = tz;
+    document.querySelectorAll('[data-rx-tz-name]').forEach(function(el) { el.textContent = tz; });
+    document.querySelectorAll('[data-iso]').forEach(function(el) {
+      var iso = el.getAttribute('data-iso');
+      var venueTz = el.getAttribute('data-venue-tz');
+      var formatted = window.rxFormatIsoForTz(iso, tz);
+      el.textContent = (venueTz && venueTz !== tz && iso) ? (formatted + ' (your time)') : formatted;
+    });
+    document.querySelectorAll('[data-rx-tz-picker], #rxTzSelect').forEach(function(sel) {
+      if (![].some.call(sel.options, function(o) { return o.value === tz; })) {
+        var opt = document.createElement('option');
+        opt.value = tz;
+        opt.textContent = tz + ' (Auto)';
+        sel.prepend(opt);
+      }
+      sel.value = tz;
+    });
+  };
+
+  try {
+    var savedTz = localStorage.getItem('roxsel_tz');
+    var detected = (Intl && Intl.DateTimeFormat && Intl.DateTimeFormat().resolvedOptions().timeZone) || 'Europe/London';
+    window.rxSyncTimezoneUi(savedTz || detected);
+
+    document.querySelectorAll('[data-rx-tz-picker], #rxTzSelect').forEach(function(sel) {
+      sel.addEventListener('change', function() {
+        localStorage.setItem('roxsel_tz', sel.value);
+        window.rxSyncTimezoneUi(sel.value);
+        if (window.RoxselStore) window.RoxselStore.setLocale({ timezone: sel.value });
+        document.dispatchEvent(new CustomEvent('roxsel:tzchange', { detail: { timezone: sel.value } }));
+      });
+    });
+
+    window.rxSyncLocaleUi = function() {
+      if (!window.RoxselStore) return;
+      var loc = window.RoxselStore.getLocale();
+      document.querySelectorAll('[data-rx-country-picker]').forEach(function(el) { el.value = loc.country || 'GB'; });
+      document.querySelectorAll('[data-rx-currency-picker]').forEach(function(el) { el.value = loc.currency || 'GBP'; });
+      document.querySelectorAll('[data-rx-cur-label]').forEach(function(el) { el.textContent = loc.currency || 'GBP'; });
+      document.querySelectorAll('[data-rx-price-gbp]').forEach(function(el) {
+        var gbp = parseFloat(el.getAttribute('data-rx-price-gbp') || '0');
+        var baseCur = el.getAttribute('data-rx-base-cur') || 'GBP';
+        var prefix = el.getAttribute('data-rx-prefix') || '';
+        if (gbp === 0) {
+          el.textContent = el.getAttribute('data-rx-free-label') || ('FREE (' + window.RoxselStore.convertMoneyText(0, 'GBP', loc.currency) + ')');
+        } else {
+          el.textContent = prefix + window.RoxselStore.convertMoneyText(gbp, baseCur, loc.currency);
+        }
+      });
+    };
+
+    var countryDefaults = {
+      GB: { currency: 'GBP', tz: 'Europe/London' },
+      EU: { currency: 'EUR', tz: 'Europe/Paris' },
+      LK: { currency: 'LKR', tz: 'Asia/Colombo' },
+      IN: { currency: 'INR', tz: 'Asia/Kolkata' },
+      US: { currency: 'USD', tz: 'America/New_York' },
+      AU: { currency: 'AUD', tz: 'Australia/Sydney' }
+    };
+    document.querySelectorAll('[data-rx-country-picker]').forEach(function(sel) {
+      sel.addEventListener('change', function() {
+        var c = sel.value;
+        var def = countryDefaults[c] || countryDefaults.GB;
+        if (window.RoxselStore) window.RoxselStore.setLocale({ country: c, currency: def.currency, timezone: def.tz });
+        localStorage.setItem('roxsel_tz', def.tz);
+        window.rxSyncTimezoneUi(def.tz);
+        window.rxSyncLocaleUi();
+        document.dispatchEvent(new CustomEvent('roxsel:localechange', { detail: { country: c, currency: def.currency, timezone: def.tz } }));
+      });
+    });
+    document.querySelectorAll('[data-rx-currency-picker]').forEach(function(sel) {
+      sel.addEventListener('change', function() {
+        if (window.RoxselStore) window.RoxselStore.setLocale({ currency: sel.value });
+        window.rxSyncLocaleUi();
+        document.dispatchEvent(new CustomEvent('roxsel:localechange', { detail: { currency: sel.value } }));
+      });
+    });
+    window.rxSyncLocaleUi();
+    window.rxSyncPricingCopy();
+    document.addEventListener('roxsel:pricingchange', window.rxSyncPricingCopy);
+  } catch (e) {}
+
+  window.rxToast = function(msg, tone) {
+    var box = document.getElementById('rxToastBox');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'rxToastBox';
+      box.setAttribute('role', 'status');
+      box.setAttribute('aria-live', 'polite');
+      box.style.cssText = 'position:fixed;right:20px;bottom:78px;pointer-events:none;z-index:120;padding:12px 18px;border-radius:10px;font:600 13px "DM Sans",sans-serif;box-shadow:0 14px 30px rgba(11,15,25,0.22);transition:opacity 180ms ease;max-width:420px;';
+      document.body.appendChild(box);
+    }
+    box.style.background = (tone === 'danger' || tone === 'error') ? '#991B1B' : tone === 'success' ? '#087448' : '#082f35';
+    box.style.color = '#FFFFFF';
+    box.style.border = '1px solid ' + ((tone === 'danger' || tone === 'error') ? '#FCA5A5' : '#3c706b');
+    box.textContent = msg;
+    box.style.opacity = '1';
+    clearTimeout(window._rxToastT);
+    window._rxToastT = setTimeout(function() { box.style.opacity = '0'; }, 3600);
+  };
+
+  window.rxDownloadCsv = function(filename, rows) {
+    var safeCell = function(c) {
+      var s = String(c == null ? '' : c).replace(/^[=+@-]/, "'$&");
+      return '"' + s.replace(/"/g, '""') + '"';
+    };
+    var csv = rows.map(function(r) { return r.map(safeCell).join(','); }).join('\n');
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    var a = document.createElement('a');
+    var url = URL.createObjectURL(blob);
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+  };
+
+  window._rxPostAuthIntent = null;
+  window._rxAuthMode = 'login';
+  window.rxPostWalletAuthSync = function() {
+    try {
+      var frame = document.getElementById('walletV2Frame');
+      if (!frame || !frame.contentWindow || !window.RoxselStore) return;
+      var signedIn = window.RoxselStore.isAuthenticated('buyer');
+      var sess = window.RoxselStore.getSession('buyer') || {};
+      var userTypes = (window.RoxselStore.getUserTypes && window.RoxselStore.getUserTypes()) || sess.userTypes || [];
+      var email = signedIn ? (sess.email || '') : '';
+      var hasOrders = !!(signedIn && email && window.RoxselStore.findOrdersByEmail && window.RoxselStore.findOrdersByEmail(email).length > 0);
+      frame.contentWindow.postMessage({
+        type: 'rx-auth-sync',
+        authenticated: !!signedIn,
+        email: email,
+        name: signedIn ? (sess.name || '') : '',
+        userTypes: signedIn ? userTypes : [],
+        hasMatchingOrders: hasOrders
+      }, '*');
+    } catch (e) {}
+  };
+  window.rxOpenAuthModal = function(mode) {
+    var m = document.getElementById('rxAuthModal');
+    if (!m) return false;
+    m.classList.add('is-open');
+    var su = document.getElementById('rxAuthSignupFields');
+    var pwWrap = document.getElementById('rxAuthPasswordWrap');
+    var pwInput = document.getElementById('rxPopupPassword');
+    var otpWrap = document.getElementById('rxAuthOtpWrap');
+    var otpInput = document.getElementById('rxPopupOtp');
+    var emailInput = document.getElementById('rxPopupEmail');
+    var submitBtn = document.getElementById('rxAuthSubmitBtn');
+    var title = document.getElementById('rxAuthTitle');
+    var toggleTxt = document.getElementById('rxAuthSwitchText');
+    var isUp = mode === 'signup';
+    window._rxAuthMode = isUp ? 'signup' : 'login';
+    window._rxSignupStage = isUp ? 'email' : 'login';
+    if (su) su.style.display = 'none';
+    if (pwWrap) pwWrap.style.display = isUp ? 'none' : 'block';
+    if (pwInput) {
+      pwInput.value = isUp ? '' : '••••••••••••';
+      pwInput.placeholder = isUp ? 'Set password (optional)' : 'Password';
+    }
+    if (otpWrap) otpWrap.style.display = 'none';
+    if (otpInput) otpInput.value = '';
+    if (emailInput) {
+      emailInput.readOnly = false;
+      if (isUp && emailInput.value === 'ananya.patel@example.co.uk') emailInput.value = '';
+      else if (!isUp && !emailInput.value) emailInput.value = 'ananya.patel@example.co.uk';
+    }
+    if (submitBtn) submitBtn.innerHTML = isUp ? 'Send verification code &rarr;' : 'Continue &rarr;';
+    if (title) title.textContent = isUp ? 'Create your Roxsel account' : 'Good to see you again';
+    if (toggleTxt) toggleTxt.innerHTML = isUp
+      ? 'Already have an account? <button type="button" style="background:none;border:none;color:var(--jade);font-weight:700;cursor:pointer;padding:0;" onclick="window.rxOpenAuthModal(\'login\')">Log in</button>'
+      : 'Don\'t have an account? <button type="button" style="background:none;border:none;color:var(--jade);font-weight:700;cursor:pointer;padding:0;" onclick="window.rxOpenAuthModal(\'signup\')">Set one up</button>';
+    return true;
+  };
+  window.rxCloseModal = function(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('is-open');
+  };
+  window.rxLogout = function(fromWallet, portal) {
+    if (window._rxLoggingOut) return;
+    window._rxLoggingOut = true;
+    try {
+      if (window.RoxselStore) {
+        window.RoxselStore.logoutPortal(portal || 'buyer');
+        if (portal === 'organiser') window.RoxselStore.logoutPortal('buyer');
+      }
+      window._rxPostAuthIntent = null;
+      window.rxSyncHeaderAuth();
+      if (!fromWallet) {
+        var frame = document.getElementById('walletV2Frame');
+        if (frame && frame.contentWindow) frame.contentWindow.postMessage({ type: 'rx-wallet-logout' }, '*');
+      }
+      try { document.dispatchEvent(new CustomEvent('roxsel:authchange')); } catch (e) {}
+      window.rxToast('Signed out cleanly.', 'info');
+      var p = (window.location.pathname || '').replace(/\\/g, '/');
+      if (/\/02_organiser_studio\//i.test(p) && !/\/login\.html$/i.test(p)) {
+        setTimeout(function() { window.location.href = './login.html?locked=1'; }, 180);
+      } else if (/\/05_organiser_mobile_app\//i.test(p)) {
+        setTimeout(function() { window.location.href = '../02_organiser_studio/login.html?locked=1'; }, 180);
+      } else if (/\/04_buyer_mobile_app\//i.test(p)) {
+        setTimeout(function() { window.location.href = '../01_public_web/login.html?locked=1'; }, 180);
+      } else if (/\/01_public_web\/(account|privacy-prefs)\.html$/i.test(p)) {
+        setTimeout(function() { window.location.href = './index.html'; }, 180);
+      }
+    } finally {
+      setTimeout(function() { window._rxLoggingOut = false; }, 120);
+    }
+  };
+  window.rxSyncHeaderAuth = function() {
+    if (!window.RoxselStore) return;
+    var signedIn = window.RoxselStore.isAuthenticated('buyer');
+    var sess = window.RoxselStore.getSession('buyer') || {};
+    var userTypes = (window.RoxselStore.getUserTypes && window.RoxselStore.getUserTypes()) || sess.userTypes || [];
+    var isOrgSession = !!(signedIn && (
+      sess.role === 'organiser' ||
+      sess.hasBoxOffice ||
+      userTypes.indexOf('organiser') >= 0 ||
+      window.RoxselStore.isAuthenticated('organiser') ||
+      (window.RoxselStore.hasBoxOfficeForEmail && window.RoxselStore.hasBoxOfficeForEmail(sess.email))
+    ));
+    var label = isOrgSession ? 'My Account' : (sess.name || (sess.email && sess.email.split('@')[0]) || 'Account');
+    if (label.length > 16) label = label.split(/\s+/)[0].slice(0, 16);
+    var p = (window.location.pathname || '').replace(/\\/g, '/');
+    var isRoot = !/\/(01_public_web|02_organiser_studio|03_super_admin|04_buyer_mobile_app|05_organiser_mobile_app|06_gatekeeper_app)\//i.test(p);
+    var pub = isRoot ? './01_public_web' : '.';
+    var accHref = pub + '/account.html';
+    var loginHref = pub + '/login.html';
+    var onbHref = pub + '/onboarding.html';
+    var studioHref = (isRoot ? './02_organiser_studio' : '../02_organiser_studio') + '/index.html';
+
+    document.querySelectorAll('.sig-login').forEach(function(btn) {
+      if (signedIn) {
+        btn.textContent = label;
+        btn.href = accHref;
+        btn.classList.add('sig-user-pill');
+        btn.onclick = null;
+        btn.setAttribute('title', 'Signed in as ' + (sess.email || label));
+      } else {
+        btn.textContent = 'Log in';
+        btn.href = loginHref;
+        btn.classList.remove('sig-user-pill');
+        btn.setAttribute('title', 'Log in to your Roxsel account');
+        btn.onclick = function(ev) {
+          if (window.rxOpenAuthModal) { ev.preventDefault(); window.rxOpenAuthModal('login'); }
+        };
+      }
+    });
+
+    var navActions = document.querySelector('.sig-nav-actions');
+    if (navActions) {
+      var existingLogout = navActions.querySelector('.sig-logout-btn');
+      if (signedIn) {
+        if (!existingLogout) {
+          existingLogout = document.createElement('button');
+          existingLogout.type = 'button';
+          existingLogout.className = 'btn btn-outline btn-sm sig-logout-btn';
+          existingLogout.textContent = 'Log out';
+          existingLogout.onclick = function() { window.rxLogout && window.rxLogout(); };
+          var sellCta = navActions.querySelector('[data-rx-sell-cta="1"]');
+          if (sellCta) navActions.insertBefore(existingLogout, sellCta);
+          else navActions.appendChild(existingLogout);
+        }
+        existingLogout.style.display = '';
+      } else if (existingLogout) {
+        existingLogout.remove();
+      }
+    }
+
+    document.querySelectorAll('[data-rx-sell-cta="1"]').forEach(function(cta) {
+      if (signedIn && isOrgSession) {
+        cta.innerHTML = 'Organiser Studio <span aria-hidden="true">↗</span>';
+        cta.href = studioHref;
+        cta.onclick = null;
+      } else {
+        cta.innerHTML = 'Start selling free <span aria-hidden="true">↗</span>';
+        cta.href = onbHref;
+        cta.onclick = function(ev) {
+          if (window.rxOpenCreateBoxOffice) { ev.preventDefault(); window.rxOpenCreateBoxOffice(); }
+        };
+      }
+    });
+
+    var mobileAuth = document.querySelector('[data-rx-mobile-auth="1"]');
+    if (mobileAuth) {
+      if (signedIn) {
+        mobileAuth.innerHTML =
+          '<a href="' + accHref + '" class="btn btn-outline btn-sm" style="flex:1;justify-content:center;">' + window.rxEsc(label) + '</a>' +
+          '<button type="button" class="btn btn-outline btn-sm sig-mobile-logout-btn" style="flex:1;justify-content:center;" onclick="window.rxLogout&&window.rxLogout()">Log out</button>';
+      } else {
+        mobileAuth.innerHTML =
+          '<a href="' + loginHref + '" class="btn btn-outline btn-sm" style="flex:1;justify-content:center;" onclick="if(window.rxOpenAuthModal){event.preventDefault();document.getElementById(\'sigNavLinks\').classList.remove(\'open\');window.rxOpenAuthModal(\'login\');}">Log in</a>' +
+          '<a href="' + pub + '/signup.html" class="btn btn-mint btn-sm" style="flex:1;justify-content:center;" onclick="if(window.rxOpenAuthModal){event.preventDefault();document.getElementById(\'sigNavLinks\').classList.remove(\'open\');window.rxOpenAuthModal(\'signup\');}">Sign up</a>';
+      }
+    }
+    var jBadge = document.getElementById('studioJourneyNavBadge');
+    if (jBadge && window.RoxselStore && window.RoxselStore.getJourneyStepDefs) {
+      var defs = window.RoxselStore.getJourneyStepDefs();
+      var j = window.RoxselStore.getJourneyState();
+      var done = defs.filter(function(d) { return j.steps[d[0]] && j.steps[d[0]].status === 'Complete'; }).length;
+      jBadge.textContent = done + '/' + defs.length;
+    }
+    var boData = window.RoxselStore && window.RoxselStore.getBoxOffice ? window.RoxselStore.getBoxOffice() : null;
+    if (boData && boData.name) {
+      document.querySelectorAll('[data-rx-org-name]').forEach(function(el) { el.textContent = boData.name; });
+    }
+    window.rxPostWalletAuthSync();
+  };
+  window.rxDemoLoginRole = function(role) {
+    var presets = {
+      visitor: { email: 'visitor@example.com', name: 'Alex Visitor', role: 'visitor', hasBoxOffice: false },
+      buyer: { email: 'ananya.patel@example.co.uk', name: 'Ananya Patel', role: 'buyer', hasBoxOffice: false },
+      organiser: { email: 'ops@smokearts.org', name: 'Smoke Arts Charitable Trust', role: 'organiser', hasBoxOffice: true },
+      subscriber: { email: 'news@example.com', name: 'Subscriber', role: 'subscriber', hasBoxOffice: false }
+    };
+    var p = presets[role] || presets.buyer;
+    if (role === 'subscriber') {
+      if (window.RoxselStore && window.RoxselStore.subscribeNewsletter) window.RoxselStore.subscribeNewsletter(p.email);
+      window.rxCloseModal('rxAuthModal');
+      window.rxSyncHeaderAuth();
+      window.rxToast('Subscribed (' + p.email + ') · Newsletter preference saved locally.', 'success');
+      return;
+    }
+    if (window.RoxselStore) {
+      window.RoxselStore.loginUnified({ email: p.email, name: p.name, role: p.role, hasBoxOffice: p.hasBoxOffice, provider: 'Preview (' + role + ')' });
+    }
+    window.rxCloseModal('rxAuthModal');
+    window.rxSyncHeaderAuth();
+    try { document.dispatchEvent(new CustomEvent('roxsel:authchange')); } catch (e) {}
+    var path = (window.location.pathname || '').replace(/\\/g, '/');
+    var isRoot = !/\/(01_public_web|02_organiser_studio|03_super_admin|04_buyer_mobile_app|05_organiser_mobile_app|06_gatekeeper_app)\//i.test(path);
+    var pub = isRoot ? './01_public_web' : '.';
+    var stu = isRoot ? './02_organiser_studio' : '../02_organiser_studio';
+    if (window._rxPostAuthIntent === 'create_box_office' && !p.hasBoxOffice) {
+      window._rxPostAuthIntent = null;
+      window.rxToast('Signed in as ' + role + '. Continue setting up your Box Office.', 'success');
+      setTimeout(function() { window.rxOpenCreateBoxOffice(); }, 200);
+      return;
+    }
+    window._rxPostAuthIntent = null;
+    if (role === 'organiser') {
+      window.rxToast('Signed in as Organiser (' + p.email + ') → Opening Studio...', 'success');
+      setTimeout(function() { window.location.href = stu + '/index.html'; }, 350);
+    } else if (role === 'buyer') {
+      window.rxToast('Signed in as Buyer (' + p.email + ') → Opening My Tickets...', 'success');
+      setTimeout(function() { window.location.href = pub + '/find-tickets.html?email=' + encodeURIComponent(p.email); }, 350);
+    } else {
+      window.rxToast('Signed in as Visitor (' + p.email + '). Browse events, subscribe, or Start selling free.', 'info');
+    }
+  };
+  window.rxSubmitPopupAuth = function(provider) {
+    var emailEl = document.getElementById('rxPopupEmail');
+    var rawEm = (emailEl && emailEl.value.trim()) || '';
+    if (window._rxAuthMode === 'signup' && provider === 'Email') {
+      var otpWrap = document.getElementById('rxAuthOtpWrap');
+      var suFields = document.getElementById('rxAuthSignupFields');
+      var pwWrap = document.getElementById('rxAuthPasswordWrap');
+      var submitBtn = document.getElementById('rxAuthSubmitBtn');
+      var titleEl = document.getElementById('rxAuthTitle');
+      if (!rawEm || rawEm.indexOf('@') < 1) {
+        window.rxToast('Please enter a valid email address.', 'danger');
+        if (emailEl) emailEl.focus();
+        return;
+      }
+      if (window._rxSignupStage === 'email') {
+        window._rxSignupStage = 'otp';
+        if (emailEl) emailEl.readOnly = true;
+        if (otpWrap) otpWrap.style.display = 'block';
+        if (submitBtn) submitBtn.innerHTML = 'Verify code &rarr;';
+        window.rxToast('Verification code sent to ' + rawEm + ' (sandbox code: 123456).', 'info');
+        var otpEl = document.getElementById('rxPopupOtp');
+        if (otpEl) otpEl.focus();
+        return;
+      }
+      if (window._rxSignupStage === 'otp') {
+        var otpVal = (document.getElementById('rxPopupOtp') && document.getElementById('rxPopupOtp').value.trim()) || '';
+        if (otpVal !== '123456') {
+          window.rxToast('Please enter the 6-digit verification code (sandbox: 123456).', 'danger');
+          return;
+        }
+        window._rxSignupStage = 'profile';
+        if (otpWrap) otpWrap.style.display = 'none';
+        if (suFields) suFields.style.display = 'grid';
+        if (pwWrap) pwWrap.style.display = 'block';
+        if (titleEl) titleEl.textContent = 'Complete your profile';
+        if (submitBtn) submitBtn.innerHTML = 'Complete profile &amp; continue &rarr;';
+        window.rxToast('Email verified! Add your name and telephone to finish.', 'success');
+        var firstEl = document.getElementById('rxPopupFirst');
+        if (firstEl) firstEl.focus();
+        return;
+      }
+    }
+    var em = rawEm || 'ananya.patel@example.co.uk';
+    var hasOrders = !!(window.RoxselStore && window.RoxselStore.findOrdersByEmail && window.RoxselStore.findOrdersByEmail(em).length > 0);
+    var isKnownOrg = !!(window.RoxselStore && window.RoxselStore.hasBoxOfficeForEmail && window.RoxselStore.hasBoxOfficeForEmail(em));
+    var role = isKnownOrg ? 'organiser' : (hasOrders ? 'buyer' : 'visitor');
+    var hasBo = role === 'organiser';
+    var fn = (document.getElementById('rxPopupFirst') && document.getElementById('rxPopupFirst').value.trim()) || '';
+    var ln = (document.getElementById('rxPopupLast') && document.getElementById('rxPopupLast').value.trim()) || '';
+    var fullName = (fn || ln) ? (fn + ' ' + ln).trim() : '';
+    if (window.RoxselStore) {
+      window.RoxselStore.loginUnified({ email: em, name: fullName || undefined, role: role, hasBoxOffice: hasBo, provider: provider || 'Email', termsAccepted: true });
+    }
+    window.rxCloseModal('rxAuthModal');
+    window.rxSyncHeaderAuth();
+    try { document.dispatchEvent(new CustomEvent('roxsel:authchange')); } catch (e) {}
+    var path = (window.location.pathname || '').replace(/\\/g, '/');
+    var isRoot = !/\/(01_public_web|02_organiser_studio|03_super_admin|04_buyer_mobile_app|05_organiser_mobile_app|06_gatekeeper_app)\//i.test(path);
+    var pub = isRoot ? './01_public_web' : '.';
+    var stu = isRoot ? './02_organiser_studio' : '../02_organiser_studio';
+    if (window._rxPostAuthIntent === 'create_box_office') {
+      window._rxPostAuthIntent = null;
+      if (hasBo) setTimeout(function() { window.location.href = stu + '/index.html'; }, 300);
+      else setTimeout(function() { window.rxOpenCreateBoxOffice(); }, 200);
+      return;
+    }
+    if (role === 'organiser') setTimeout(function() { window.location.href = stu + '/index.html'; }, 350);
+    else if (role === 'buyer') setTimeout(function() { window.location.href = pub + '/find-tickets.html?email=' + encodeURIComponent(em); }, 350);
+    else window.rxToast('Signed in as Visitor (' + em + '). Browse events or Start selling free.', 'success');
+  };
+  window.rxOpenCreateBoxOffice = function() {
+    var signedIn = window.RoxselStore && window.RoxselStore.isAuthenticated('buyer');
+    if (!signedIn && window.rxOpenAuthModal) {
+      window._rxPostAuthIntent = 'create_box_office';
+      window.rxOpenAuthModal('signup');
+      window.rxToast('Please sign in or create an account first to start selling.', 'info');
+      return true;
+    }
+    var sess = (window.RoxselStore && window.RoxselStore.getSession('buyer')) || {};
+    var userTypes = (window.RoxselStore && window.RoxselStore.getUserTypes && window.RoxselStore.getUserTypes()) || [];
+    if (sess.role === 'organiser' || sess.hasBoxOffice || userTypes.indexOf('organiser') >= 0) {
+      var p = (window.location.pathname || '').replace(/\\/g, '/');
+      var isRoot = !/\/(01_public_web|02_organiser_studio|03_super_admin|04_buyer_mobile_app|05_organiser_mobile_app|06_gatekeeper_app)\//i.test(p);
+      window.location.href = (isRoot ? './02_organiser_studio' : '../02_organiser_studio') + '/index.html';
+      return true;
+    }
+    var m = document.getElementById('rxCreateBoxOfficeModal');
+    if (!m) return false;
+    window.rxSyncPricingCopy();
+    m.classList.add('is-open');
+    return true;
+  };
+  window.rxSubmitBoxOfficeModal = function(studioHref) {
+    var org = (document.getElementById('rxBoName') && document.getElementById('rxBoName').value.trim()) || 'My Box Office';
+    var country = (document.getElementById('rxBoCountry') && document.getElementById('rxBoCountry').value) || 'GB';
+    var currency = (document.getElementById('rxBoCurrency') && document.getElementById('rxBoCurrency').value) || 'GBP';
+    var terms = document.getElementById('rxBoTerms');
+    if (terms && !terms.checked) {
+      window.rxToast('Please accept the Acceptable Use Policy to continue.', 'danger');
+      return;
+    }
+    var activePill = document.querySelector('#rxBoVolumePills .rx-pill-choice.is-selected');
+    var vol = activePill ? activePill.textContent : '200 to 2k';
+    var freeRadio = document.getElementById('rxBoFreeYes');
+    var freeOnly = freeRadio ? freeRadio.checked : true;
+    var sess = (window.RoxselStore && window.RoxselStore.getSession('buyer')) || {};
+    var activeEmail = sess.email || 'ops@smokearts.org';
+    if (window.RoxselStore) {
+      window.RoxselStore.loginUnified({ email: activeEmail, name: sess.name || org, org: org, role: 'organiser', hasBoxOffice: true, provider: 'Box Office Setup' });
+      window.RoxselStore.saveBoxOffice({ name: org, country: country, currency: currency, annualTickets: vol, freeOnly: freeOnly, markOrganisationComplete: true });
+    }
+    window.rxSyncHeaderAuth();
+    try { document.dispatchEvent(new CustomEvent('roxsel:authchange')); } catch (e) {}
+    window.rxCloseModal('rxCreateBoxOfficeModal');
+    window.rxToast('Box office "' + org + '" saved! Opening Journey Readiness...', 'success');
+    var p = (window.location.pathname || '').replace(/\\/g, '/');
+    var isRoot = !/\/(01_public_web|02_organiser_studio|03_super_admin|04_buyer_mobile_app|05_organiser_mobile_app|06_gatekeeper_app)\//i.test(p);
+    var dest = studioHref || ((isRoot ? './02_organiser_studio' : '../02_organiser_studio') + '/journey.html');
+    setTimeout(function() { window.location.href = dest; }, 450);
+  };
+  window.rxAcceptCookies = function(mode, customPrefs, source) {
+    if (window.RoxselStore) window.RoxselStore.saveCookieConsent(mode || 'all', customPrefs, source);
+    window.rxCloseModal('rxCookieModal');
+    window.rxCloseModal('rxCookiePrefsModal');
+    window.rxToast(mode === 'all' ? 'All cookies accepted.' : (mode === 'custom' ? 'Cookie preferences saved.' : 'Optional cookies rejected.'), 'success');
+  };
+  window.rxOpenCookiePrefs = function() {
+    window.rxCloseModal('rxCookieModal');
+    var m = document.getElementById('rxCookiePrefsModal');
+    if (m && window.RoxselStore) {
+      var c = window.RoxselStore.getCookieConsent();
+      var setChk = function(id, val) { var el = document.getElementById(id); if (el) el.checked = !!val; };
+      setChk('rxCkFunc', c.accepted ? c.functional : false);
+      setChk('rxCkAnal', c.accepted ? c.analytics : false);
+      setChk('rxCkMktg', c.accepted ? c.marketing : false);
+      setChk('rxCkThird', c.accepted ? c.thirdParty : false);
+      m.classList.add('is-open');
+    }
+  };
+  window.rxSaveCookiePrefs = function() {
+    var getChk = function(id) { var el = document.getElementById(id); return !!(el && el.checked); };
+    window.rxAcceptCookies('custom', {
+      functional: getChk('rxCkFunc'),
+      analytics: getChk('rxCkAnal'),
+      marketing: getChk('rxCkMktg'),
+      thirdParty: getChk('rxCkThird')
+    });
+  };
+  window.rxToggleChat = function() {
+    var p = document.getElementById('rxChatPanel');
+    if (p) p.classList.toggle('is-open');
+  };
+  window.rxSendChat = function(presetText) {
+    var inp = document.getElementById('rxChatInput');
+    var msg = (presetText || (inp && inp.value) || '').trim();
+    if (!msg) return;
+    if (inp && !presetText) inp.value = '';
+    var box = document.getElementById('rxChatMsgs');
+    if (!box) return;
+    var u = document.createElement('div');
+    u.className = 'rx-chat-msg user';
+    u.textContent = msg;
+    box.appendChild(u);
+
+    var pc = (window.RoxselStore && window.RoxselStore.getPricingConfig && window.RoxselStore.getPricingConfig()) || { paygTicketFee: 0.45, paygSeatFee: 0.65, charityDiscountPct: 30, prepaidFrom: 0.20, printedFee: 0.10 };
+    var cNet = (pc.paygTicketFee * (1 - pc.charityDiscountPct / 100)).toFixed(2);
+    var lower = msg.toLowerCase();
+    var reply = 'Guided preview only (no live AI service connected). Try asking about pricing, seating, finding tickets, Klarna via Stripe, or organiser readiness.';
+    if (lower.indexOf('price') >= 0 || lower.indexOf('fee') >= 0 || lower.indexOf('charity') >= 0) {
+      reply = 'Free events pay £0.00 platform fees. Paid GA tickets are £' + Number(pc.paygTicketFee).toFixed(2) + ' (reserved seating £' + Number(pc.paygSeatFee).toFixed(2) + '), prepaid credits from £' + Number(pc.prepaidFrom).toFixed(2) + ', printed tickets £' + Number(pc.printedFee).toFixed(2) + '. Verified charities receive ' + pc.charityDiscountPct + '% off (£' + cNet + ' net GA).';
+    } else if (lower.indexOf('klarna') >= 0 || lower.indexOf('bnpl') >= 0 || lower.indexOf('pay') >= 0) {
+      reply = 'Roxsel supports card, Apple/Google Pay, Bank Transfer (BACS), and planned Klarna via Stripe acquiring infrastructure (subject to merchant eligibility & activation).';
+    } else if (lower.indexOf('ticket') >= 0 || lower.indexOf('find') >= 0 || lower.indexOf('otp') >= 0) {
+      reply = 'Open My Tickets in the header to verify your email with the 6-digit code and manage passes, downloads, or refund requests.';
+    } else if (lower.indexOf('seat') >= 0 || lower.indexOf('3d') >= 0 || lower.indexOf('map') >= 0) {
+      reply = 'Choose exact seats using interactive 2D floorplans and 3D stage perspective with a 15-minute hold timer.';
+    } else if (lower.indexOf('journey') >= 0 || lower.indexOf('ready') >= 0 || lower.indexOf('organis') >= 0) {
+      reply = 'Inside Organiser Studio, open Organiser Journey to track the 7 setup steps, activity readiness for free vs paid publishing, and exportable audit history.';
+    }
+    setTimeout(function() {
+      var b = document.createElement('div');
+      b.className = 'rx-chat-msg bot';
+      b.textContent = reply;
+      box.appendChild(b);
+      box.scrollTop = box.scrollHeight;
+    }, 180);
+    box.scrollTop = box.scrollHeight;
+  };
+  try {
+    var authQs = new URLSearchParams(window.location.search || '');
+    var curPath = (window.location.pathname || '').replace(/\\/g, '/');
+    var isCheckoutFlow = /\/(seats|checkout|confirmation)\.html$/i.test(curPath);
+    if (authQs.get('auth') === 'login' && document.getElementById('rxAuthModal')) {
+      window.rxOpenAuthModal('login');
+    } else if (!isCheckoutFlow && window.RoxselStore && !window.RoxselStore.getCookieConsent().accepted) {
+      var cm = document.getElementById('rxCookieModal');
+      if (cm) cm.classList.add('is-open');
+    }
+  } catch (e) {}
+
+  try {
+    var p = (window.location.pathname || '').replace(/\\/g, '/');
+    var isLoginPage = /\/login\.html$/i.test(p);
+    var requiredPortal = p.indexOf('/02_organiser_studio/') >= 0 ? 'organiser'
+      : (p.indexOf('/05_organiser_mobile_app/') >= 0 ? 'organiser'
+      : (p.indexOf('/03_super_admin/') >= 0 ? 'admin'
+      : (p.indexOf('/06_gatekeeper_app/') >= 0 ? 'gatekeeper'
+      : (p.indexOf('/04_buyer_mobile_app/') >= 0 || /\/01_public_web\/account\.html$/i.test(p) ? 'buyer' : ''))));
+    if (requiredPortal && !isLoginPage && window.RoxselStore && !window.RoxselStore.isAuthenticated(requiredPortal)) {
+      var loginTarget = (p.indexOf('/04_buyer_mobile_app/') >= 0) ? '../01_public_web/login.html?locked=1'
+        : ((p.indexOf('/05_organiser_mobile_app/') >= 0) ? '../02_organiser_studio/login.html?locked=1' : './login.html?locked=1');
+      window.location.replace(loginTarget);
+    }
+    if (window.RoxselStore) {
+      window.rxSyncHeaderAuth();
+      document.querySelectorAll('[data-rx-user]').forEach(function(el) {
+        var roleKey = el.getAttribute('data-rx-user');
+        var s = window.RoxselStore.getSession(roleKey);
+        if (!s) return;
+        if (roleKey === 'gatekeeper') el.textContent = (s.gate || 'Gate A').split('·').pop().trim() + ' · ' + (s.operator || 'Staff');
+        else if (roleKey === 'admin') el.textContent = (s.email || 'admin@roxsel.co.uk') + ' · ' + (s.method || 'Passkey');
+        else el.textContent = s.email || s.name || '';
+      });
+    }
+  } catch (e) {}
+
+  try {
+    var wf = document.getElementById('walletV2Frame');
+    if (wf) wf.addEventListener('load', function() { window.rxPostWalletAuthSync(); });
+    window.addEventListener('message', function(ev) {
+      if (!ev || !ev.data || !ev.data.type) return;
+      if (ev.data.type === 'rx-embed-height') {
+        var h = Number(ev.data.height || 0);
+        if (!(h > 120) || h > 15000) return;
+        document.querySelectorAll('iframe[data-rx-autoheight]').forEach(function(fr) {
+          if (fr.contentWindow === ev.source) {
+            var cur = parseInt(fr.style.height || '0', 10) || 0;
+            if (Math.abs(cur - h) > 8) fr.style.height = h + 'px';
+          }
+        });
+      } else if (ev.data.type === 'rx-wallet-login') {
+        var em = String(ev.data.email || '').trim();
+        if (em && window.RoxselStore) {
+          var isOrg = window.RoxselStore.hasBoxOfficeForEmail && window.RoxselStore.hasBoxOfficeForEmail(em);
+          window.RoxselStore.loginUnified({ email: em, name: ev.data.name || em.split('@')[0], role: isOrg ? 'organiser' : 'buyer', hasBoxOffice: isOrg, userTypes: ['buyer'], provider: 'My Tickets OTP' });
+          window.rxSyncHeaderAuth();
+          try { document.dispatchEvent(new CustomEvent('roxsel:authchange')); } catch (e) {}
+        }
+      } else if (ev.data.type === 'rx-wallet-logout') {
+        window.rxLogout && window.rxLogout(true);
+      } else if (ev.data.type === 'rx-open-box-office') {
+        window.rxOpenCreateBoxOffice && window.rxOpenCreateBoxOffice();
+      }
+    });
+  } catch (e) {}
+
+  window.rxToggleSideDrawer = function() {
+    var d = document.getElementById('rxSideDrawer');
+    if (d) d.classList.toggle('is-open');
+  };
+  window.rxSyncSideControls = function() {
+    var curTheme = 'petrol', curSurface = 'light', curBanner = 'images', curConcept = '0', curCustomImg = '';
+    try {
+      curTheme = localStorage.getItem('roxsel_site_theme') || 'petrol';
+      curSurface = localStorage.getItem('roxsel_site_surface') || 'light';
+      curBanner = localStorage.getItem('roxsel_hero_banner_mode') || 'images';
+      curConcept = localStorage.getItem('roxsel_hero_concept') || '0';
+      curCustomImg = localStorage.getItem('roxsel_hero_custom_img') || '';
+    } catch (e) {}
+    document.documentElement.setAttribute('data-theme', curTheme);
+    document.documentElement.setAttribute('data-surface', curSurface);
+    document.querySelectorAll('iframe[data-rx-autoheight]').forEach(function(fr) {
+      try { if (fr.contentWindow) fr.contentWindow.postMessage({ type: 'rx-theme-sync', theme: curTheme, surface: curSurface }, '*'); } catch (e) {}
+    });
+    document.querySelectorAll('[data-rx-theme-opt]').forEach(function(btn) { btn.classList.toggle('is-selected', btn.getAttribute('data-rx-theme-opt') === curTheme); });
+    document.querySelectorAll('[data-rx-surface-opt]').forEach(function(btn) { btn.classList.toggle('is-selected', btn.getAttribute('data-rx-surface-opt') === curSurface); });
+    document.querySelectorAll('[data-rx-surface-toggle]').forEach(function(btn) {
+      var isDark = curSurface === 'dark';
+      btn.textContent = isDark ? '☀ Light' : '🌙 Dark';
+      btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-rx-banner-opt]').forEach(function(btn) { btn.classList.toggle('is-selected', btn.getAttribute('data-rx-banner-opt') === curBanner); });
+    document.querySelectorAll('[data-rx-concept-opt]').forEach(function(btn) { btn.classList.toggle('is-selected', btn.getAttribute('data-rx-concept-opt') === curConcept); });
+    var concepts = [
+      { eyebrow: 'LIVE EVENTS · RESERVED SEATING', html: 'Make every<br/>moment <em>count.</em>', sub: 'Launch a branded box office in minutes. Free events pay £0 in Roxsel fees, registered charities save 30%, and buyers get local timezone clarity.' },
+      { eyebrow: 'THIS WEEK & NEXT · CURATED LIVE', html: 'Fill every seat,<br/><em>effortlessly.</em>', sub: 'Interactive 2D/3D floorplans, instant QR & EAN-13 passes, and zero platform fees for community & free admission events.' },
+      { eyebrow: 'GLOBAL BOX OFFICES · GBP · EUR · LKR · INR', html: 'Your box office,<br/><em>your rules.</em>', sub: 'Accept cards, Klarna via Stripe or bank transfers, customise your storefront domain, and welcome guests with reliable door check-in.' }
+    ];
+    var c = concepts[Number(curConcept) || 0] || concepts[0];
+    var eb = document.getElementById('heroEyebrow'), hl = document.getElementById('heroHeadline'), sb = document.getElementById('heroSubcopy');
+    if (eb) eb.innerHTML = '<span style="color:var(--mint);">✳</span> ' + c.eyebrow;
+    if (hl) hl.innerHTML = c.html;
+    if (sb) sb.textContent = c.sub;
+    var vcar = document.getElementById('heroVCarousel'), imgBtn = document.getElementById('vcImgOnlyBtn'), playBtn = document.getElementById('vcPlayBtn');
+    if (vcar) {
+      var isImg = curBanner !== 'details';
+      vcar.classList.toggle('is-images-only', isImg);
+      vcar.querySelectorAll('.sig-vcard-body').forEach(function(b) { b.style.display = isImg ? 'none' : ''; });
+      if (imgBtn) imgBtn.textContent = isImg ? 'Show details' : 'Images only';
+      var isPaused = curBanner === 'paused';
+      vcar.classList.toggle('is-paused', isPaused);
+      if (playBtn) playBtn.textContent = isPaused ? '▶ Play' : 'II Pause';
+      var cols = vcar.querySelector('.sig-vcar-cols');
+      var customEl = document.getElementById('rxCustomHeroBanner');
+      if (curCustomImg) {
+        if (!customEl) {
+          customEl = document.createElement('img');
+          customEl.id = 'rxCustomHeroBanner';
+          customEl.alt = 'Custom Hero Banner';
+          customEl.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:12px;display:block;';
+          vcar.insertBefore(customEl, vcar.firstChild);
+        }
+        customEl.src = curCustomImg; customEl.style.display = 'block';
+        if (cols) cols.style.display = 'none';
+      } else {
+        if (customEl) customEl.style.display = 'none';
+        if (cols) cols.style.display = '';
+      }
+    }
+  };
+  window.rxSetSiteTheme = function(t) { try { localStorage.setItem('roxsel_site_theme', t); } catch (e) {} window.rxSyncSideControls(); window.rxToast('Theme applied across all pages: ' + t, 'success'); };
+  window.rxSetSurfaceMode = function(s) { try { localStorage.setItem('roxsel_site_surface', s); } catch (e) {} window.rxSyncSideControls(); window.rxToast('Surface mode: ' + s, 'success'); };
+  window.rxToggleSurfaceMode = function() { var cur = 'light'; try { cur = localStorage.getItem('roxsel_site_surface') || 'light'; } catch (e) {} window.rxSetSurfaceMode(cur === 'dark' ? 'light' : 'dark'); };
+  window.rxSetBannerMode = function(m) { try { localStorage.setItem('roxsel_hero_banner_mode', m); } catch (e) {} window.rxSyncSideControls(); window.rxToast('Banner mode saved: ' + m, 'info'); };
+  window.rxSetHeroConcept = function(idx) { try { localStorage.setItem('roxsel_hero_concept', String(idx)); } catch (e) {} window.rxSyncSideControls(); window.rxToast('Hero concept updated.', 'success'); };
+  window.rxSetCustomBannerImg = function(src) { try { if (src) localStorage.setItem('roxsel_hero_custom_img', src); else localStorage.removeItem('roxsel_hero_custom_img'); } catch (e) {} window.rxSyncSideControls(); window.rxToast(src ? 'Custom banner applied.' : 'Restored default event carousel.', 'success'); };
+  window.rxUploadCustomBanner = function(input) { var f = input && input.files && input.files[0]; if (!f) return; if (f.size > 1000000) { window.rxToast('Image must be under 1 MB.', 'danger'); return; } var r = new FileReader(); r.onload = function(ev) { if (ev && ev.target && ev.target.result) window.rxSetCustomBannerImg(String(ev.target.result)); }; r.readAsDataURL(f); };
+  try { window.rxSyncSideControls(); } catch (e) {}
+})();
+
+
+      function renderPromos() {
+        var list = (window.RoxselStore && window.RoxselStore.getPromos()) || [];
+        document.getElementById('promoCnt').textContent = String(list.length);
+        document.getElementById('promoBody').innerHTML = list.map(function(p) {
+          var maxed = Number(p.max || 0) > 0 && Number(p.used || 0) >= Number(p.max);
+          return '<tr><td><strong class="mono">' + window.rxEsc(p.code) + '</strong></td><td>' + window.rxEsc(p.label) + '</td><td class="tabular">' + p.used + ' / ' + p.max + '</td><td><span class="badge ' + (maxed ? 'badge-slate' : 'badge-green') + '">' + (maxed ? 'Exhausted' : 'Active in Checkout') + '</span></td></tr>';
+        }).join('');
+      }
+      renderPromos();
+      (function(){
+        var qEv = new URLSearchParams(window.location.search).get('event');
+        var pf = document.getElementById('promoWorkbenchFrame');
+        if (pf && qEv) pf.src = '../assets/promotions-v7.html?embed=1&event=' + encodeURIComponent(qEv);
+      })();
+      window.addPromoRow = function() {
+        var code = (document.getElementById('prCodeIn').value || '').trim().toUpperCase();
+        var val = document.getElementById('prValIn').value || '20% Off';
+        var mx = document.getElementById('prMaxIn').value || '100';
+        if (!code) return;
+        if (window.RoxselStore) window.RoxselStore.addPromo(code, val, mx);
+        renderPromos();
+        document.getElementById('promoDrawer').classList.remove('is-open');
+        window.rxToast('Created promo code ' + code + ' — works live in Checkout!', 'success');
+      };
+    
+</script>
+</body>
+</html>

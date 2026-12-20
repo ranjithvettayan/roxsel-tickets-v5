@@ -1,0 +1,26 @@
+# Secrets & local environment files (never commit!)
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Packaged zips & local archives
+*.zip
+
+# Dependencies & caches
+node_modules/
+.cache/
+.netlify/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

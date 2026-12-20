@@ -1,0 +1,235 @@
+{
+  "provider": "seatlayer",
+  "apiBase": "https://api.seatlayer.io",
+  "workspaceId": "ws_default_891c7f7c-4d89-40ad-8183-90b108b17fc8",
+  "publicKey": "pk_test_7bfb17b3c6ddfc1f5d128797ebcf3b8cda97968115426e97",
+  "mcp": {
+    "docs": "https://docs.seatlayer.io/mcp",
+    "designer": "https://mcp.seatlayer.io/mcp"
+  },
+  "sdkCdn": "https://cdn.seatlayer.io/seatlayer-js@1/seatlayer-buyer.js",
+  "updatedAt": "2026-12-01T09:09:06.950Z",
+  "events": {
+    "autumn-gala-2026": {
+      "eventKey": "autumn-gala-2026",
+      "chartId": "c_64cda551c3bd4f108c2c7204ffffb9cb",
+      "templateId": "tpl_theatre_fan_l",
+      "name": "Autumn Gala & Symphonic Sessions 2026",
+      "venue": "Royal Albert Hall, London",
+      "currency": "GBP",
+      "seatTotal": 1201,
+      "categories": [
+        {
+          "key": "vip",
+          "label": "Royal VIP Boxes",
+          "color": "#0d9488",
+          "price": 145
+        },
+        {
+          "key": "premium",
+          "label": "Front Orchestra",
+          "color": "#2563EB",
+          "price": 80
+        },
+        {
+          "key": "standard",
+          "label": "Orchestra Stalls",
+          "color": "#64748B",
+          "price": 60
+        },
+        {
+          "key": "balcony",
+          "label": "Circle & Balcony",
+          "color": "#7c3aed",
+          "price": 45
+        },
+        {
+          "key": "balcony-standing",
+          "label": "Standing Pit (GA)",
+          "color": "#059669",
+          "price": 35
+        }
+      ]
+    },
+    "colombo-cricket-fiesta-2026": {
+      "eventKey": "colombo-cricket-fiesta-2026",
+      "chartId": "c_38ecd0f8f80f4fc78090845b51ba8b07",
+      "templateId": "tpl_cricket_oval",
+      "name": "Colombo Cricket Fiesta 2026",
+      "venue": "Sugathadasa Stadium, Colombo",
+      "currency": "LKR",
+      "seatTotal": 4170,
+      "categories": [
+        {
+          "key": "members",
+          "label": "Grand Pavilion Members",
+          "color": "#0d9488",
+          "price": 18500,
+          "tiers": [
+            {
+              "id": "t-adult",
+              "name": "Adult",
+              "price": 18500
+            },
+            {
+              "id": "t-conc",
+              "name": "Child (3-17)",
+              "price": 9500
+            }
+          ],
+          "seatGlyph": "theatre"
+        },
+        {
+          "key": "reserved",
+          "label": "Reserved Covered Stand",
+          "color": "#2563EB",
+          "price": 9500,
+          "seatGlyph": "theatre"
+        },
+        {
+          "key": "general",
+          "label": "Open Oval Stand",
+          "color": "#64748B",
+          "price": 4500,
+          "seatGlyph": "theatre"
+        }
+      ]
+    },
+    "chennai-margazhi-2026": {
+      "eventKey": "chennai-margazhi-2026",
+      "chartId": "c_72734979f202498299d9207a3f2b0568",
+      "templateId": "tpl_conference_auditorium",
+      "name": "Chennai Margazhi Symphony Night",
+      "venue": "Music Academy Auditorium, Chennai",
+      "currency": "INR",
+      "seatTotal": 946,
+      "categories": [
+        {
+          "key": "reserved",
+          "label": "Patron VIP Rows A-C",
+          "color": "#0d9488",
+          "price": 6500,
+          "seatGlyph": "theatre"
+        },
+        {
+          "key": "premium",
+          "label": "Front Stalls",
+          "color": "#2563EB",
+          "price": 4200,
+          "seatGlyph": "theatre"
+        },
+        {
+          "key": "delegate",
+          "label": "Main Stalls",
+          "color": "#64748B",
+          "price": 2800,
+          "seatGlyph": "theatre"
+        },
+        {
+          "key": "upper",
+          "label": "Upper Balcony",
+          "color": "#7c3aed",
+          "price": 2100,
+          "seatGlyph": "theatre"
+        }
+      ]
+    },
+    "london-festival-2026": {
+      "eventKey": "london-festival-2026",
+      "chartId": "c_2c08c4cb9ad14bc39419b94b82169bb0",
+      "templateId": "tpl_outdoor_festival_seated",
+      "name": "London Bollywood & Folk Fusion Night",
+      "venue": "Troxy Art Deco Hall, London",
+      "currency": "GBP",
+      "seatTotal": 9492,
+      "categories": [
+        {
+          "key": "res-centre",
+          "label": "Reserved Stalls Centre",
+          "color": "#0d9488",
+          "price": 58,
+          "seatGlyph": "folding"
+        },
+        {
+          "key": "res-side",
+          "label": "Reserved Balcony Sides",
+          "color": "#2563EB",
+          "price": 42,
+          "seatGlyph": "folding"
+        },
+        {
+          "key": "vip-deck",
+          "label": "VIP Hospitality Table",
+          "color": "#7c3aed",
+          "price": 110,
+          "seatGlyph": "dining"
+        },
+        {
+          "key": "ga-pit",
+          "label": "Front Dance Pit (GA)",
+          "color": "#64748B",
+          "price": 36
+        },
+        {
+          "key": "ga-lawn",
+          "label": "Rear Standing Floor",
+          "color": "#059669",
+          "price": 28
+        }
+      ]
+    },
+    "winter-carols-2026": {
+      "eventKey": "winter-carols-2026",
+      "chartId": "c_bca3abe7a15945b58459ceac4d559bdf",
+      "templateId": "tpl_corporate_town_hall",
+      "name": "Winter Community Carols (Free Entry)",
+      "venue": "Symphony Hall, Birmingham",
+      "currency": "GBP",
+      "seatTotal": 872,
+      "categories": [
+        {
+          "key": "leadership",
+          "label": "Patron Front Rows",
+          "color": "#0d9488",
+          "price": 0,
+          "seatGlyph": "folding"
+        },
+        {
+          "key": "eng",
+          "label": "Main Stalls Centre (Free)",
+          "color": "#2563EB",
+          "price": 0,
+          "seatGlyph": "folding"
+        },
+        {
+          "key": "product",
+          "label": "Stalls Left Wing (Free)",
+          "color": "#64748B",
+          "price": 0,
+          "seatGlyph": "folding"
+        },
+        {
+          "key": "sales",
+          "label": "Stalls Right Wing (Free)",
+          "color": "#7c3aed",
+          "price": 0,
+          "seatGlyph": "folding"
+        },
+        {
+          "key": "ops",
+          "label": "Accessible Floor Bays",
+          "color": "#059669",
+          "price": 0,
+          "seatGlyph": "folding"
+        },
+        {
+          "key": "standing",
+          "label": "Standing Community Pit",
+          "color": "#176b65",
+          "price": 0
+        }
+      ]
+    }
+  },
+  "theme": "Roxsel Signature Edition v3 (Deep Petrol + Mint + Orchid)"
+}
