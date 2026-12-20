@@ -441,7 +441,12 @@ export function buildEmbedHookScript() {
     )
     .replace(
       "new MutationObserver(function(){rewriteLinks();sendH();removeNetlifyBadge();if(!isNativeSurface)darkenLightSurfaces();}).observe(document.body,{childList:true,subtree:true});",
-      "var _rxMoT=0;new MutationObserver(function(){clearTimeout(_rxMoT);_rxMoT=setTimeout(function(){rewriteLinks();sendH();},140);}).observe(document.body,{childList:true,subtree:true});"
+      "var _rxMoT=0;new MutationObserver(function(){clearTimeout(_rxMoT);_rxMoT=setTimeout(function(){rewriteLinks();sendH();removeNetlifyBadge();},140);}).observe(document.body,{childList:true,subtree:true});"
+    )
+    // Netlify badge: sweep the newer .nl-wrap widget markup (wrapper + popup card + badge button)
+    .replace(
+      "function removeNetlifyBadge(){",
+      "function removeNetlifyBadge(){try{document.querySelectorAll('.nl-wrap,.nl-badge,.nl-card,#nl-badge,#nl-card').forEach(function(el){el.remove();});}catch(e){}"
     )
     .replace(
       "root.querySelectorAll('*').forEach(function(el){",

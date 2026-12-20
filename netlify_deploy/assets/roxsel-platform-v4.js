@@ -1242,13 +1242,22 @@
 
   /* ---------------------------------------------------------------------------
    * Hide injected elements by class name (e.g. Netlify's `.nl-wrap` badge
-   * wrapper on deployed sites). Runs immediately, re-runs after DOMContentLoaded,
-   * scans open Shadow DOMs, and watches for elements added later (SPAs, route
-   * changes, delayed scripts) via MutationObserver.
+   * widget on deployed sites). Accepts a class name ('nl-wrap') or a full
+   * selector list. Defence in depth:
+   *   1. stylesheet with !important  — beats Netlify's own !important rules
+   *      of equal specificity (ours is injected later);
+   *   2. inline !important per match — beats ANY stylesheet;
+   *   3. MutationObserver childList  — catches elements injected later
+   *      (SPAs, route changes, delayed scripts);
+   *   4. MutationObserver attributes — re-applies if their script rewrites
+   *      style/class to make the badge visible again (guarded, no loops);
+   *   5. open Shadow DOM roots are scanned AND observed;
+   *   6. rescans on DOMContentLoaded and window load as safety nets.
    * ------------------------------------------------------------------------ */
   function hideByClassName(className) {
-    const escapedClass = CSS.escape(className);
-    const styleId = `hide-style-${className}`;
+    const selector = /^[.#]/.test(className) ? className : `.${CSS.escape(className)}`;
+    const styleId = `hide-style-${className.replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '')}`;
+    const observedRoots = [];
 
     // 1. Inject a CSS rule so matching elements stay hidden immediately
     const injectHideStyle = (root) => {
@@ -1257,8 +1266,15 @@
 
       const style = document.createElement('style');
       style.id = styleId;
-      style.textContent = `.${escapedClass} { display: none !important; visibility: hidden !important; pointer-events: none !important; }`;
+      style.textContent = `${selector} { display: none !important; visibility: hidden !important; pointer-events: none !important; }`;
       target.appendChild(style);
+    };
+
+    const applyHide = (el) => {
+      el.style.setProperty('display', 'none', 'important');
+      el.style.setProperty('visibility', 'hidden', 'important');
+      el.style.setProperty('pointer-events', 'none', 'important');
+      if (el.getAttribute('aria-hidden') !== 'true') el.setAttribute('aria-hidden', 'true');
     };
 
     // 2. Hide matching elements inside a node or root
@@ -1267,21 +1283,29 @@
         return;
       }
 
-      if (node.classList?.contains(className)) {
-        node.style.setProperty('display', 'none', 'important');
-        node.setAttribute('aria-hidden', 'true');
+      if (node.nodeType === Node.ELEMENT_NODE && node.matches?.(selector)) {
+        applyHide(node);
       }
 
-      node.querySelectorAll?.(`.${escapedClass}`).forEach((el) => {
-        el.style.setProperty('display', 'none', 'important');
-        el.setAttribute('aria-hidden', 'true');
+      node.querySelectorAll?.(selector).forEach(applyHide);
+    };
+
+    const observeRoot = (root) => {
+      if (!root || observedRoots.indexOf(root) !== -1) return;
+      observedRoots.push(root);
+      observer.observe(root, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['style', 'class', 'hidden'],
       });
     };
 
-    // 3. Scan document and any open Shadow DOMs
+    // 3. Scan document and any open Shadow DOMs (hide + start observing each root)
     const scanAll = (root = document) => {
       injectHideStyle(root);
       hideInNode(root);
+      observeRoot(root);
 
       root.querySelectorAll?.('*').forEach((el) => {
         if (el.shadowRoot) {
@@ -1290,36 +1314,44 @@
       });
     };
 
-    // Run immediately and after DOM finishes loading
-    scanAll();
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', () => scanAll());
-    }
-
-    // 4. Watch for elements added later (SPAs, route changes, delayed scripts)
+    // 4. Watch for elements added later and for style/class rewrites
     const observer = new MutationObserver((mutations) => {
       for (const mutation of mutations) {
-        for (const node of mutation.addedNodes) {
-          if (node.nodeType === Node.ELEMENT_NODE) {
-            hideInNode(node);
-            if (node.shadowRoot) scanAll(node.shadowRoot);
+        if (mutation.type === 'childList') {
+          for (const node of mutation.addedNodes) {
+            if (node.nodeType === Node.ELEMENT_NODE) {
+              hideInNode(node);
+              if (node.shadowRoot) scanAll(node.shadowRoot);
 
-            node.querySelectorAll?.('*').forEach((child) => {
-              if (child.shadowRoot) scanAll(child.shadowRoot);
-            });
+              node.querySelectorAll?.('*').forEach((child) => {
+                if (child.shadowRoot) scanAll(child.shadowRoot);
+              });
+            }
+          }
+        } else if (mutation.type === 'attributes') {
+          const target = mutation.target;
+          // Re-apply only when a rewrite actually un-hid the element (no loops)
+          if (
+            target.nodeType === Node.ELEMENT_NODE &&
+            target.matches?.(selector) &&
+            target.style.getPropertyValue('display') !== 'none'
+          ) {
+            applyHide(target);
           }
         }
       }
     });
 
-    observer.observe(document.documentElement, {
-      childList: true,
-      subtree: true,
-    });
+    // Run immediately, after DOM finishes loading, and once more on full load
+    scanAll();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => scanAll());
+    }
+    window.addEventListener('load', () => scanAll());
   }
 
-  // Call the function for your div
-  hideByClassName('nl-wrap');
+  // Hide the whole Netlify badge widget: wrapper + popup card + badge button
+  hideByClassName('.nl-wrap,.nl-badge,.nl-card,#nl-badge,#nl-card');
 
   seedExtraEventsIntoStore();
   aliasClonedStages();
