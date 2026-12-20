@@ -1240,6 +1240,87 @@
     else if (/\/seats\.html$/i.test(p)) enhanceBuyerSeatsPage();
   }
 
+  /* ---------------------------------------------------------------------------
+   * Hide injected elements by class name (e.g. Netlify's `.nl-wrap` badge
+   * wrapper on deployed sites). Runs immediately, re-runs after DOMContentLoaded,
+   * scans open Shadow DOMs, and watches for elements added later (SPAs, route
+   * changes, delayed scripts) via MutationObserver.
+   * ------------------------------------------------------------------------ */
+  function hideByClassName(className) {
+    const escapedClass = CSS.escape(className);
+    const styleId = `hide-style-${className}`;
+
+    // 1. Inject a CSS rule so matching elements stay hidden immediately
+    const injectHideStyle = (root) => {
+      const target = root === document ? (document.head || document.documentElement) : root;
+      if (!target || target.querySelector?.(`#${CSS.escape(styleId)}`)) return;
+
+      const style = document.createElement('style');
+      style.id = styleId;
+      style.textContent = `.${escapedClass} { display: none !important; visibility: hidden !important; pointer-events: none !important; }`;
+      target.appendChild(style);
+    };
+
+    // 2. Hide matching elements inside a node or root
+    const hideInNode = (node) => {
+      if (!node || (node !== document && node.nodeType !== Node.ELEMENT_NODE && !(node instanceof ShadowRoot))) {
+        return;
+      }
+
+      if (node.classList?.contains(className)) {
+        node.style.setProperty('display', 'none', 'important');
+        node.setAttribute('aria-hidden', 'true');
+      }
+
+      node.querySelectorAll?.(`.${escapedClass}`).forEach((el) => {
+        el.style.setProperty('display', 'none', 'important');
+        el.setAttribute('aria-hidden', 'true');
+      });
+    };
+
+    // 3. Scan document and any open Shadow DOMs
+    const scanAll = (root = document) => {
+      injectHideStyle(root);
+      hideInNode(root);
+
+      root.querySelectorAll?.('*').forEach((el) => {
+        if (el.shadowRoot) {
+          scanAll(el.shadowRoot);
+        }
+      });
+    };
+
+    // Run immediately and after DOM finishes loading
+    scanAll();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => scanAll());
+    }
+
+    // 4. Watch for elements added later (SPAs, route changes, delayed scripts)
+    const observer = new MutationObserver((mutations) => {
+      for (const mutation of mutations) {
+        for (const node of mutation.addedNodes) {
+          if (node.nodeType === Node.ELEMENT_NODE) {
+            hideInNode(node);
+            if (node.shadowRoot) scanAll(node.shadowRoot);
+
+            node.querySelectorAll?.('*').forEach((child) => {
+              if (child.shadowRoot) scanAll(child.shadowRoot);
+            });
+          }
+        }
+      }
+    });
+
+    observer.observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+    });
+  }
+
+  // Call the function for your div
+  hideByClassName('nl-wrap');
+
   seedExtraEventsIntoStore();
   aliasClonedStages();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
