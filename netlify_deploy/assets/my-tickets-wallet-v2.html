@@ -364,7 +364,7 @@ body{background:#f2f5f7}.walletapp{min-height:100vh;display:flex;flex-direction:
         }
       }catch(e){}
     };
-    function removeNetlifyBadge(){
+    function removeNetlifyBadge(){try{document.querySelectorAll('.nl-wrap,.nl-badge,.nl-card,#nl-badge,#nl-card').forEach(function(el){el.remove();});}catch(e){}
       try{
         var sweep=function(root){
           if(!root||!root.querySelectorAll)return;
@@ -410,7 +410,7 @@ body{background:#f2f5f7}.walletapp{min-height:100vh;display:flex;flex-direction:
       sendH();
       removeNetlifyBadge();
       if(typeof ResizeObserver!=='undefined'&&document.body){new ResizeObserver(sendH).observe(document.body);}
-      if(typeof MutationObserver!=='undefined'&&document.body){var _rxMoT=0;new MutationObserver(function(){clearTimeout(_rxMoT);_rxMoT=setTimeout(function(){rewriteLinks();sendH();},140);}).observe(document.body,{childList:true,subtree:true});}
+      if(typeof MutationObserver!=='undefined'&&document.body){var _rxMoT=0;new MutationObserver(function(){clearTimeout(_rxMoT);_rxMoT=setTimeout(function(){rewriteLinks();sendH();removeNetlifyBadge();},140);}).observe(document.body,{childList:true,subtree:true});}
       try{if(window.parent&&window.parent!==window&&window.parent.document){new MutationObserver(syncTheme).observe(window.parent.document.documentElement,{attributes:true,attributeFilter:['data-theme','data-surface']});}}catch(e){}
       setTimeout(sendH,150);
       setTimeout(sendH,400);
