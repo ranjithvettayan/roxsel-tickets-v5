@@ -9,7 +9,7 @@
 <link rel="preload" as="font" type="font/ttf" href="../assets/fonts/Manrope-Variable.ttf" crossorigin>
 <link rel="preload" as="font" type="font/ttf" href="../assets/fonts/DMSans-Variable.ttf" crossorigin>
 <style>html[data-surface="dark"],html[data-surface="dark"] body{background:#0b1118;color-scheme:dark}</style>
-<script>(function(){try{var t=localStorage.getItem('roxsel_site_theme');if(t)document.documentElement.setAttribute('data-theme',t);var s=localStorage.getItem('roxsel_site_surface');if(s)document.documentElement.setAttribute('data-surface',s);}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem('roxsel_site_theme');if(t)document.documentElement.setAttribute('data-theme',t);var s=localStorage.getItem('roxsel_site_surface');if(s)document.documentElement.setAttribute('data-surface',s);var l=localStorage.getItem('roxsel_site_layout')||'boxed';document.documentElement.setAttribute('data-layout',l);}catch(e){}})();</script>
 <script src="../assets/astryx-motion-v4.js" defer></script>
 
 <style>
@@ -53,7 +53,7 @@
         </a>
         <span class="badge" style="background:#e6e3f5;color:#082f35;">Roxsel Admin · App #4</span>
       </div>
-      <nav class="rx-studio-nav" aria-label="Roxsel Admin Navigation"><a href="./index.html" class="">Charity & Policies</a><a href="./journey-review.html" class="">Journey Review</a><a href="./pricing.html" class="is-active">Pricing & Fees</a><a href="./billing.html" class="">Prepaid & PAYG</a><a href="./metrics.html" class="">Metrics & Costs</a><a href="./audit.html" class="">Audit Logs</a><a href="./privacy.html" class="">Privacy & DSAR</a></nav>
+      <nav class="rx-studio-nav" aria-label="Roxsel Admin Navigation"><a href="./index.html" class="">Dashboard & Charity</a><a href="./journey-review.html" class="">Journey Review</a><a href="./pricing.html" class="is-active">Pricing & Rates</a><a href="./billing.html" class="">Finance & Billing</a><a href="./modules.html" class="">Modules, Barcode & Help</a><a href="./metrics.html" class="">Metrics & Costs</a><a href="./audit.html" class="">Audit Logs</a><a href="./privacy.html" class="">Privacy & DSAR</a></nav>
       <div class="rx-studio-right">
         <button type="button" data-rx-surface-toggle class="btn btn-sm btn-outline" style="background:transparent;color:#ffffff;border-color:#71918f;" onclick="window.rxToggleSurfaceMode && window.rxToggleSurfaceMode()" aria-label="Toggle Light and Dark mode">🌙 Dark</button>
         <div style="display:inline-flex;align-items:center;gap:8px;">
@@ -66,9 +66,9 @@
     <main id="mainContent" tabindex="-1" class="rx-studio-wrap">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:22px;">
         <div>
-          <span class="badge badge-gold">Single Source of Truth · UK-draft-v4</span>
-          <h1 class="rx-h2" style="margin-top:8px;">Global Pricing &amp; Fee Configurator</h1>
-          <p class="rx-muted" style="margin-top:4px;">Save updated rates here to immediately sync Public Home, Pricing Calculator, Checkout, Organiser Settings &amp; Service Agreements.</p>
+          <span class="badge badge-gold">Single Source of Truth · UK-draft-v5 (28 Dec 2026)</span>
+          <h1 class="rx-h2" style="margin-top:8px;">Global Pricing &amp; Flat Fee Configurator</h1>
+          <p class="rx-muted" style="margin-top:4px;">Prepaid credit wallets retired. Save flat GA, Reserved Seat, Custom Design &amp; Combined Processing rates here to sync across Public Calculator, Checkout &amp; Organiser Settings.</p>
         </div>
         <a href="../01_public_web/pricing.html" target="_blank" class="btn btn-sm btn-outline">Preview Public Calculator ↗</a>
       </div>
@@ -76,50 +76,50 @@
       <div class="grid-2" style="align-items:start;">
         <form class="card" onsubmit="event.preventDefault();saveAdminPricing();" style="display:flex;flex-direction:column;gap:14px;">
           <div class="grid-2">
-            <div class="field"><label for="pcVer">Config Version</label><input id="pcVer" class="input mono" value="UK-draft-v4"></div>
-            <div class="field"><label for="pcFree">Free Event Fee (£)</label><input id="pcFree" type="number" step="0.01" min="0" class="input tabular" value="0.00"></div>
+            <div class="field"><label for="pcVer">Config Version</label><input id="pcVer" class="input mono" value="UK-draft-v5-combined-processing"></div>
+            <div class="field"><label for="pcFree">Free Event Fee (£)</label><input id="pcFree" type="number" step="0.01" min="0" class="input tabular" value="0.00" readonly></div>
           </div>
           <div class="grid-2">
-            <div class="field"><label for="pcGa">PAYG GA Ticket Fee (£)</label><input id="pcGa" type="number" step="0.01" min="0" class="input tabular" value="0.45" oninput="previewAdminPricing()"></div>
-            <div class="field"><label for="pcSeat">PAYG Reserved Seat Fee (£)</label><input id="pcSeat" type="number" step="0.01" min="0" class="input tabular" value="0.65" oninput="previewAdminPricing()"></div>
+            <div class="field"><label for="pcGa">Paid GA Ticket Fee (£)</label><input id="pcGa" type="number" step="0.01" min="0" class="input tabular" value="0.50" oninput="previewAdminPricing()"></div>
+            <div class="field"><label for="pcSeat">Reserved Seat Ticket Fee (£)</label><input id="pcSeat" type="number" step="0.01" min="0" class="input tabular" value="1.00" oninput="previewAdminPricing()"></div>
           </div>
           <div class="grid-2">
-            <div class="field"><label for="pcLowThr">Low-Value Threshold (£)</label><input id="pcLowThr" type="number" step="0.50" min="0" class="input tabular" value="5.00"></div>
-            <div class="field"><label for="pcLowFee">Low-Value Ticket Fee (£)</label><input id="pcLowFee" type="number" step="0.01" min="0" class="input tabular" value="0.20"></div>
+            <div class="field"><label for="pcDesign">Own Ticket Design Fee (£)</label><input id="pcDesign" type="number" step="0.01" min="0" class="input tabular" value="0.10" oninput="previewAdminPricing()"></div>
+            <div class="field"><label for="pcPrinted">Printed / Cash Ticket Fee (£)</label><input id="pcPrinted" type="number" step="0.01" min="0" class="input tabular" value="0.10" oninput="previewAdminPricing()"></div>
           </div>
           <div class="grid-2">
-            <div class="field"><label for="pcPrepaid">Prepaid From Rate (£)</label><input id="pcPrepaid" type="number" step="0.01" min="0" class="input tabular" value="0.20" oninput="previewAdminPricing()"></div>
-            <div class="field"><label for="pcPrinted">Printed / Thermal Fee (£)</label><input id="pcPrinted" type="number" step="0.01" min="0" class="input tabular" value="0.10"></div>
+            <div class="field"><label for="pcProcBps">Roxsel Processing (% in bps)</label><input id="pcProcBps" type="number" min="0" max="1000" class="input tabular" value="200" oninput="previewAdminPricing()"></div>
+            <div class="field"><label for="pcProcFix">Roxsel Processing Fixed (pence/order)</label><input id="pcProcFix" type="number" min="0" max="500" class="input tabular" value="20" oninput="previewAdminPricing()"></div>
           </div>
           <div class="grid-2">
-            <div class="field"><label for="pcOrderFee">Fixed Order Fee (£)</label><input id="pcOrderFee" type="number" step="0.01" min="0" class="input tabular" value="1.50" oninput="previewAdminPricing()"></div>
-            <div class="field"><label for="pcChar">Charity Discount (%)</label><input id="pcChar" type="number" min="0" max="100" class="input tabular" value="30" oninput="previewAdminPricing()"></div>
+            <div class="field"><label for="pcProThr">Event Pro Threshold (tickets/yr)</label><input id="pcProThr" type="number" min="100" step="100" class="input tabular" value="3000" oninput="previewAdminPricing()"></div>
+            <div class="field"><label for="pcChar">Charity Discount (% · up to 100%)</label><input id="pcChar" type="number" min="0" max="100" class="input tabular" value="30" oninput="previewAdminPricing()"></div>
           </div>
           <div class="grid-2">
             <div class="field"><label for="pcDom">Custom Domain Fee (£)</label><input id="pcDom" type="number" step="0.01" min="0" class="input tabular" value="0.00"></div>
             <div class="field"><label for="pcVat">VAT Rate (%)</label><input id="pcVat" type="number" min="0" max="30" class="input tabular" value="20" oninput="previewAdminPricing()"></div>
           </div>
-          <div class="field"><label for="pcBps">Processing Markup (bps)</label><input id="pcBps" type="number" min="0" max="200" class="input tabular" value="20"></div>
           <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line);">
-            <button type="button" class="btn btn-outline" onclick="resetAdminPricing()">Restore UK-draft-v4 Defaults</button>
+            <button type="button" class="btn btn-outline" onclick="resetAdminPricing()">Restore UK-draft-v5 Defaults</button>
             <button type="submit" class="btn btn-mint">Save &amp; Publish Across Site</button>
           </div>
         </form>
 
         <section class="card-dark" style="padding:26px;display:flex;flex-direction:column;gap:14px;">
           <span class="micro" style="color:var(--mint);">LIVE EFFECTIVE SUMMARY</span>
-          <h2 class="rx-h3" style="color:#ffffff;margin:0;">Computed Organiser Fees (ex VAT)</h2>
+          <h2 class="rx-h3" style="color:#ffffff;margin:0;">UK-draft-v5 Flat Event-Type Rates</h2>
           <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;color:#d6e4e0;">
-            <div style="display:flex;justify-content:space-between;"><span>Standard GA PAYG</span><strong id="pvGa" class="tabular" style="color:#ffffff;">£0.45</strong></div>
-            <div style="display:flex;justify-content:space-between;"><span>Standard Reserved Seat PAYG</span><strong id="pvSeat" class="tabular" style="color:#ffffff;">£0.65</strong></div>
-            <div style="display:flex;justify-content:space-between;"><span>Verified Charity GA Net</span><strong id="pvCharGa" class="tabular" style="color:#b8f2da;">£0.32</strong></div>
-            <div style="display:flex;justify-content:space-between;"><span>Verified Charity Seat Net</span><strong id="pvCharSeat" class="tabular" style="color:#b8f2da;">£0.46</strong></div>
-            <div style="display:flex;justify-content:space-between;"><span>Charity GA Inc. VAT</span><strong id="pvCharVat" class="tabular" style="color:#b8f2da;">£0.38</strong></div>
-            <div style="display:flex;justify-content:space-between;"><span>Fixed Order Processing</span><strong id="pvOrderFee" class="tabular" style="color:#ffffff;">£1.50</strong></div>
-            <div style="display:flex;justify-content:space-between;"><span>Prepaid Credit Floor</span><strong id="pvPrepaid" class="tabular" style="color:#ffffff;">£0.20</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>Free Admission</span><strong class="tabular" style="color:#b8f2da;">£0.00</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>General Admission (GA)</span><strong id="pvGa" class="tabular" style="color:#ffffff;">£0.50</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>Reserved Seating</span><strong id="pvSeat" class="tabular" style="color:#ffffff;">£1.00</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>Verified Charity GA Net</span><strong id="pvCharGa" class="tabular" style="color:#b8f2da;">£0.35</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>Verified Charity Seat Net</span><strong id="pvCharSeat" class="tabular" style="color:#b8f2da;">£0.70</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>Own Ticket Design / Printed</span><strong id="pvDesign" class="tabular" style="color:#ffffff;">£0.10 / £0.10</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>Roxsel Combined Processing</span><strong id="pvProc" class="tabular" style="color:#ffffff;">2.00% + £0.20</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>Event Pro Agreement Threshold</span><strong id="pvProThr" class="tabular" style="color:#ffffff;">3,000 / year</strong></div>
           </div>
           <div style="margin-top:8px;padding-top:12px;border-top:1px solid #285b5e;font-size:12px;color:#c1d6ce;">
-            Last effective date: <strong id="pvDate" style="color:#ffffff;">2026-12-07</strong> · Written to immutable Audit Log on save.
+            Last effective date: <strong id="pvDate" style="color:#ffffff;">2026-12-28</strong> · Production requires independent maker/checker approval (C12).
           </div>
         </section>
       </div>
@@ -309,12 +309,35 @@
       + '<rect width="' + vb + '" height="' + vb + '" fill="#ffffff"/>' + rects + '</svg>';
   };
 
+  function slugifyEventUrl(title, seqId) {
+    var clean = String(title || 'event')
+      .normalize('NFKD')
+      .replace(/[\u0000-\u001F\u007F]/g, '')
+      .replace(/[^A-Za-z0-9\s-]/g, ' ')
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, '-')
+      .replace(/-+/g, '-')
+      .replace(/^-|-$/g, '')
+      .slice(0, 34)
+      .replace(/-$/g, '');
+    if (!clean) clean = 'roxsel-event';
+    var suffix = seqId ? ('e' + String(seqId)) : ('e' + String(Date.now()).slice(-4));
+    return (clean + '-' + suffix).slice(0, 48);
+  }
+
+  function relOrderDate(daysAgo, hhmm) {
+    var d = new Date(Date.now() - (daysAgo * 86400000));
+    return d.toISOString().slice(0, 10) + ' ' + (hhmm || '14:15');
+  }
+
   function defaultState() {
     return {
-      schemaVersion: 3,
+      schemaVersion: 4,
       _savedAt: 0,
       charityApproved: true,
       vipTierOnSale: true,
+      nextEventSeq: 106,
       nextTicketSeq: 128,
       nextOrderSeq: 126,
       activeRoleEmail: '',
@@ -355,20 +378,25 @@
         }
       },
       pricingConfig: {
-        version: 'UK-draft-v4',
-        effectiveDate: '2026-12-07',
+        version: 'UK-draft-v5-combined-processing',
+        effectiveDate: '2026-12-28',
+        pricingModel: 'event-type',
         freeFee: 0,
-        paygTicketFee: 0.45,
-        paygSeatFee: 0.65,
-        lowValueThreshold: 5.00,
-        lowValueFee: 0.20,
-        prepaidFrom: 0.20,
+        paygTicketFee: 0.50,
+        paygSeatFee: 1.00,
+        customDesignFee: 0.10,
         printedFee: 0.10,
+        eventProAnnualThreshold: 3000,
+        roxselProcessingBps: 200,
+        roxselProcessingFixed: 20,
+        lowValueThreshold: 0,
+        lowValueFee: 0,
+        prepaidFrom: 0,
         charityDiscountPct: 30,
         domainFee: 0,
-        processingMarkupBps: 20,
+        processingMarkupBps: 0,
         vatPct: 20,
-        fixedOrderFee: 1.50
+        fixedOrderFee: 0
       },
       sessions: {
         buyer: { email: 'ananya.patel@example.co.uk', name: 'Ananya Patel', active: false },
@@ -523,7 +551,7 @@
           paymentMethod: 'Stripe Card',
           inventoryCounted: true,
           status: 'Paid',
-          createdAt: '2026-11-29 14:12',
+          createdAt: relOrderDate(0, '10:22'),
           tickets: [
             { ticketNumber: '0000125', barcode: '0400000000015', code: 'RXT1:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8', label: 'B7', category: 'Royal VIP Box', attendee: 'Ananya Patel', admitted: false, gateTime: '' },
             { ticketNumber: '0000126', barcode: '0400000000022', code: 'RXT1:BBECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh9', label: 'B8', category: 'Royal VIP Box', attendee: 'Rohan Patel', admitted: true, gateTime: '19:02:14' }
@@ -546,7 +574,7 @@
           paymentMethod: 'Offline BACS',
           inventoryCounted: false,
           status: 'Awaiting Bank Transfer',
-          createdAt: '2026-11-30 09:40',
+          createdAt: relOrderDate(12, '09:40'),
           tickets: [
             { ticketNumber: '0000124', barcode: '0400000000039', code: 'RXT1:CCECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHiA', label: 'Family Pack #1', category: 'Family 4-Pack', attendee: 'David Mensah', admitted: false, gateTime: '' }
           ]
@@ -568,7 +596,7 @@
           paymentMethod: 'Free Order',
           inventoryCounted: true,
           status: 'Paid (£0 Fee)',
-          createdAt: '2026-11-25 18:05',
+          createdAt: relOrderDate(42, '18:05'),
           tickets: [
             { ticketNumber: '0000123', barcode: '0400000000046', code: 'RXT1:DDECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHiB', label: 'General #1', category: 'Free Admission', attendee: 'Ananya Patel', admitted: false, gateTime: '' }
           ]
@@ -629,8 +657,43 @@
         orderFee: 1.50,
         taxLabel: 'VAT (20%)',
         taxMode: 'Inclusive',
-        emailTemplate: 'Default confirmation email with QR + EAN-13 credentials'
-      }
+        emailTemplate: 'Default confirmation email with QR + EAN-13 credentials',
+        tplEventConfirm: 'Event "{{event_name}}" published on {{date_uk}} ({{timezone}}). Live storefront link: {{event_url}}.',
+        tplOrderConfirm: 'Your tickets for {{event_name}} are ready — Order #{{order_number}}. Show your QR or EAN-13 pass at the gate.',
+        tplPrivateInvite: 'You are invited to {{event_name}} with Priority Access code {{invite_code}}. Claim seats before {{release_end}}.',
+        tplInviteReminder: 'Reminder: Your Priority Access window for {{event_name}} closes soon ({{release_end}}).'
+      },
+      barcodeConfig: {
+        defaultCountryFormats: { GB: 'ean13', US: 'upca', IE: 'ean13', EU: 'ean13', AU: 'ean13', LK: 'ean13', IN: 'ean13' },
+        qrModel: 2,
+        orgOverrides: {}
+      },
+      moduleControls: {
+        global: { priorityAccess: false, resale: true, support: true },
+        orgGrants: { 'ops@smokearts.org': { priorityAccess: true, resale: true, support: true } },
+        orgSwitches: { 'ops@smokearts.org': { priorityAccess: true, resale: true, support: true } },
+        waitlistQuotaPerOrg: 5000
+      },
+      promoTemplates: [
+        { id: 'TPL-EARLY-PCT', name: 'Early Bird Percentage Off', type: 'pct', defaultValue: 15, minVal: 5, maxVal: 50, scope: 'All Paid Tiers', approved: true },
+        { id: 'TPL-PATRON-PCT', name: 'Patron / Member Discount', type: 'pct', defaultValue: 10, minVal: 5, maxVal: 40, scope: 'Category Specific', approved: true },
+        { id: 'TPL-FIXED-GBP', name: 'Fixed Ticket Reduction (£)', type: 'fixed', defaultValue: 5, minVal: 1, maxVal: 50, scope: 'Standard & VIP', approved: true },
+        { id: 'TPL-GROUP-BOGO', name: 'Group Offer (Buy X Get Y Free)', type: 'bogo', defaultValue: 1, minVal: 1, maxVal: 3, scope: 'GA / Family Packs', approved: true }
+      ],
+      globalDocuments: [
+        { id: 'DOC-TERMS', purpose: 'Platform Terms of Service', version: 'v4.2', updated: '2026-12-24', mandatory: true, summary: 'Mandatory contractual terms governing ticket sales and buyer obligations.' },
+        { id: 'DOC-PRIVACY', purpose: 'Global Privacy & Cookie Notice', version: 'v4.0', updated: '2026-12-24', mandatory: true, summary: 'ICO / UK GDPR / EU / US / AU privacy statement separating platform and organiser processing.' },
+        { id: 'DOC-SVC-AGR', purpose: 'Organiser Service Agreement', version: 'v5.0', updated: '2026-12-28', mandatory: true, summary: 'Reflects 28 Dec Flat Event-Type Fee Schedule (£0 Free · £0.50 GA · £1.00 Seated).' }
+      ],
+      resaleListings: [
+        { id: 'RSL-401', eventKey: 'autumn-gala-2026', eventName: 'Autumn Gala & Symphonic Sessions', venue: 'Royal Albert Hall, London', iso: '2026-11-20T19:30:00Z', vtz: 'Europe/London', currency: 'GBP', category: 'Stalls Orchestra', seatLabel: 'Row G Seat 14', faceValue: 55.00, askPrice: 52.00, sellerMask: 'M***w@example.co.uk', status: 'Available' },
+        { id: 'RSL-402', eventKey: 'autumn-gala-2026', eventName: 'Autumn Gala & Symphonic Sessions', venue: 'Royal Albert Hall, London', iso: '2026-11-20T19:30:00Z', vtz: 'Europe/London', currency: 'GBP', category: 'Royal VIP Box', seatLabel: 'Box C Seat 03', faceValue: 110.00, askPrice: 110.00, sellerMask: 'P***a@example.co.uk', status: 'Available' },
+        { id: 'RSL-403', eventKey: 'london-festival-2026', eventName: 'London Bollywood & Folk Fusion Night', venue: 'Troxy Hall, London', iso: '2026-12-12T18:30:00Z', vtz: 'Europe/London', currency: 'GBP', category: 'Grand Circle', seatLabel: 'Circle Row D Seat 08', faceValue: 34.00, askPrice: 30.00, sellerMask: 'S***n@example.co.uk', status: 'Available' }
+      ],
+      helpCases: [
+        { id: 'HLP-901', actor: 'ananya.patel@example.co.uk', topic: 'Seat transfer query', summary: 'Buyer asked how to transfer Row G seat via My Tickets.', status: 'Open', updated: '2026-12-27T11:20:00Z' },
+        { id: 'HLP-902', actor: 'ops@smokearts.org', topic: 'Enable Priority Access request', summary: 'Smoke Arts requested Priority Access & Resale access for Spring 2027 Gala.', status: 'In Review', updated: '2026-12-28T09:10:00Z' }
+      ]
     };
   }
 
@@ -653,6 +716,16 @@
       }
     } catch (e) {}
     if (best) {
+      if (Number(best.schemaVersion || 0) < 4 || String((best.pricingConfig && best.pricingConfig.version) || '').indexOf('v4') >= 0) {
+        best.schemaVersion = 4;
+        best.pricingConfig = Object.assign({}, def.pricingConfig);
+        best.orders = best.orders || def.orders;
+        if (Array.isArray(best.orders)) {
+          var byId = {};
+          def.orders.forEach(function(o) { byId[o.id] = o.createdAt; });
+          best.orders.forEach(function(o) { if (byId[o.id]) o.createdAt = byId[o.id]; });
+        }
+      }
       best.sessions = Object.assign({}, def.sessions, best.sessions || {});
       best.pricingConfig = Object.assign({}, def.pricingConfig, best.pricingConfig || {});
       best.organiserJourneys = (best.organiserJourneys && typeof best.organiserJourneys === 'object') ? best.organiserJourneys : def.organiserJourneys;
@@ -665,6 +738,12 @@
       best.userTypes = Array.isArray(best.userTypes) ? best.userTypes : [];
       best.boxOffice = Object.assign({}, def.boxOffice, best.boxOffice || {});
       best.locale = Object.assign({}, def.locale, best.locale || {});
+      best.barcodeConfig = Object.assign({}, def.barcodeConfig, best.barcodeConfig || {});
+      best.moduleControls = Object.assign({}, def.moduleControls, best.moduleControls || {});
+      best.promoTemplates = Array.isArray(best.promoTemplates) ? best.promoTemplates : def.promoTemplates;
+      best.globalDocuments = Array.isArray(best.globalDocuments) ? best.globalDocuments : def.globalDocuments;
+      best.resaleListings = Array.isArray(best.resaleListings) ? best.resaleListings : def.resaleListings;
+      best.helpCases = Array.isArray(best.helpCases) ? best.helpCases : def.helpCases;
       return best;
     }
     return def;
@@ -731,13 +810,13 @@
     savePricingConfig: function(patch, actor) {
       var st = load();
       var next = Object.assign({}, defaultState().pricingConfig, st.pricingConfig || {}, patch || {});
-      ['freeFee', 'paygTicketFee', 'paygSeatFee', 'lowValueFee', 'prepaidFrom', 'printedFee', 'fixedOrderFee', 'charityDiscountPct', 'vatPct'].forEach(function(k) {
+      ['freeFee', 'paygTicketFee', 'paygSeatFee', 'customDesignFee', 'printedFee', 'eventProAnnualThreshold', 'roxselProcessingBps', 'roxselProcessingFixed', 'charityDiscountPct', 'vatPct', 'domainFee'].forEach(function(k) {
         var n = Number(next[k]);
         if (!isFinite(n) || n < 0) next[k] = defaultState().pricingConfig[k];
       });
       next.effectiveDate = new Date().toISOString().slice(0, 10);
       st.pricingConfig = next;
-      logAudit(st, actor || 'Platform Super Admin', 'Updated pricing configuration (' + (st.pricingConfig.version || 'UK-draft-v4') + '): GA £' + Number(st.pricingConfig.paygTicketFee).toFixed(2) + ', Seat £' + Number(st.pricingConfig.paygSeatFee).toFixed(2), 'Published');
+      logAudit(st, actor || 'Platform Super Admin', 'Updated pricing configuration (' + (st.pricingConfig.version || 'UK-draft-v5-combined-processing') + '): GA £' + Number(st.pricingConfig.paygTicketFee).toFixed(2) + ', Seated £' + Number(st.pricingConfig.paygSeatFee).toFixed(2), 'Published');
       save(st);
       try { document.dispatchEvent(new CustomEvent('roxsel:pricingchange', { detail: st.pricingConfig })); } catch (e) {}
       return st.pricingConfig;
@@ -793,6 +872,7 @@
       return !!(reg && reg.hasBoxOffice);
     },
 
+    slugifyEventUrl: slugifyEventUrl,
     getEvents: function() { return load().events; },
     getEvent: function(slug) {
       var evs = load().events;
@@ -805,12 +885,16 @@
       var sym = CUR_SYM[cur] || '£';
       var isFree = priceNum <= 0;
       var status = (ev.status === 'Draft' || ev.status === 'incomplete') ? 'incomplete' : (ev.status || 'published');
+      var seq = Number(st.nextEventSeq || 106);
+      st.nextEventSeq = seq + 1;
+      var safeSlug = ev.slug ? slugifyEventUrl(ev.slug, '') : slugifyEventUrl(ev.title, seq);
       var newEv = {
-        slug: ev.slug || ('ev-' + Date.now()),
+        slug: safeSlug,
         title: ev.title || 'Untitled Event',
         venue: ev.venue || 'TBC',
         cat: isFree ? 'free' : 'music',
         iso: ev.iso || null,
+        endIso: ev.endIso || null,
         vtz: ev.vtz || 'Europe/London',
         currency: cur,
         priceFrom: priceNum,
@@ -826,12 +910,49 @@
         sold: 0,
         status: status,
         description: ev.description || '',
-        hasSeatMap: ev.hasSeatMap !== false
+        hasSeatMap: ev.hasSeatMap !== false,
+        customDesign: !!ev.customDesign,
+        ticketTiers: Array.isArray(ev.ticketTiers) ? ev.ticketTiers : [
+          { id: 't1', name: isFree ? 'Free Admission' : (ev.hasSeatMap !== false ? 'Reserved Seating' : 'General Admission'), kind: ev.hasSeatMap !== false ? 'seat' : 'ga', price: priceNum, cap: Math.max(1, Number(ev.capacity || 500)), sold: 0, mealOption: 'None' }
+        ]
       };
       st.events.unshift(newEv);
-      logAudit(st, (st.sessions.organiser && st.sessions.organiser.email) || 'Organiser Studio', (status === 'incomplete' ? 'Saved draft event: ' : 'Published event: ') + newEv.title + ' (' + newEv.priceText + ')', status);
+      logAudit(st, (st.sessions.organiser && st.sessions.organiser.email) || 'Organiser Studio', (status === 'incomplete' ? 'Saved draft event: ' : 'Published event: ') + newEv.title + ' (' + newEv.priceText + ', slug /' + safeSlug + ')', status);
       save(st);
       return newEv;
+    },
+    updateEvent: function(slug, patch) {
+      var st = load();
+      var ev = st.events.find(function(e) { return e.slug === slug; });
+      if (!ev) return { error: 'Event not found' };
+      var hasSales = Number(ev.sold || 0) > 0;
+      if (patch.title) ev.title = String(patch.title).trim();
+      if (patch.venue) ev.venue = String(patch.venue).trim();
+      if (patch.vtz) ev.vtz = String(patch.vtz).trim();
+      if (patch.iso !== undefined) ev.iso = patch.iso;
+      if (patch.endIso !== undefined) ev.endIso = patch.endIso;
+      if (patch.description !== undefined) ev.description = String(patch.description || '');
+      if (patch.passcode !== undefined) { ev.passcode = String(patch.passcode || ''); ev.isPrivate = !!ev.passcode; }
+      if (patch.status) ev.status = (patch.status === 'incomplete' || patch.status === 'Draft') ? 'incomplete' : 'published';
+      if (patch.customDesign !== undefined) ev.customDesign = !!patch.customDesign;
+      if (Array.isArray(patch.ticketTiers) && patch.ticketTiers.length) ev.ticketTiers = patch.ticketTiers;
+      if (patch.capacity !== undefined) {
+        var reqCap = Math.max(Number(ev.sold || 0), Number(patch.capacity || 1));
+        ev.capacity = reqCap;
+      }
+      if (!hasSales && patch.price !== undefined) {
+        var p = Number(patch.price || 0);
+        var cur = ev.currency || 'GBP';
+        var sym = CUR_SYM[cur] || '£';
+        ev.priceFrom = p;
+        ev.isFree = p <= 0;
+        ev.cat = ev.isFree ? 'free' : 'music';
+        ev.priceText = ev.isFree ? 'FREE (' + sym + '0.00)' : ('From ' + sym + p.toFixed(cur === 'LKR' || cur === 'INR' ? 0 : 2));
+      }
+      if (!hasSales && patch.hasSeatMap !== undefined) ev.hasSeatMap = !!patch.hasSeatMap;
+      logAudit(st, (st.sessions.organiser && st.sessions.organiser.email) || 'Organiser Studio', 'Updated event: ' + ev.title + (hasSales ? ' (core commercial pricing locked after sales)' : ''), ev.status);
+      save(st);
+      return ev;
     },
 
     // Promos (H-9 fix: enforces usage cap)
@@ -1478,6 +1599,100 @@
     getJourneyLog: function() {
       var st = load();
       return Object.assign({}, defaultState().journeyLog, st.journeyLog || {});
+    },
+    getBarcodePolicy: function(orgEmail) {
+      var st = load();
+      var bc = Object.assign({}, defaultState().barcodeConfig, st.barcodeConfig || {});
+      var country = String((st.boxOffice && st.boxOffice.country) || 'GB').toUpperCase();
+      var countryDefault = (bc.defaultCountryFormats && bc.defaultCountryFormats[country]) || 'ean13';
+      var em = String(orgEmail || (st.sessions && st.sessions.organiser && st.sessions.organiser.email) || 'ops@smokearts.org').toLowerCase();
+      var orgOverride = (bc.orgOverrides && bc.orgOverrides[em]) || '';
+      return {
+        country: country,
+        countryDefault: countryDefault,
+        orgOverride: orgOverride,
+        effectiveFormat: orgOverride || countryDefault,
+        qrModel: Number(bc.qrModel || 2),
+        lockedToOrganiser: true,
+        allCountryDefaults: bc.defaultCountryFormats
+      };
+    },
+    setBarcodePolicy: function(patch, actor) {
+      var st = load();
+      st.barcodeConfig = Object.assign({}, defaultState().barcodeConfig, st.barcodeConfig || {});
+      if (patch.country && patch.format) {
+        st.barcodeConfig.defaultCountryFormats = Object.assign({}, st.barcodeConfig.defaultCountryFormats || {}, {});
+        st.barcodeConfig.defaultCountryFormats[String(patch.country).toUpperCase()] = patch.format;
+      }
+      if (patch.qrModel) st.barcodeConfig.qrModel = Number(patch.qrModel) === 1 ? 1 : 2;
+      if (patch.orgEmail !== undefined) {
+        st.barcodeConfig.orgOverrides = Object.assign({}, st.barcodeConfig.orgOverrides || {});
+        var em = String(patch.orgEmail).toLowerCase();
+        if (patch.orgOverride) st.barcodeConfig.orgOverrides[em] = patch.orgOverride;
+        else delete st.barcodeConfig.orgOverrides[em];
+      }
+      logAudit(st, actor || 'Roxsel Super Admin', 'Updated Barcode/QR standard policy (' + (patch.orgEmail ? ('override ' + patch.orgEmail + ': ' + (patch.orgOverride || 'Inherited')) : ('Country ' + (patch.country || 'GB') + ' / QR Model ' + st.barcodeConfig.qrModel)) + ')', 'Published');
+      save(st);
+      return this.getBarcodePolicy(patch.orgEmail);
+    },
+    getModuleControls: function() {
+      var st = load();
+      return Object.assign({}, defaultState().moduleControls, st.moduleControls || {});
+    },
+    updateModuleControls: function(patch, reason, actor) {
+      var r = String(reason || '').trim();
+      if (r.length < 3 || r.length > 180) return { ok: false, error: 'Audit reason must be between 3 and 180 characters.' };
+      var st = load();
+      st.moduleControls = Object.assign({}, defaultState().moduleControls, st.moduleControls || {});
+      if (patch.global) st.moduleControls.global = Object.assign({}, st.moduleControls.global || {}, patch.global);
+      if (patch.orgEmail && patch.grants) {
+        st.moduleControls.orgGrants = Object.assign({}, st.moduleControls.orgGrants || {});
+        st.moduleControls.orgGrants[patch.orgEmail.toLowerCase()] = Object.assign({}, st.moduleControls.orgGrants[patch.orgEmail.toLowerCase()] || {}, patch.grants);
+      }
+      if (patch.orgEmail && patch.switches) {
+        st.moduleControls.orgSwitches = Object.assign({}, st.moduleControls.orgSwitches || {});
+        st.moduleControls.orgSwitches[patch.orgEmail.toLowerCase()] = Object.assign({}, st.moduleControls.orgSwitches[patch.orgEmail.toLowerCase()] || {}, patch.switches);
+      }
+      logAudit(st, actor || 'Roxsel Super Admin', 'Module control update: ' + r, 'Applied');
+      save(st);
+      return { ok: true, controls: st.moduleControls };
+    },
+    getPromoTemplates: function() { return load().promoTemplates || []; },
+    getGlobalDocuments: function() { return load().globalDocuments || []; },
+    getResaleListings: function() { return load().resaleListings || []; },
+    purchaseResaleListing: function(listingId, buyerInfo) {
+      var st = load();
+      var item = (st.resaleListings || []).find(function(x) { return x.id === listingId && x.status === 'Available'; });
+      if (!item) return { ok: false, error: 'Listing is no longer available.' };
+      item.status = 'Sold';
+      var ord = this.placeOrder({
+        buyer: (buyerInfo && buyerInfo.name) || 'Resale Buyer',
+        email: (buyerInfo && buyerInfo.email) || 'ananya.patel@example.co.uk',
+        eventKey: item.eventKey,
+        eventName: item.eventName + ' (Verified Resale)',
+        venue: item.venue,
+        iso: item.iso,
+        venueTz: item.vtz,
+        currency: item.currency || 'GBP',
+        totalNum: item.askPrice,
+        paymentMethod: 'Stripe Card (Resale)',
+        channel: 'Resale Portal',
+        seats: [{ label: item.seatLabel, category: item.category }]
+      });
+      if (ord && ord.error) return { ok: false, error: ord.error };
+      logAudit(st, (buyerInfo && buyerInfo.email) || 'Buyer', 'Purchased verified resale listing #' + item.id + ' (' + item.seatLabel + ')', 'Sold');
+      save(st);
+      return { ok: true, listing: item, order: ord };
+    },
+    getHelpCases: function() { return load().helpCases || []; },
+    addHelpCase: function(topic, summary, actor) {
+      var st = load();
+      st.helpCases = Array.isArray(st.helpCases) ? st.helpCases : [];
+      var rec = { id: 'HLP-' + Math.floor(900 + Math.random() * 99), actor: actor || 'visitor', topic: topic || 'Support enquiry', summary: summary || '', status: 'Open', updated: new Date().toISOString() };
+      st.helpCases.unshift(rec);
+      logAudit(st, actor || 'visitor', 'Opened Roxsel Help case ' + rec.id + ': ' + rec.topic, 'Open');
+      save(st);
+      return rec;
     }
   };
 })();
@@ -1498,20 +1713,20 @@
   window.rxSyncPricingCopy = function() {
     if (!window.RoxselStore || !window.RoxselStore.getPricingConfig) return;
     var pc = window.RoxselStore.getPricingConfig();
-    var payg = Number(pc.paygTicketFee || 0.45);
-    var seat = Number(pc.paygSeatFee || 0.65);
+    var ga = Number(pc.paygTicketFee != null ? pc.paygTicketFee : 0.50);
+    var seat = Number(pc.paygSeatFee != null ? pc.paygSeatFee : 1.00);
     var disc = Number(pc.charityDiscountPct || 30);
-    var charNet = +(payg * (1 - disc / 100)).toFixed(2);
-    var prepaid = Number(pc.prepaidFrom || 0.20);
-    var printed = Number(pc.printedFee || 0.10);
-    document.querySelectorAll('[data-rx-fee-payg]').forEach(function(el) { el.textContent = '£' + payg.toFixed(2); });
+    var charNet = +(ga * (1 - disc / 100)).toFixed(2);
+    var printed = Number(pc.printedFee != null ? pc.printedFee : 0.10);
+    var customDes = Number(pc.customDesignFee != null ? pc.customDesignFee : 0.10);
+    document.querySelectorAll('[data-rx-fee-payg]').forEach(function(el) { el.textContent = '£' + ga.toFixed(2); });
     document.querySelectorAll('[data-rx-fee-seat]').forEach(function(el) { el.textContent = '£' + seat.toFixed(2); });
     document.querySelectorAll('[data-rx-fee-charity]').forEach(function(el) { el.textContent = '£' + charNet.toFixed(2); });
     document.querySelectorAll('[data-rx-fee-disc]').forEach(function(el) { el.textContent = String(disc) + '%'; });
-    document.querySelectorAll('[data-rx-fee-prepaid]').forEach(function(el) { el.textContent = '£' + prepaid.toFixed(2); });
+    document.querySelectorAll('[data-rx-fee-design]').forEach(function(el) { el.textContent = '£' + customDes.toFixed(2); });
     document.querySelectorAll('[data-rx-fee-printed]').forEach(function(el) { el.textContent = '£' + printed.toFixed(2); });
     var boPaidLabel = document.getElementById('rxBoPaidRateTxt');
-    if (boPaidLabel) boPaidLabel.textContent = 'Paid (from £' + payg.toFixed(2) + ')';
+    if (boPaidLabel) boPaidLabel.textContent = 'Paid (£' + ga.toFixed(2) + ' GA / £' + seat.toFixed(2) + ' Seated)';
   };
 
   window.rxSyncTimezoneUi = function(tz) {
@@ -2029,12 +2244,12 @@
     u.textContent = msg;
     box.appendChild(u);
 
-    var pc = (window.RoxselStore && window.RoxselStore.getPricingConfig && window.RoxselStore.getPricingConfig()) || { paygTicketFee: 0.45, paygSeatFee: 0.65, charityDiscountPct: 30, prepaidFrom: 0.20, printedFee: 0.10 };
+    var pc = (window.RoxselStore && window.RoxselStore.getPricingConfig && window.RoxselStore.getPricingConfig()) || { paygTicketFee: 0.50, paygSeatFee: 1.00, charityDiscountPct: 30, customDesignFee: 0.10, printedFee: 0.10 };
     var cNet = (pc.paygTicketFee * (1 - pc.charityDiscountPct / 100)).toFixed(2);
     var lower = msg.toLowerCase();
-    var reply = 'Guided preview only (no live AI service connected). Try asking about pricing, seating, finding tickets, Klarna via Stripe, or organiser readiness.';
+    var reply = 'Guided preview only (no live AI service connected). Try asking about flat event-type pricing, seating, finding tickets, Klarna via Stripe, or organiser readiness.';
     if (lower.indexOf('price') >= 0 || lower.indexOf('fee') >= 0 || lower.indexOf('charity') >= 0) {
-      reply = 'Free events pay £0.00 platform fees. Paid GA tickets are £' + Number(pc.paygTicketFee).toFixed(2) + ' (reserved seating £' + Number(pc.paygSeatFee).toFixed(2) + '), prepaid credits from £' + Number(pc.prepaidFrom).toFixed(2) + ', printed tickets £' + Number(pc.printedFee).toFixed(2) + '. Verified charities receive ' + pc.charityDiscountPct + '% off (£' + cNet + ' net GA).';
+      reply = 'Free events pay £0.00 platform fees. Paid GA tickets are £' + Number(pc.paygTicketFee).toFixed(2) + ' and Reserved Seating £' + Number(pc.paygSeatFee).toFixed(2) + ' (no prepaid credit purchases required). Own ticket design & printed tickets are £' + Number(pc.printedFee).toFixed(2) + '. Charities receive up to 100% discount (default ' + pc.charityDiscountPct + '% off, £' + cNet + ' net GA).';
     } else if (lower.indexOf('klarna') >= 0 || lower.indexOf('bnpl') >= 0 || lower.indexOf('pay') >= 0) {
       reply = 'Roxsel supports card, Apple/Google Pay, Bank Transfer (BACS), and planned Klarna via Stripe acquiring infrastructure (subject to merchant eligibility & activation).';
     } else if (lower.indexOf('ticket') >= 0 || lower.indexOf('find') >= 0 || lower.indexOf('otp') >= 0) {
@@ -2126,20 +2341,23 @@
     if (d) d.classList.toggle('is-open');
   };
   window.rxSyncSideControls = function() {
-    var curTheme = 'petrol', curSurface = 'light', curBanner = 'images', curConcept = '0', curCustomImg = '';
+    var curTheme = 'petrol', curSurface = 'light', curLayout = 'boxed', curBanner = 'images', curConcept = '0', curCustomImg = '';
     try {
       curTheme = localStorage.getItem('roxsel_site_theme') || 'petrol';
       curSurface = localStorage.getItem('roxsel_site_surface') || 'light';
+      curLayout = localStorage.getItem('roxsel_site_layout') || 'boxed';
       curBanner = localStorage.getItem('roxsel_hero_banner_mode') || 'images';
       curConcept = localStorage.getItem('roxsel_hero_concept') || '0';
       curCustomImg = localStorage.getItem('roxsel_hero_custom_img') || '';
     } catch (e) {}
     document.documentElement.setAttribute('data-theme', curTheme);
     document.documentElement.setAttribute('data-surface', curSurface);
+    document.documentElement.setAttribute('data-layout', curLayout);
     document.querySelectorAll('iframe[data-rx-autoheight]').forEach(function(fr) {
       try { if (fr.contentWindow) fr.contentWindow.postMessage({ type: 'rx-theme-sync', theme: curTheme, surface: curSurface }, '*'); } catch (e) {}
     });
     document.querySelectorAll('[data-rx-theme-opt]').forEach(function(btn) { btn.classList.toggle('is-selected', btn.getAttribute('data-rx-theme-opt') === curTheme); });
+    document.querySelectorAll('[data-rx-layout-opt]').forEach(function(btn) { btn.classList.toggle('is-selected', btn.getAttribute('data-rx-layout-opt') === curLayout); });
     document.querySelectorAll('[data-rx-surface-opt]').forEach(function(btn) { btn.classList.toggle('is-selected', btn.getAttribute('data-rx-surface-opt') === curSurface); });
     document.querySelectorAll('[data-rx-surface-toggle]').forEach(function(btn) {
       var isDark = curSurface === 'dark';
@@ -2186,6 +2404,7 @@
     }
   };
   window.rxSetSiteTheme = function(t) { try { localStorage.setItem('roxsel_site_theme', t); } catch (e) {} window.rxSyncSideControls(); window.rxToast('Theme applied across all pages: ' + t, 'success'); };
+  window.rxSetLayoutMode = function(l) { var m = (l === 'full') ? 'full' : 'boxed'; try { localStorage.setItem('roxsel_site_layout', m); } catch (e) {} window.rxSyncSideControls(); window.rxToast('Screen layout: ' + (m === 'boxed' ? 'Boxed (1280px)' : 'Full-Width'), 'success'); };
   window.rxSetSurfaceMode = function(s) { try { localStorage.setItem('roxsel_site_surface', s); } catch (e) {} window.rxSyncSideControls(); window.rxToast('Surface mode: ' + s, 'success'); };
   window.rxToggleSurfaceMode = function() { var cur = 'light'; try { cur = localStorage.getItem('roxsel_site_surface') || 'light'; } catch (e) {} window.rxSetSurfaceMode(cur === 'dark' ? 'light' : 'dark'); };
   window.rxSetBannerMode = function(m) { try { localStorage.setItem('roxsel_hero_banner_mode', m); } catch (e) {} window.rxSyncSideControls(); window.rxToast('Banner mode saved: ' + m, 'info'); };
@@ -2202,65 +2421,64 @@
       }
       function loadAdminPricing() {
         var pc = window.RoxselStore.getPricingConfig();
-        document.getElementById('pcVer').value = pc.version || 'UK-draft-v4';
+        document.getElementById('pcVer').value = pc.version || 'UK-draft-v5-combined-processing';
         document.getElementById('pcFree').value = Number(pc.freeFee || 0).toFixed(2);
-        document.getElementById('pcGa').value = Number(pc.paygTicketFee || 0.45).toFixed(2);
-        document.getElementById('pcSeat').value = Number(pc.paygSeatFee || 0.65).toFixed(2);
-        document.getElementById('pcLowThr').value = Number(pc.lowValueThreshold || 5).toFixed(2);
-        document.getElementById('pcLowFee').value = Number(pc.lowValueFee || 0.20).toFixed(2);
-        document.getElementById('pcPrepaid').value = Number(pc.prepaidFrom || 0.20).toFixed(2);
-        document.getElementById('pcPrinted').value = Number(pc.printedFee || 0.10).toFixed(2);
-        document.getElementById('pcOrderFee').value = Number(pc.fixedOrderFee != null ? pc.fixedOrderFee : 1.50).toFixed(2);
-        document.getElementById('pcChar').value = Number(pc.charityDiscountPct || 30);
+        document.getElementById('pcGa').value = Number(pc.paygTicketFee != null ? pc.paygTicketFee : 0.50).toFixed(2);
+        document.getElementById('pcSeat').value = Number(pc.paygSeatFee != null ? pc.paygSeatFee : 1.00).toFixed(2);
+        document.getElementById('pcDesign').value = Number(pc.customDesignFee != null ? pc.customDesignFee : 0.10).toFixed(2);
+        document.getElementById('pcPrinted').value = Number(pc.printedFee != null ? pc.printedFee : 0.10).toFixed(2);
+        document.getElementById('pcProcBps').value = Number(pc.roxselProcessingBps != null ? pc.roxselProcessingBps : 200);
+        document.getElementById('pcProcFix').value = Number(pc.roxselProcessingFixed != null ? pc.roxselProcessingFixed : 20);
+        document.getElementById('pcProThr').value = Number(pc.eventProAnnualThreshold || 3000);
+        document.getElementById('pcChar').value = Number(pc.charityDiscountPct != null ? pc.charityDiscountPct : 30);
         document.getElementById('pcDom').value = Number(pc.domainFee || 0).toFixed(2);
         document.getElementById('pcVat').value = Number(pc.vatPct || 20);
-        document.getElementById('pcBps').value = Number(pc.processingMarkupBps || 20);
-        document.getElementById('pvDate').textContent = pc.effectiveDate || '2026-12-07';
+        document.getElementById('pvDate').textContent = pc.effectiveDate || '2026-12-28';
         previewAdminPricing();
       }
       window.previewAdminPricing = function() {
-        var ga = readNum('pcGa', 0.45), seat = readNum('pcSeat', 0.65), disc = Math.min(100, readNum('pcChar', 30)), vat = readNum('pcVat', 20), prepaid = readNum('pcPrepaid', 0.20), ordFee = readNum('pcOrderFee', 1.50);
+        var ga = readNum('pcGa', 0.50), seat = readNum('pcSeat', 1.00), des = readNum('pcDesign', 0.10), prn = readNum('pcPrinted', 0.10);
+        var bps = readNum('pcProcBps', 200), fixP = readNum('pcProcFix', 20), disc = Math.min(100, readNum('pcChar', 30)), thr = readNum('pcProThr', 3000);
         var charGa = ga * (1 - disc / 100), charSeat = seat * (1 - disc / 100);
         document.getElementById('pvGa').textContent = '£' + ga.toFixed(2);
         document.getElementById('pvSeat').textContent = '£' + seat.toFixed(2);
         document.getElementById('pvCharGa').textContent = '£' + charGa.toFixed(2);
         document.getElementById('pvCharSeat').textContent = '£' + charSeat.toFixed(2);
-        document.getElementById('pvCharVat').textContent = '£' + (charGa * (1 + vat / 100)).toFixed(2);
-        document.getElementById('pvOrderFee').textContent = '£' + ordFee.toFixed(2);
-        document.getElementById('pvPrepaid').textContent = '£' + prepaid.toFixed(2);
+        document.getElementById('pvDesign').textContent = '£' + des.toFixed(2) + ' / £' + prn.toFixed(2);
+        document.getElementById('pvProc').textContent = (bps / 100).toFixed(2) + '% + £' + (fixP / 100).toFixed(2);
+        document.getElementById('pvProThr').textContent = Math.round(thr).toLocaleString('en-GB') + ' / year';
       };
       window.saveAdminPricing = function() {
-        var fields = ['pcFree','pcGa','pcSeat','pcLowThr','pcLowFee','pcPrepaid','pcPrinted','pcOrderFee','pcChar','pcDom','pcVat','pcBps'];
+        var fields = ['pcFree','pcGa','pcSeat','pcDesign','pcPrinted','pcProcBps','pcProcFix','pcProThr','pcChar','pcDom','pcVat'];
         for (var i = 0; i < fields.length; i++) {
           var v = parseFloat(document.getElementById(fields[i]).value);
           if (!isFinite(v) || v < 0) { window.rxToast('All pricing fields must be valid non-negative numbers.', 'danger'); return; }
         }
         var saved = window.RoxselStore.savePricingConfig({
-          version: document.getElementById('pcVer').value.trim() || 'UK-draft-v4',
-          freeFee: readNum('pcFree', 0),
-          paygTicketFee: readNum('pcGa', 0.45),
-          paygSeatFee: readNum('pcSeat', 0.65),
-          lowValueThreshold: readNum('pcLowThr', 5),
-          lowValueFee: readNum('pcLowFee', 0.20),
-          prepaidFrom: readNum('pcPrepaid', 0.20),
+          version: document.getElementById('pcVer').value.trim() || 'UK-draft-v5-combined-processing',
+          freeFee: 0,
+          paygTicketFee: readNum('pcGa', 0.50),
+          paygSeatFee: readNum('pcSeat', 1.00),
+          customDesignFee: readNum('pcDesign', 0.10),
           printedFee: readNum('pcPrinted', 0.10),
-          fixedOrderFee: readNum('pcOrderFee', 1.50),
+          roxselProcessingBps: Math.round(readNum('pcProcBps', 200)),
+          roxselProcessingFixed: Math.round(readNum('pcProcFix', 20)),
+          eventProAnnualThreshold: Math.max(100, Math.round(readNum('pcProThr', 3000))),
           charityDiscountPct: Math.min(100, readNum('pcChar', 30)),
           domainFee: readNum('pcDom', 0),
-          vatPct: readNum('pcVat', 20),
-          processingMarkupBps: readNum('pcBps', 20)
+          vatPct: readNum('pcVat', 20)
         });
         document.getElementById('pvDate').textContent = saved.effectiveDate;
-        window.rxToast('Pricing configuration published globally!', 'success');
+        window.rxToast('UK-draft-v5 Pricing configuration published globally!', 'success');
       };
       window.resetAdminPricing = function() {
         window.RoxselStore.savePricingConfig({
-          version: 'UK-draft-v4', freeFee: 0, paygTicketFee: 0.45, paygSeatFee: 0.65,
-          lowValueThreshold: 5, lowValueFee: 0.20, prepaidFrom: 0.20, printedFee: 0.10,
-          fixedOrderFee: 1.50, charityDiscountPct: 30, domainFee: 0, vatPct: 20, processingMarkupBps: 20
+          version: 'UK-draft-v5-combined-processing', freeFee: 0, paygTicketFee: 0.50, paygSeatFee: 1.00,
+          customDesignFee: 0.10, printedFee: 0.10, roxselProcessingBps: 200, roxselProcessingFixed: 20,
+          eventProAnnualThreshold: 3000, charityDiscountPct: 30, domainFee: 0, vatPct: 20
         }, 'Roxsel Admin (Reset)');
         loadAdminPricing();
-        window.rxToast('Restored canonical UK-draft-v4 defaults.', 'info');
+        window.rxToast('Restored canonical UK-draft-v5 (28 Dec) defaults.', 'info');
       };
       loadAdminPricing();
     

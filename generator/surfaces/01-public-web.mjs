@@ -81,20 +81,20 @@ export function buildPublicWebScreens(slManifest) {
                 <span class="sig-rail-link">Host an event ↗</span>
               </div>
             </a>
-            <a class="sig-rail-card buyer" href="#events">
+            <a class="sig-rail-card buyer" href="./events.html">
               <span class="rx-ico" style="color:var(--jade);">${SVG_ICONS.ticket}</span>
               <div>
                 <h2>For audiences.</h2>
-                <p>Pick your exact seat and check out without friction.</p>
-                <span class="sig-rail-link">Browse events ↗</span>
+                <p>Discover live concerts, sports &amp; community events with exact seat selection.</p>
+                <span class="sig-rail-link">Discover events ↗</span>
               </div>
             </a>
-            <a class="sig-rail-card buyer" href="./seats.html">
+            <a class="sig-rail-card organiser" href="./contact.html?topic=demo" onclick="if(window.rxOpenContactModal){event.preventDefault();window.rxOpenContactModal('demo');}">
               <span class="rx-ico" style="color:var(--jade);">${SVG_ICONS.globe}</span>
               <div>
-                <h2>2D &amp; 3D Seating.</h2>
-                <p>Preview stage sightlines &amp; hold seats for 15 minutes.</p>
-                <span class="sig-rail-link">Preview Seat Maps ↗</span>
+                <h2>Book a demo.</h2>
+                <p>Schedule a 15-min walkthrough of Event Studio, seating maps &amp; door check-in.</p>
+                <span class="sig-rail-link">Book a demo ↗</span>
               </div>
             </a>
           </div>
@@ -107,16 +107,16 @@ export function buildPublicWebScreens(slManifest) {
           <strong>£0 <small>Roxsel fees forever</small></strong>
         </div>
         <div>
-          <span class="micro jade">PAID GA TICKETS</span>
-          <strong><span data-rx-fee-payg>£0.45</span> <small>PAYG · from <span data-rx-fee-prepaid>£0.20</span> prepaid</small></strong>
+          <span class="micro jade">FLAT EVENT PRICING</span>
+          <strong><span data-rx-fee-payg>£0.50</span> <small>GA · <span data-rx-fee-seat>£1.00</span> Seated · No prepaid credits</small></strong>
         </div>
         <div>
           <span class="micro jade">AUTOMATIC TIMEZONES</span>
           <strong class="tabular" data-rx-tz-name>Europe/London</strong>
         </div>
         <div>
-          <span class="micro jade">SEATING &amp; ACCESS</span>
-          <strong>2D &amp; 3D <small>interactive seat maps</small></strong>
+          <span class="micro jade">RESALE &amp; ACCESS</span>
+          <strong>Fan Resale <small>Guest browsing · <a href="./resale.html" style="color:var(--jade);font-weight:700;text-decoration:none;">Browse ↗</a></small></strong>
         </div>
       </section>
 
@@ -323,7 +323,7 @@ export function buildPublicWebScreens(slManifest) {
           <details class="card" style="padding:18px 20px;" open><summary style="font-weight:700;cursor:pointer;">Are free admission events really £0 in Roxsel fees?</summary><p class="rx-muted" style="margin:8px 0 0;">Yes. Free admission tickets never pay Roxsel platform fees and can be published without linking a card processor.</p></details>
           <details class="card" style="padding:18px 20px;" open><summary style="font-weight:700;cursor:pointer;">How do country, currency &amp; timezones work?</summary><p class="rx-muted" style="margin:8px 0 0;">Switch Country (GB, EU, LK, IN, US, AU), Currency, or IANA Timezone anytime in the top header. Times are stored in UTC.</p></details>
           <details class="card" style="padding:18px 20px;"><summary style="font-weight:700;cursor:pointer;">Can buyers check out or find tickets without an account?</summary><p class="rx-muted" style="margin:8px 0 0;">Yes. Guest checkout delivers instant passes, and My Tickets supports Email + 6-digit verification code lookup.</p></details>
-          <details class="card" style="padding:18px 20px;"><summary style="font-weight:700;cursor:pointer;">Do verified charities receive discounted fees?</summary><p class="rx-muted" style="margin:8px 0 0;">Yes. Verified charities receive <span data-rx-fee-disc>30%</span> off Roxsel's <span data-rx-fee-payg>£0.45</span> PAYG paid-ticket fee (<span data-rx-fee-charity>£0.32</span> net, ex VAT), subject to approval.</p></details>
+          <details class="card" style="padding:18px 20px;"><summary style="font-weight:700;cursor:pointer;">Do verified charities receive discounted fees?</summary><p class="rx-muted" style="margin:8px 0 0;">Yes. Verified charities receive <span data-rx-fee-disc>30%</span> to 100% off Roxsel's flat paid-ticket fee (<span data-rx-fee-payg>£0.50</span> GA · <span data-rx-fee-seat>£1.00</span> Seated, no prepaid credit purchases required), subject to approval.</p></details>
         </div>
       </section>
 
@@ -348,7 +348,7 @@ export function buildPublicWebScreens(slManifest) {
     scriptExtra: `
       (function(){
         var allEvents = ((window.RoxselStore && window.RoxselStore.getEvents()) || []).filter(function(ev){ return ev.status !== 'incomplete'; });
-        var pc = (window.RoxselStore && window.RoxselStore.getPricingConfig && window.RoxselStore.getPricingConfig()) || { paygTicketFee: 0.45, paygSeatFee: 0.65, charityDiscountPct: 30 };
+        var pc = (window.RoxselStore && window.RoxselStore.getPricingConfig && window.RoxselStore.getPricingConfig()) || { paygTicketFee: 0.50, paygSeatFee: 1.00, charityDiscountPct: 30 };
         var charNet = (pc.paygTicketFee * (1 - pc.charityDiscountPct / 100)).toFixed(2);
         var curatedEvents = allEvents.slice().sort(function(a, b) {
           return new Date(a.iso || '2099-01-01').getTime() - new Date(b.iso || '2099-01-01').getTime();
@@ -1108,7 +1108,7 @@ export function buildPublicWebScreens(slManifest) {
               <div class="grid-2">
                 <div class="field">
                   <label for="chkEmail">Email address *</label>
-                  <input id="chkEmail" type="email" class="input" value="ananya.patel@example.co.uk" oninput="checkBanEmail(this.value)">
+                  <input id="chkEmail" type="email" maxlength="254" class="input" value="ananya.patel@example.co.uk" oninput="checkBanEmail(this.value)">
                   <span class="field-hint">Tickets &amp; receipt sent here.</span>
                 </div>
                 <div class="field">
@@ -1178,10 +1178,10 @@ export function buildPublicWebScreens(slManifest) {
             <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;padding-bottom:14px;border-bottom:1px solid var(--line);">
               <div style="display:flex;justify-content:space-between;"><span id="coSubLbl">Tickets Subtotal</span><strong id="coSub" class="tabular">£290.00</strong></div>
               <div id="coPromoRow" class="rx-inline-ok" style="display:none;justify-content:space-between;color:#087448;"><span id="coPromoLbl">Promo Discount</span><span id="coPromoAmt" class="tabular">-£0.00</span></div>
-              <div style="display:flex;justify-content:space-between;color:var(--slate);"><span id="coFeeLbl">Roxsel Platform Fee</span><span id="coBaseFee" class="tabular">£1.30</span></div>
-              <div id="coCharityRow" class="rx-inline-ok" style="display:none;justify-content:space-between;color:#087448;"><span id="coCharLbl">Verified Charity Discount (-30%)</span><span id="coCharityCut" class="tabular">-£0.39</span></div>
-              <div style="display:flex;justify-content:space-between;"><span>Payment Processing</span><span id="coTxFee" class="tabular">£1.50</span></div>
-              <div style="display:flex;justify-content:space-between;color:var(--slate);"><span id="coVatLbl">VAT (20% on Fees)</span><span id="coVat" class="tabular">£0.56</span></div>
+              <div style="display:flex;justify-content:space-between;"><span id="coFeeLbl">Roxsel Platform Fee</span><span id="coBaseFee" class="tabular">£2.00</span></div>
+              <div id="coCharityRow" class="rx-inline-ok" style="display:none;justify-content:space-between;color:#087448;"><span id="coCharLbl">Verified Charity Discount (-30%)</span><span id="coCharityCut" class="tabular">-£0.60</span></div>
+              <div style="display:flex;justify-content:space-between;"><span id="coProcLbl">Roxsel Processing (2.00% + £0.20)</span><span id="coTxFee" class="tabular">£6.00</span></div>
+              <div style="display:flex;justify-content:space-between;color:var(--slate);"><span id="coVatLbl">VAT (Included on platform ticket fee)</span><span id="coVat" class="tabular">£0.00</span></div>
               <div id="coProtRow" style="display:none;justify-content:space-between;"><span>Refund Protection</span><span id="coProtAmt" class="tabular">£6.50</span></div>
               <div id="coDonRow" style="display:none;justify-content:space-between;"><span>Charity Donation</span><span id="coDonAmt" class="tabular">£0.00</span></div>
             </div>
@@ -1316,7 +1316,7 @@ export function buildPublicWebScreens(slManifest) {
       };
       var latestTotal = 0;
       window.recalcCheckout = function() {
-        var pc = (window.RoxselStore && window.RoxselStore.getPricingConfig && window.RoxselStore.getPricingConfig()) || { paygTicketFee: 0.45, paygSeatFee: 0.65, lowValueThreshold: 5, lowValueFee: 0.20, charityDiscountPct: 30, vatPct: 20, fixedOrderFee: 1.50 };
+        var pc = (window.RoxselStore && window.RoxselStore.getPricingConfig && window.RoxselStore.getPricingConfig()) || { paygTicketFee: 0.50, paygSeatFee: 1.00, customDesignFee: 0.10, roxselProcessingBps: 200, roxselProcessingFixed: 20, charityDiscountPct: 30, vatPct: 20 };
         var isFree = allowFreeToggle && document.getElementById('chkFreeOrder').checked;
         var hasProt = document.getElementById('chkRefundProt').checked;
         var protAmt = hasProt ? convertFromGbp(6.5) : 0;
@@ -1337,26 +1337,27 @@ export function buildPublicWebScreens(slManifest) {
         var paidSeats = isFree ? [] : cart.seats.filter(function(x) { return Number(x.price || 0) > 0; });
         var paidQty = paidSeats.length;
         var isSeated = paidSeats.some(function(x) { return !/ga|general|standing/i.test(x.category || ''); });
-        var lowThr = Number(pc.lowValueThreshold || 5);
-        var lowFee = Number(pc.lowValueFee || 0.20);
-        var stdUnitGbp = isSeated ? Number(pc.paygSeatFee || 0.65) : Number(pc.paygTicketFee || 0.45);
-        var allLowVal = !isSeated && paidQty > 0 && cart.currency === 'GBP' && paidSeats.every(function(x) { return Number(x.price || 0) < lowThr; });
-        var unitFee = convertFromGbp(allLowVal ? lowFee : stdUnitGbp);
+        var gaRate = Number(pc.paygTicketFee != null ? pc.paygTicketFee : 0.50);
+        var seatRate = Number(pc.paygSeatFee != null ? pc.paygSeatFee : 1.00);
+        var unitFee = convertFromGbp(isSeated ? seatRate : gaRate);
         var stdFee = paidQty > 0 ? +(paidQty * unitFee).toFixed(dp) : 0;
         var discPct = Number(pc.charityDiscountPct || 30);
         var charityActive = (window.RoxselStore ? window.RoxselStore.getState().charityApproved : true) && cart.isCharity;
         document.getElementById('coCharityRow').style.display = charityActive && paidQty > 0 ? 'flex' : 'none';
         document.getElementById('coCharLbl').textContent = 'Verified Charity Discount (-' + discPct + '%)';
         var charCut = (paidQty > 0 && charityActive) ? +(stdFee * (discPct / 100)).toFixed(dp) : 0;
-        var txFee = baseSub > 0 ? convertFromGbp(Number(pc.fixedOrderFee || 1.50)) : 0;
-        var vatPct = Number(pc.vatPct || 20);
-        document.getElementById('coVatLbl').textContent = 'VAT (' + vatPct + '% on Fees)';
-        var vat = baseSub > 0 ? +((stdFee - charCut + txFee) * (vatPct / 100)).toFixed(dp) : 0;
-        var total = +(baseSub + (stdFee - charCut) + txFee + vat + protAmt + donConverted).toFixed(dp);
+        var procBps = Number(pc.roxselProcessingBps != null ? pc.roxselProcessingBps : 200);
+        var procFixGbp = Number(pc.roxselProcessingFixed != null ? pc.roxselProcessingFixed : 20) / 100;
+        var txFee = baseSub > 0 ? +(((baseSub * procBps) / 10000) + convertFromGbp(procFixGbp)).toFixed(dp) : 0;
+        var procLblEl = document.getElementById('coProcLbl');
+        if (procLblEl) procLblEl.textContent = 'Roxsel Processing (' + (procBps / 100).toFixed(2) + '% + ' + fmt(convertFromGbp(procFixGbp)) + ')';
+        document.getElementById('coVatLbl').textContent = 'Platform Fee Tax Basis (Inc. VAT)';
+        var vat = 0;
+        var total = +(baseSub + (stdFee - charCut) + txFee + protAmt + donConverted).toFixed(dp);
         latestTotal = total;
 
         document.getElementById('coSubLbl').textContent = 'Tickets (' + cart.seats.length + ' × ' + cart.eventName.split(' ')[0] + ')';
-        document.getElementById('coFeeLbl').textContent = 'Roxsel ' + (isSeated ? 'Seated' : 'GA') + ' Fee (' + fmt(unitFee) + ' × ' + paidQty + ' paid)';
+        document.getElementById('coFeeLbl').textContent = 'Roxsel ' + (isSeated ? 'Seated' : 'GA') + ' Flat Fee (' + fmt(unitFee) + ' × ' + paidQty + ' paid)';
         document.getElementById('coSub').textContent = isFree ? fmt(0) + ' (Free Waiver)' : fmt(rawSub);
         document.getElementById('coBaseFee').textContent = fmt(stdFee);
         document.getElementById('coCharityCut').textContent = '-' + fmt(charCut);
@@ -1608,7 +1609,7 @@ export function buildPublicWebScreens(slManifest) {
         </div>
         <div class="rx-faq-grid">
           <details class="card" style="padding:18px 20px;" open><summary style="font-weight:700;cursor:pointer;">Are free admission events really £0 in Roxsel fees?</summary><p class="rx-muted" style="margin:8px 0 0;">Yes. Free admission events pay zero Roxsel platform fees and can publish without connecting Stripe.</p></details>
-          <details class="card" style="padding:18px 20px;" open><summary style="font-weight:700;cursor:pointer;">What is the fee for paid tickets &amp; verified charities?</summary><p class="rx-muted" style="margin:8px 0 0;">Illustrative UK-draft-v4 PAYG rate is <span data-rx-fee-payg>£0.45</span> per GA ticket (<span data-rx-fee-seat>£0.65</span> reserved seat), prepaid credits from <span data-rx-fee-prepaid>£0.20</span>, and printed tickets <span data-rx-fee-printed>£0.10</span>. Verified charities receive <span data-rx-fee-disc>30%</span> off (<span data-rx-fee-charity>£0.32</span> net GA, ex VAT).</p></details>
+          <details class="card" style="padding:18px 20px;" open><summary style="font-weight:700;cursor:pointer;">What is the fee for paid tickets &amp; verified charities?</summary><p class="rx-muted" style="margin:8px 0 0;">Updated UK-draft-v5 flat event pricing: Free events pay <strong>£0.00</strong>, Paid GA events pay <strong><span data-rx-fee-payg>£0.50</span></strong>/ticket, Reserved Seating pays <strong><span data-rx-fee-seat>£1.00</span></strong>/ticket, Own ticket design &amp; printed tickets pay <strong><span data-rx-fee-printed>£0.10</span></strong>/ticket (no prepaid credit purchases required). Verified charities receive up to 100% discount (default <span data-rx-fee-disc>30%</span> off).</p></details>
           <details class="card" style="padding:18px 20px;"><summary style="font-weight:700;cursor:pointer;">Do you support Buy Now Pay Later (Klarna)?</summary><p class="rx-muted" style="margin:8px 0 0;">Yes — Klarna is planned via Stripe acquiring infrastructure, subject to merchant eligibility, country coverage, and activation.</p></details>
           <details class="card" style="padding:18px 20px;"><summary style="font-weight:700;cursor:pointer;">What ticket barcode &amp; QR standards does Roxsel use?</summary><p class="rx-muted" style="margin:8px 0 0;">Every ticket supports a cryptographic QR credential (<code>RXT1:</code>, BS ISO/IEC 18004) and a restricted EAN-13 linear barcode (prefix <code>04</code>, BS ISO/IEC 15420) mapping to one admission state.</p></details>
           <details class="card" style="padding:18px 20px;"><summary style="font-weight:700;cursor:pointer;">How do country, currency and timezones work?</summary><p class="rx-muted" style="margin:8px 0 0;">All times are stored in UTC (ISO 8601) alongside the named IANA event timezone, and converted automatically to your selected viewer timezone.</p></details>
@@ -1635,7 +1636,7 @@ export function buildPublicWebScreens(slManifest) {
           </div>
           <div class="rx-modal-body" style="gap:14px;">
             <div class="field"><label for="ctName">Full name *</label><input id="ctName" class="input" required placeholder="Your full name" value=""></div>
-            <div class="field"><label for="ctEmail">Email address *</label><input id="ctEmail" class="input" type="email" required placeholder="you@example.com"></div>
+            <div class="field"><label for="ctEmail">Email address *</label><input id="ctEmail" class="input" type="email" maxlength="254" required placeholder="you@example.com"></div>
             <div class="field">
               <label for="ctTopic">Enquiry type *</label>
               <select id="ctTopic" class="select">
@@ -1723,7 +1724,7 @@ export function buildPublicWebScreens(slManifest) {
           <div class="grid-2" style="align-items:start;">
             <form id="priorityForm" class="card" style="display:flex;flex-direction:column;gap:14px;">
               <h2 class="rx-h3">Register Interest</h2>
-              <div class="field"><label for="paEmail">Email address *</label><input id="paEmail" type="email" class="input" required placeholder="you@example.com" value=""></div>
+              <div class="field"><label for="paEmail">Email address *</label><input id="paEmail" type="email" maxlength="254" class="input" required placeholder="you@example.com" value=""></div>
               <div class="field"><label for="paEvent">Event *</label><select id="paEvent" class="select"></select></div>
               <div class="field">
                 <label for="paPref">Ticket Category Preference</label>
@@ -1856,6 +1857,93 @@ export function buildPublicWebScreens(slManifest) {
         window.rxToast('Priority Access interest registered.', 'success');
       });
       renderPa();
+    `,
+  });
+
+  // 10H. GUEST-BROWSABLE TICKETS FOR RESALE (/01_public_web/resale.html — Dec 25 / Review V1)
+  out['resale.html'] = renderHtmlDocument({
+    title: 'Tickets for Resale',
+    bodyHtml: publicShell({
+      active: 'resale',
+      content: `
+      <div class="rx-container">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:24px;">
+          <div>
+            <span class="micro jade">VERIFIED FAN-TO-FAN RESALE · GUEST BROWSING OPEN</span>
+            <h1 class="rx-h2" style="margin-top:4px;">Tickets for Resale</h1>
+            <p class="rx-muted" style="margin-top:4px;">Browse verified resale listings without logging in. Sign in when ready to purchase and transfer official QR &amp; EAN-13 passes.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <input id="rslSearch" type="search" class="input" style="max-width:240px;height:38px;" placeholder="Filter event or seat..." aria-label="Filter resale tickets" oninput="renderResaleList()">
+            <a href="./find-tickets.html" class="btn btn-sm btn-outline">Sell / List My Tickets ↗</a>
+          </div>
+        </div>
+
+        <div id="rslAuthNote" class="rx-inline-row" style="padding:12px 16px;border-radius:9px;background:var(--paper);border:1px solid var(--line);margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px;">
+          <span>Viewing resale marketplace as <strong>Guest Visitor</strong> (login required only when buying).</span>
+          <button type="button" class="btn btn-sm btn-dark" onclick="window.rxOpenAuthModal&&window.rxOpenAuthModal('login')">Sign in to Purchase</button>
+        </div>
+
+        <div id="rslGrid" class="grid-3"></div>
+      </div>`,
+    }),
+    scriptExtra: `
+      function syncRslAuthNote() {
+        var note = document.getElementById('rslAuthNote');
+        if (!note || !window.RoxselStore) return;
+        if (window.RoxselStore.isAuthenticated('buyer')) {
+          var s = window.RoxselStore.getSession('buyer') || {};
+          note.innerHTML = '<span>Signed in as <strong>' + window.rxEsc(s.email || s.name) + '</strong> — instant official QR/EAN-13 transfer on checkout.</span><a href="./find-tickets.html" class="btn btn-sm btn-outline">Open My Tickets ↗</a>';
+        }
+      }
+      window.renderResaleList = function() {
+        if (!window.RoxselStore) return;
+        var list = window.RoxselStore.getResaleListings() || [];
+        var q = (document.getElementById('rslSearch') && document.getElementById('rslSearch').value || '').trim().toLowerCase();
+        var filtered = list.filter(function(x) {
+          return !q || (x.eventName + ' ' + x.venue + ' ' + x.category + ' ' + x.seatLabel).toLowerCase().indexOf(q) >= 0;
+        });
+        var grid = document.getElementById('rslGrid');
+        if (!filtered.length) {
+          grid.innerHTML = '<div class="card"><p class="rx-muted">No matching resale listings available right now.</p></div>';
+          return;
+        }
+        grid.innerHTML = filtered.map(function(item) {
+          var avail = item.status === 'Available';
+          var face = window.RoxselStore.formatCurrencyAmount(item.faceValue, item.currency);
+          var ask = window.RoxselStore.formatCurrencyAmount(item.askPrice, item.currency);
+          return '<article class="card" style="display:flex;flex-direction:column;gap:12px;">'
+            + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span class="badge ' + (avail ? 'badge-green' : 'badge-slate') + '">' + (avail ? 'Verified Available' : 'Sold') + '</span><span class="mono rx-subtle">' + window.rxEsc(item.id) + '</span></div>'
+            + '<div><h2 class="rx-h3" style="margin:0;">' + window.rxEsc(item.eventName) + '</h2><div class="rx-subtle" style="margin-top:3px;">' + window.rxEsc(item.venue) + '</div></div>'
+            + '<div class="rx-inline-row" style="padding:10px 12px;border-radius:8px;background:var(--paper);border:1px solid var(--line);font-size:12.5px;">'
+            + '<div><strong>' + window.rxEsc(item.category) + '</strong> · ' + window.rxEsc(item.seatLabel) + '</div>'
+            + '<div class="rx-subtle" style="margin-top:2px;" data-iso="' + window.rxEsc(item.iso) + '" data-venue-tz="' + window.rxEsc(item.vtz) + '"></div>'
+            + '</div>'
+            + '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);">'
+            + '<div><strong class="tabular" style="font-size:20px;color:var(--jade);">' + window.rxEsc(ask) + '</strong><div class="rx-subtle">Face value ' + window.rxEsc(face) + '</div></div>'
+            + (avail
+              ? '<button type="button" class="btn btn-sm btn-primary" onclick="buyResaleTicket(\\'' + window.rxEsc(item.id) + '\\')">Buy Resale Ticket &rarr;</button>'
+              : '<span class="rx-subtle">Transferred</span>')
+            + '</div></article>';
+        }).join('');
+        if (window.rxSyncTimezoneUi && window.RoxselTZ) window.rxSyncTimezoneUi(window.RoxselTZ);
+      };
+      window.buyResaleTicket = function(id) {
+        if (!window.RoxselStore) return;
+        if (!window.RoxselStore.isAuthenticated('buyer')) {
+          window.rxToast('Please sign in first to purchase verified resale tickets.', 'info');
+          if (window.rxOpenAuthModal) window.rxOpenAuthModal('login');
+          return;
+        }
+        var sess = window.RoxselStore.getSession('buyer') || {};
+        var res = window.RoxselStore.purchaseResaleListing(id, { name: sess.name, email: sess.email });
+        if (!res.ok) { window.rxToast(res.error || 'Could not complete resale purchase.', 'danger'); return; }
+        renderResaleList();
+        window.rxToast('Verified resale ticket #' + res.order.id + ' added to My Tickets!', 'success');
+      };
+      syncRslAuthNote();
+      renderResaleList();
+      document.addEventListener('roxsel:authchange', syncRslAuthNote);
     `,
   });
 

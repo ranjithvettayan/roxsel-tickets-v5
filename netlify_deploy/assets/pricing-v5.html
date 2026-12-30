@@ -1,0 +1,811 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roxsel Tickets | Pricing – Ignite Orange</title><script>(function(){try{
+    var origFetch=window.fetch;
+    if(origFetch){
+      window.fetch=function(u,opts){
+        var url=typeof u==='string'?u:(u&&u.url)||'';
+        if(url.indexOf('/api/public/pricing')>=0){return (function(){
+    var m={GB:['GBP','en-GB',2,1,'stripe-uk','Stripe – standard UK',150,20,'https://stripe.com/gb/pricing'],
+      US:['USD','en-US',2,1.28,'stripe-us','Stripe – standard US',290,30,'https://stripe.com/pricing'],
+      IE:['EUR','en-IE',2,1.17,'stripe-ie','Stripe – standard EEA',150,25,'https://stripe.com/en-ie/pricing'],
+      AU:['AUD','en-AU',2,1.95,'stripe-au','Stripe – standard AU',175,30,'https://stripe.com/en-au/pricing'],
+      CA:['CAD','en-CA',2,1.74,'stripe-ca','Stripe – standard CA',290,30,'https://stripe.com/en-ca/pricing'],
+      LK:['LKR','en-LK',0,390,'payhere-lk','Local Gateway – LK (est.)',330,0,'https://roxsel.com/pricing'],
+      IN:['INR','en-IN',0,107,'razorpay-in','Local Gateway – IN (est.)',200,0,'https://roxsel.com/pricing']};
+    var pUrl=new URL(url,location.href);
+    var c=(pUrl.searchParams.get('country')||'GB').toUpperCase();
+    var info=m[c]||m.GB;
+    var rate=info[3];
+    var cfgEl=document.getElementById('pricing-config');
+    var base=cfgEl?JSON.parse(cfgEl.textContent):{version:'UK-draft-v4',checked:'2026-12-07',payg:45,lowPriceThreshold:500,lowFee:20,seat:20,markupBps:20,vatBps:2000,tax:{platform:true,provider:false,markup:true,services:true},tiers:[[1,200,40],[201,500,35],[501,1000,30],[1001,2500,28],[2501,5000,25],[5001,9999,22],[10000,null,20]],services:[{id:'subscription',name:'Monthly subscription',pence:0},{id:'white',name:'White labelling',pence:0},{id:'domain',name:'Custom domain connection',pence:0}],estimateTicketsPerOrder:2,estimateMonths:1,printedTicketFee:10,estimateIncludesVat:false};
+    var scale=function(pence){return info[2]===0?Math.round((pence/100)*rate):Math.round(pence*rate);};
+    try{var ps=window.parent&&window.parent!==window&&window.parent.RoxselStore;var sc=ps&&ps.getPricingConfig&&ps.getPricingConfig();if(sc){if(typeof sc.paygTicketFee==='number')base.payg=Math.round(sc.paygTicketFee*100);if(typeof sc.paygSeatFee==='number')base.seat=Math.max(0,Math.round((sc.paygSeatFee-sc.paygTicketFee)*100));if(typeof sc.lowValueFee==='number')base.lowFee=Math.round(sc.lowValueFee*100);if(typeof sc.lowValueThreshold==='number')base.lowPriceThreshold=Math.round(sc.lowValueThreshold*100);if(typeof sc.printedFee==='number')base.printedTicketFee=Math.round(sc.printedFee*100);if(typeof sc.processingMarkupBps==='number')base.markupBps=Math.round(sc.processingMarkupBps);}}catch(e){}
+    var out=Object.assign({},base,{country:c,currency:info[0],locale:info[1],minorUnit:info[2],payg:scale(base.payg),lowPriceThreshold:scale(base.lowPriceThreshold),lowFee:scale(base.lowFee),seat:scale(base.seat),printedTicketFee:scale(base.printedTicketFee),tiers:base.tiers.map(function(t){return[t[0],t[1],scale(t[2])];}),services:base.services.map(function(s){return Object.assign({},s,{pence:scale(s.pence)});}),providers:[{id:info[4],name:info[5],bps:info[6],fixed:info[7],source:info[8]}]});
+    return Promise.resolve(new Response(JSON.stringify(out),{status:200,headers:{'Content-Type':'application/json'}}));
+  })();}
+        return origFetch.apply(this,arguments);
+      };
+    }
+    var q=new URLSearchParams(location.search);
+    var isEmbed=q.get('embed')==='1';
+    var isNativeSurface=document.documentElement.hasAttribute('data-rx-native-surface');
+    function syncTheme(){
+      try{
+        var pd=(window.parent&&window.parent!==window&&window.parent.document&&window.parent.document.documentElement)||null;
+        var t=(pd&&pd.getAttribute('data-theme'))||localStorage.getItem('roxsel_site_theme')||'petrol';
+        var sf=(pd&&pd.getAttribute('data-surface'))||localStorage.getItem('roxsel_site_surface')||'light';
+        document.documentElement.setAttribute('data-theme',t);
+        document.documentElement.setAttribute('data-surface',sf);
+        var map={
+          petrol:['#176b65','#ffffff','#082f35','#b8f2da'],
+          orange:['#d9481f','#ffffff','#171b24','#ffd8c9'],
+          indigo:['#4f46e5','#ffffff','#14192d','#c7d2fe'],
+          plum:['#9333ea','#ffffff','#24112b','#e9d5ff'],
+          crimson:['#be123c','#ffffff','#270e15','#fecdd3'],
+          ocean:['#0284c7','#ffffff','#0a2540','#bae6fd'],
+          gold:['#b45309','#ffffff','#1c1917','#fde68a'],
+          ignite:['#f45119','#ffffff','#0a1527','#ffac25'],
+          imperial:['#087b77','#ffffff','#14263e','#c49b56']
+        };
+        var c=map[t]||map.petrol;
+        var r=document.documentElement.style;
+        r.setProperty('--rx-embed-accent',c[0]);
+        r.setProperty('--rx-embed-accent-ink',c[1]);
+        r.setProperty('--rx-embed-dark',c[2]);
+        r.setProperty('--rx-embed-mint',c[3]);
+        r.setProperty('--accent',c[0]);
+        r.setProperty('--primary',c[0]);
+        r.setProperty('--brand',c[0]);
+        r.setProperty('--teal',c[0]);
+        r.setProperty('--mint',c[3]);
+        if(document.body&&!isNativeSurface){darkenLightSurfaces();}
+      }catch(e){}
+    }
+    function darkenLightSurfaces(){
+      try{
+        if(isNativeSurface)return;
+        var isDark=document.documentElement.getAttribute('data-surface')==='dark';
+        if(!isDark){
+          if(document.body){
+            document.body.querySelectorAll('[data-rx-darkened="1"]').forEach(function(el){
+              el.style.removeProperty('background');
+              el.style.removeProperty('border-color');
+              el.removeAttribute('data-rx-darkened');
+            });
+          }
+          return;
+        }
+        var els=document.body?document.body.querySelectorAll('div,section,article,aside,main,details,summary,table,thead,tbody,tr,th,td,ul,ol,li,header,nav,form,fieldset'):[];
+        for(var i=0;i<els.length;i++){
+          var el=els[i];
+          if(el.closest&&el.closest('.hero-art .ticket, .ticketprint, .wallet-pass'))continue;
+          var cls=(el.className&&typeof el.className==='string'?el.className:'').toLowerCase();
+          if(/btn|button|badge|tag|dot|swatch|qr|preview|ticket-card|pass-card|ticket-main|ticket-end|ticketprint|wallet-pass|step-top|step-head|step-body|step-foot|buyersteps|wizardsteps|featuretop|featurefoot|featuregrid|paneltop|panel-head|panel-body|card-head|card-body|card-foot|choicebox|loginfeatures|value-grid|metrics-grid|capgrid|portal-list|wallet-card-action|\bsteps\b|\bcards\b/.test(cls))continue;
+          var bg=getComputedStyle(el).backgroundColor;
+          var m=bg&&bg.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/);
+          if(!m)continue;
+          var a=m[4]!==undefined?parseFloat(m[4]):1;
+          if(a>0.5&&+m[1]>195&&+m[2]>195&&+m[3]>195){
+            el.style.setProperty('background','#141f2b','important');
+            el.style.setProperty('border-color','#253647','important');
+            el.setAttribute('data-rx-darkened','1');
+          }
+        }
+      }catch(e){}
+    }
+    syncTheme();
+    if(isEmbed){
+      var s=document.createElement('style');
+      s.textContent=[
+        'body>nav,header.nav,header.top,header:not(.hero),footer,footer.foot,footer.footer,.site-footer,.rx-footer,.topbar,.cta-banner,.cta-strip,section.cta,.cta#contact{display:none!important;}',
+        'html{min-height:0!important;height:auto!important;overflow-x:clip!important;max-width:100%!important;}',
+        'body{min-height:0!important;height:auto!important;display:flow-root!important;overflow-x:clip!important;padding-top:0!important;padding-bottom:0!important;margin-top:0!important;margin-bottom:0!important;max-width:100%!important;font-family:"Manrope",Inter,system-ui,-apple-system,sans-serif!important;}',
+        'h1,h2,h3,h4,p,button,input,select,textarea,a,span,div{font-family:inherit;}',
+        '#root,.app,.shell,.walletapp,.page,main{min-height:0!important;height:auto!important;}',
+        'main:last-child,section:last-of-type{margin-bottom:0!important;}',
+        '.login{margin:16px auto!important;min-height:0!important;align-items:stretch!important;padding:0!important;}',
+        '.login>div:first-child,.login .panel{justify-content:flex-start!important;align-self:stretch!important;padding-top:28px!important;}',
+        'html:not([data-rx-native-surface]) a.btn:not(.outline):not(.ghost),html:not([data-rx-native-surface]) button.primary,html:not([data-rx-native-surface]) .btn.primary,html:not([data-rx-native-surface]) a.primary,html:not([data-rx-native-surface]) .btn-primary,html:not([data-rx-native-surface]) .pill.active,html:not([data-rx-native-surface]) .tab.active,html:not([data-rx-native-surface]) .nav.active{background:var(--rx-embed-accent,#176b65)!important;color:var(--rx-embed-accent-ink,#ffffff)!important;border-color:var(--rx-embed-accent,#176b65)!important;}',
+        'html:not([data-rx-native-surface]) a.btn.outline,html:not([data-rx-native-surface]) button.outline,html:not([data-rx-native-surface]) .btn.outline{border-color:var(--rx-embed-accent,#176b65)!important;}'
+      ].join('\n');
+      document.head.appendChild(s);
+    }
+    if(!isNativeSurface){
+      var ds=document.createElement('style');
+      ds.textContent=[
+        'html[data-surface="dark"]{--bg:#0b1118;--surface:#141f2b;--card:#141f2b;--panel:#141f2b;--paper:#0b1118;--cream:#141f2b;--platinum:#0b1118;--white:#141f2b;--tint:#1a2836;--ink:#eef4f8;--text:#eef4f8;--muted:#9db0bd;--line:#253647;--border:#253647;}',
+        'html[data-surface="dark"],html[data-surface="dark"] body,html[data-surface="dark"] main,html[data-surface="dark"] section:not(.hero):not(.cta):not(.future):not(.wallet-tools):not(.bookingpanel):not(.eventalert):not(.metrics):not(.values):not(.journeybar):not(.ribbon):not(.buyer),html[data-surface="dark"] .walletapp,html[data-surface="dark"] .page,html[data-surface="dark"] .shell{background:#0b1118!important;color:#eef4f8!important;}',
+        'html[data-surface="dark"] article:not(.hero-art),html[data-surface="dark"] aside,html[data-surface="dark"] details,html[data-surface="dark"] table,html[data-surface="dark"] th,html[data-surface="dark"] td,html[data-surface="dark"] .panel,html[data-surface="dark"] .card,html[data-surface="dark"] .optioncard,html[data-surface="dark"] .area-card,html[data-surface="dark"] .selection-card,html[data-surface="dark"] .launchcard,html[data-surface="dark"] .walletcard,html[data-surface="dark"] .module,html[data-surface="dark"] .metric,html[data-surface="dark"] .order,html[data-surface="dark"] .stat,html[data-surface="dark"] .login,html[data-surface="dark"] .walletnav,html[data-surface="dark"] .modal,html[data-surface="dark"] .drawer,html[data-surface="dark"] .notice,html[data-surface="dark"] .callout,html[data-surface="dark"] .banner,html[data-surface="dark"] .step,html[data-surface="dark"] .feature,html[data-surface="dark"] .value,html[data-surface="dark"] .buy-demo,html[data-surface="dark"] .studio,html[data-surface="dark"] .fakefield,html[data-surface="dark"] .ticket-demo,html[data-surface="dark"] .portal-list div,html[data-surface="dark"] .roadmap-note,html[data-surface="dark"] .empty,html[data-surface="dark"] .hint,html[data-surface="dark"] .warning,html[data-surface="dark"] .readonly-note,html[data-surface="dark"] .choicebox label,html[data-surface="dark"] .eventbar,html[data-surface="dark"] .top,html[data-surface="dark"] .org,html[data-surface="dark"] .option-dropdown,html[data-surface="dark"] .selectedvenue,html[data-surface="dark"] .search{background:#141f2b!important;border-color:#253647!important;color:#eef4f8!important;}',
+        'html[data-surface="dark"] .pill:not(.active),html[data-surface="dark"] .tab:not(.active),html[data-surface="dark"] .chip:not(.active){background:#1a2836!important;border-color:#2a3d50!important;color:#dbe7ef!important;}',
+        'html[data-surface="dark"] h1,html[data-surface="dark"] h2,html[data-surface="dark"] h3,html[data-surface="dark"] h4,html[data-surface="dark"] strong,html[data-surface="dark"] summary{color:#f3f7fa!important;}',
+        'html[data-surface="dark"] p,html[data-surface="dark"] li,html[data-surface="dark"] label,html[data-surface="dark"] td,html[data-surface="dark"] th{color:#d6e2ec!important;}',
+        'html[data-surface="dark"] .muted,html[data-surface="dark"] small,html[data-surface="dark"] .meta{color:#9db0bd!important;}',
+        'html[data-surface="dark"] input,html[data-surface="dark"] select,html[data-surface="dark"] textarea{background:#1a2836!important;border-color:#2a3d50!important;color:#eef4f8!important;}',
+        'html[data-surface="dark"] .nav,html[data-surface="dark"] .subnav-item{color:#dbe7ef!important;}'
+      ].join('\n');
+      document.head.appendChild(ds);
+    }
+    var routeMap={
+      '/':'../01_public_web/index.html',
+      '/get-started':'../01_public_web/onboarding.html',
+      '/events':'../01_public_web/events.html',
+      '/features':'../01_public_web/features.html',
+      '/pricing':'../01_public_web/pricing.html',
+      '/my-tickets':'../01_public_web/find-tickets.html',
+      '/login':'../01_public_web/login.html',
+      '/about':'../01_public_web/about.html',
+      '/privacy':'../01_public_web/privacy.html',
+      '/terms':'../01_public_web/privacy.html',
+      '/cookies':'../01_public_web/privacy.html',
+      '/help':'../01_public_web/faq.html',
+      '/contact':'../01_public_web/contact.html'
+    };
+    function bindSellGate(a){
+      a.setAttribute('data-rx-sell-cta','1');
+      if(isEmbed&&!a.getAttribute('data-rx-sell-bound')){
+        a.setAttribute('data-rx-sell-bound','1');
+        a.addEventListener('click',function(ev){
+          try{
+            if(window.parent&&window.parent!==window){
+              ev.preventDefault();
+              window.parent.postMessage({type:'rx-open-box-office'},'*');
+            }
+          }catch(err){}
+        });
+      }
+    }
+    function rewriteLinks(){
+      var links=document.querySelectorAll('a[href]');
+      for(var i=0;i<links.length;i++){
+        var a=links[i];
+        var raw=a.getAttribute('href')||'';
+        if(!raw||raw.charAt(0)==='#'||raw.indexOf('data:')===0||raw.indexOf('mailto:')===0)continue;
+        var next=null;
+        var isSellCta=false;
+        if(routeMap[raw]){
+          next=routeMap[raw];
+          if(raw==='/get-started')isSellCta=true;
+        }else if(/^https?:\/\/(www\.)?roxsel\.com\/?$/i.test(raw)){
+          var txt=(a.textContent||'').toLowerCase();
+          if(/enquire|talk to|contact/.test(txt)){
+            next='../01_public_web/contact.html';
+          }else if(/event|selling|started|organiser|create|box office/.test(txt)){
+            next='../01_public_web/onboarding.html';
+            isSellCta=true;
+          }else{
+            next='../01_public_web/index.html';
+          }
+        }else if(/^https?:\/\/(www\.)?roxseltickets\.com\/?$/i.test(raw)){
+          next='../01_public_web/events.html';
+        }
+        if(next){
+          a.setAttribute('href',next);
+          if(isEmbed)a.setAttribute('target','_top');
+          if(isSellCta)bindSellGate(a);
+        }
+      }
+    }
+    var lastSentH=0;
+    var sendH=function(){
+      if(!isEmbed)return;
+      try{
+        var b=document.body;
+        if(!b)return;
+        var r=b.getBoundingClientRect?b.getBoundingClientRect():null;
+        var h=Math.ceil(Math.max(b.offsetHeight||0,r?r.height:0));
+        if(h>120&&Math.abs(h-lastSentH)>8){
+          lastSentH=h;
+          window.parent.postMessage({type:'rx-embed-height',href:location.href,height:h},'*');
+        }
+      }catch(e){}
+    };
+    function removeNetlifyBadge(){try{document.querySelectorAll('.nl-wrap,.nl-badge,.nl-card,#nl-badge,#nl-card').forEach(function(el){el.remove();});}catch(e){}
+      try{
+        var sweep=function(root){
+          if(!root||!root.querySelectorAll)return;
+          root.querySelectorAll('[data-netlify-badge],a[href*="netlify"],[id*="netlify" i],[class*="netlify" i],[aria-label*="Powered by Netlify" i],[title*="Powered by Netlify" i]').forEach(function(el){
+            var box=el.closest('div[style*="fixed"],aside,section')||el;
+            if(box)box.remove();
+          });
+          root.querySelectorAll('iframe').forEach(function(fr){
+            var lbl=[fr.src||'',fr.title||'',fr.name||'',fr.getAttribute('aria-label')||''].join(' ').toLowerCase();
+            var r=fr.getBoundingClientRect();
+            var st=getComputedStyle(fr);
+            if(/netlify|powered by/i.test(lbl)||(st.position==='fixed'&&r.width>60&&r.width<340&&r.height>18&&r.height<140&&window.innerWidth-r.right<160&&window.innerHeight-r.bottom<180)){fr.remove();}
+          });
+          root.querySelectorAll('div,aside,section,a,span').forEach(function(el){
+            var st=getComputedStyle(el);
+            if(st.position!=='fixed')return;
+            var r=el.getBoundingClientRect();
+            if(r.width>60&&r.width<340&&r.height>18&&r.height<140&&window.innerWidth-r.right<160&&window.innerHeight-r.bottom<180){
+              var txt=(el.textContent||'').toLowerCase();
+              if(txt.indexOf('netlify')>=0||txt.indexOf('powered by')>=0)el.remove();
+            }
+          });
+          [].forEach.call([],function(el){
+            if(el.shadowRoot){
+              var srTxt=(el.shadowRoot.textContent||'').toLowerCase();
+              if(srTxt.indexOf('netlify')>=0||srTxt.indexOf('powered by')>=0){el.remove();return;}
+              sweep(el.shadowRoot);
+            }
+          });
+        };
+        sweep(document);
+      }catch(e){}
+    }
+    window.addEventListener('load',function(){rewriteLinks();sendH();removeNetlifyBadge();if(!isNativeSurface)darkenLightSurfaces();});
+    window.addEventListener('resize',function(){sendH();});
+    window.addEventListener('storage',syncTheme);
+    document.addEventListener('toggle',function(){setTimeout(sendH,40);},true);
+    document.addEventListener('click',function(){setTimeout(sendH,40);});
+    document.addEventListener('input',function(){setTimeout(sendH,40);});
+    document.addEventListener('DOMContentLoaded',function(){
+      syncTheme();
+      rewriteLinks();
+      sendH();
+      removeNetlifyBadge();
+      if(typeof ResizeObserver!=='undefined'&&document.body){new ResizeObserver(sendH).observe(document.body);}
+      if(typeof MutationObserver!=='undefined'&&document.body){var _rxMoT=0;new MutationObserver(function(){clearTimeout(_rxMoT);_rxMoT=setTimeout(function(){rewriteLinks();sendH();removeNetlifyBadge();},140);}).observe(document.body,{childList:true,subtree:true});}
+      try{if(window.parent&&window.parent!==window&&window.parent.document){new MutationObserver(syncTheme).observe(window.parent.document.documentElement,{attributes:true,attributeFilter:['data-theme','data-surface']});}}catch(e){}
+      setTimeout(sendH,150);
+      setTimeout(sendH,400);
+      setTimeout(sendH,1000);
+      
+    });
+  }catch(e){}})();</script><style id="rx-embed-v4-fix">
+/* Roxsel v5 Dark Mode button/control parity & embed layout cleanup */
+html:not([data-rx-native-surface])[data-surface="dark"] button:not(.primary):not(.navitem):not(.active):not(.selected):not(.danger):not(.btn):not(.seatbtn):not(.ghost):not(.text):not(.current):not(.launchcard):not(.choice):not([aria-pressed="true"]),
+html:not([data-rx-native-surface])[data-surface="dark"] .btn.alt,
+html:not([data-rx-native-surface])[data-surface="dark"] .chips button:not(.selected) {
+  background: #182534 !important;
+  border-color: #31465c !important;
+  color: #eef4f8 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button:not(.primary):not(.navitem):not(.active):not(.selected):not(.danger):not(.btn):not(.seatbtn):not(.ghost):not(.text):not(.current):not(.launchcard):not(.choice):not([aria-pressed="true"]):hover,
+html:not([data-rx-native-surface])[data-surface="dark"] .btn.alt:hover,
+html:not([data-rx-native-surface])[data-surface="dark"] .chips button:not(.selected):hover {
+  background: #223447 !important;
+  border-color: var(--rx-embed-mint, #74d0bf) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button:disabled,
+html:not([data-rx-native-surface])[data-surface="dark"] .btn:disabled {
+  opacity: 0.48 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.danger,
+html:not([data-rx-native-surface])[data-surface="dark"] .btn.danger {
+  background: #2d1419 !important;
+  border-color: #632530 !important;
+  color: #fca5a5 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.danger:hover,
+html:not([data-rx-native-surface])[data-surface="dark"] .btn.danger:hover {
+  background: #3f1c23 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.primary,
+html:not([data-rx-native-surface])[data-surface="dark"] .btn.primary,
+html:not([data-rx-native-surface])[data-surface="dark"] .btn:not(.alt):not(.danger) {
+  background: var(--rx-embed-accent, #176b65) !important;
+  border-color: var(--rx-embed-accent, #176b65) !important;
+  color: var(--rx-embed-accent-ink, #ffffff) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.ghost,
+html:not([data-rx-native-surface])[data-surface="dark"] button.text {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: #d6e2ec !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.navitem,
+html:not([data-rx-native-surface])[data-surface="dark"] aside nav button {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: #d2dcea !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.navitem:hover,
+html:not([data-rx-native-surface])[data-surface="dark"] aside nav button:hover {
+  background: #22354c !important;
+  color: #ffffff !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.navitem.active,
+html:not([data-rx-native-surface])[data-surface="dark"] aside nav button.active {
+  background: var(--rx-embed-accent, #1c4747) !important;
+  color: #eef8f5 !important;
+  border-color: transparent !important;
+  box-shadow: inset 3px 0 var(--rx-embed-mint, #74d0bf) !important;
+}
+html[data-theme="petrol"]:not([data-rx-native-surface])[data-surface="dark"] button.navitem.active,
+html[data-theme="petrol"]:not([data-rx-native-surface])[data-surface="dark"] aside nav button.active,
+html:not([data-theme]):not([data-rx-native-surface])[data-surface="dark"] button.navitem.active,
+html:not([data-theme]):not([data-rx-native-surface])[data-surface="dark"] aside nav button.active {
+  background: #1c4747 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .wizardsteps button {
+  background: #182534 !important;
+  border-color: #31465c !important;
+  color: #dbe7ef !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .wizardsteps button:hover {
+  background: #223447 !important;
+  border-color: var(--rx-embed-mint, #74d0bf) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .wizardsteps button.current {
+  background: var(--rx-embed-accent, #173c3a) !important;
+  border-color: var(--rx-embed-mint, #74d0bf) !important;
+  color: #ffffff !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .wizardsteps button small {
+  color: #9db0bd !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .wizardsteps button.current small {
+  color: var(--rx-embed-mint, #b8f2da) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.nav,
+html:not([data-rx-native-surface])[data-surface="dark"] button.step {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: #b8cad6 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.nav.active {
+  background: var(--rx-embed-accent, #173c3a) !important;
+  color: #ffffff !important;
+  border-left: 2px solid var(--rx-embed-mint, #74d0bf) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] button.step.active {
+  color: var(--rx-embed-mint, #b8f2da) !important;
+  border-bottom: 2px solid var(--rx-embed-mint, #74d0bf) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .tabs button.active,
+html:not([data-rx-native-surface])[data-surface="dark"] .chips button.selected {
+  background: #173c3a !important;
+  border-color: var(--rx-embed-mint, #74d0bf) !important;
+  color: var(--rx-embed-mint, #b8f2da) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .eventbar,
+html:not([data-rx-native-surface])[data-surface="dark"] .top,
+html:not([data-rx-native-surface])[data-surface="dark"] .side,
+html:not([data-rx-native-surface])[data-surface="dark"] .org,
+html:not([data-rx-native-surface])[data-surface="dark"] .module,
+html:not([data-rx-native-surface])[data-surface="dark"] .metric,
+html:not([data-rx-native-surface])[data-surface="dark"] .area-card,
+html:not([data-rx-native-surface])[data-surface="dark"] .optioncard,
+html:not([data-rx-native-surface])[data-surface="dark"] .option-dropdown,
+html:not([data-rx-native-surface])[data-surface="dark"] .selection-card,
+html:not([data-rx-native-surface])[data-surface="dark"] .choicebox label,
+html:not([data-rx-native-surface])[data-surface="dark"] .previewform .checks label,
+html:not([data-rx-native-surface])[data-surface="dark"] .choice,
+html:not([data-rx-native-surface])[data-surface="dark"] .upload,
+html:not([data-rx-native-surface])[data-surface="dark"] .launchcard,
+html:not([data-rx-native-surface])[data-surface="dark"] .distribution,
+html:not([data-rx-native-surface])[data-surface="dark"] .ticketmock,
+html:not([data-rx-native-surface])[data-surface="dark"] .selectedvenue,
+html:not([data-rx-native-surface])[data-surface="dark"] dialog,
+html:not([data-rx-native-surface])[data-surface="dark"] .modal,
+html:not([data-rx-native-surface])[data-surface="dark"] .modalhead,
+html:not([data-rx-native-surface])[data-surface="dark"] .modalbody,
+html:not([data-rx-native-surface])[data-surface="dark"] .modalfoot {
+  background: #141f2b !important;
+  border-color: #253647 !important;
+  color: #eef4f8 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .org,
+html:not([data-rx-native-surface])[data-surface="dark"] .metric,
+html:not([data-rx-native-surface])[data-surface="dark"] .module,
+html:not([data-rx-native-surface])[data-surface="dark"] .optioncard,
+html:not([data-rx-native-surface])[data-surface="dark"] .choicebox label,
+html:not([data-rx-native-surface])[data-surface="dark"] .previewform .checks label,
+html:not([data-rx-native-surface])[data-surface="dark"] .selection-card,
+html:not([data-rx-native-surface])[data-surface="dark"] .area-card,
+html:not([data-rx-native-surface])[data-surface="dark"] .choice,
+html:not([data-rx-native-surface])[data-surface="dark"] .upload,
+html:not([data-rx-native-surface])[data-surface="dark"] .launchcard {
+  background: #182534 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .choicebox label:has(input:checked),
+html:not([data-rx-native-surface])[data-surface="dark"] .previewform .checks label:has(input:checked),
+html:not([data-rx-native-surface])[data-surface="dark"] .choice:has(input:checked) {
+  background: #173c3a !important;
+  border-color: var(--rx-embed-mint, #74d0bf) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .hint {
+  background: #132928 !important;
+  border-color: #26534e !important;
+  color: #b8ece2 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .warning,
+html:not([data-rx-native-surface])[data-surface="dark"] .notice:not(.good) {
+  background: #2b2113 !important;
+  border-color: #5c431f !important;
+  color: #fde68a !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .notice.good,
+html:not([data-rx-native-surface])[data-surface="dark"] .notice[style*="#eaf7f0"],
+html:not([data-rx-native-surface])[data-surface="dark"] .notice[style*="#0c3d29"],
+html:not([data-rx-native-surface])[data-surface="dark"] div[style*="#eaf7f0"] {
+  background: #122d27 !important;
+  border-color: #285d4d !important;
+  color: #86efac !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .readonly-note {
+  background: #172330 !important;
+  border-color: #2b3f54 !important;
+  color: #cbd8e3 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .pill.green {
+  background: #122d27 !important;
+  border-color: #285d4d !important;
+  color: #6ee7b7 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .pill.gold,
+html:not([data-rx-native-surface])[data-surface="dark"] .pill.amber {
+  background: #332512 !important;
+  border-color: #61451d !important;
+  color: #fde68a !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .pill.off,
+html:not([data-rx-native-surface])[data-surface="dark"] .pill.gray,
+html:not([data-rx-native-surface])[data-surface="dark"] .pill.neutral,
+html:not([data-rx-native-surface])[data-surface="dark"] .tag {
+  background: #1d2b3a !important;
+  border-color: #31465c !important;
+  color: #cbd8e3 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .module .icon {
+  background: #173c3a !important;
+  color: var(--rx-embed-mint, #b8f2da) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .seatbtn {
+  background: #182534 !important;
+  border-color: #31465c !important;
+  color: #eef4f8 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .seatbtn.chosen {
+  background: #126b70 !important;
+  border-color: #74d0bf !important;
+  color: #ffffff !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .seatbtn.unavailable {
+  background: #0f1722 !important;
+  border-color: #253647 !important;
+  color: #64748b !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .seatbtn.blocked {
+  background: #332512 !important;
+  border-color: #61451d !important;
+  color: #fde68a !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .inventory-bar,
+html:not([data-rx-native-surface])[data-surface="dark"] .reportbar,
+html:not([data-rx-native-surface])[data-surface="dark"] .bar,
+html:not([data-rx-native-surface])[data-surface="dark"] .progress {
+  background: #1f2f40 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .switch input {
+  background: #334155 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .switch input:checked {
+  background: var(--rx-embed-accent, #176b65) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .error {
+  color: #fca5a5 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .sidefoot,
+html:not([data-rx-native-surface])[data-surface="dark"] .subtle,
+html:not([data-rx-native-surface])[data-surface="dark"] .smallnote,
+html:not([data-rx-native-surface])[data-surface="dark"] .footnote {
+  color: #9db0bd !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .empty {
+  border-color: #31465c !important;
+  color: #9db0bd !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .divider,
+html:not([data-rx-native-surface])[data-surface="dark"] .receiptrow,
+html:not([data-rx-native-surface])[data-surface="dark"] .optionrow,
+html:not([data-rx-native-surface])[data-surface="dark"] .lineitem,
+html:not([data-rx-native-surface])[data-surface="dark"] .moneyrow,
+html:not([data-rx-native-surface])[data-surface="dark"] .reviewline {
+  border-color: #253647 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .stat.em {
+  background: #141f2b !important;
+  border: 1px solid #253647 !important;
+  border-top: 3px solid var(--rx-embed-accent, #176b65) !important;
+  color: var(--rx-embed-mint, #b8f2da) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .stat.em .label {
+  color: #9db0bd !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .stat.em strong {
+  color: var(--rx-embed-mint, #b8f2da) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .total,
+html:not([data-rx-native-surface])[data-surface="dark"] .selection-complete,
+html:not([data-rx-native-surface])[data-surface="dark"] .eyebrow {
+  color: var(--rx-embed-mint, #b8f2da) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .td-ticket:not(.dark) {
+  background: #ffffff !important;
+  color: #211d1b !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .td-ticket:not(.dark) h3,
+html:not([data-rx-native-surface])[data-surface="dark"] .td-ticket:not(.dark) strong,
+html:not([data-rx-native-surface])[data-surface="dark"] .td-ticket:not(.dark) b {
+  color: #211d1b !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .td-ticket:not(.dark) small,
+html:not([data-rx-native-surface])[data-surface="dark"] .td-ticket:not(.dark) .td-tagline,
+html:not([data-rx-native-surface])[data-surface="dark"] .td-ticket:not(.dark) .td-message,
+html:not([data-rx-native-surface])[data-surface="dark"] .td-ticket:not(.dark) .td-foot {
+  color: #655b54 !important;
+}
+html:not([data-rx-native-surface]) .rx-embed-hidden { display: none !important; }
+/* Common dark-mode cleanup: prevent connecting header/footer/grid sub-divs inside cards & panels from rendering mismatched boxes */
+html:not([data-rx-native-surface])[data-surface="dark"] .steps,
+html:not([data-rx-native-surface])[data-surface="dark"] .step-top,
+html:not([data-rx-native-surface])[data-surface="dark"] .step-head,
+html:not([data-rx-native-surface])[data-surface="dark"] .step-body,
+html:not([data-rx-native-surface])[data-surface="dark"] .step-foot,
+html:not([data-rx-native-surface])[data-surface="dark"] .buyersteps,
+html:not([data-rx-native-surface])[data-surface="dark"] .b-step,
+html:not([data-rx-native-surface])[data-surface="dark"] .wizardsteps,
+html:not([data-rx-native-surface])[data-surface="dark"] .featuregrid,
+html:not([data-rx-native-surface])[data-surface="dark"] .featuretop,
+html:not([data-rx-native-surface])[data-surface="dark"] .featurefoot,
+html:not([data-rx-native-surface])[data-surface="dark"] .feature-list,
+html:not([data-rx-native-surface])[data-surface="dark"] .future-list,
+html:not([data-rx-native-surface])[data-surface="dark"] .loginfeatures,
+html:not([data-rx-native-surface])[data-surface="dark"] .cards,
+html:not([data-rx-native-surface])[data-surface="dark"] .card-head,
+html:not([data-rx-native-surface])[data-surface="dark"] .card-body,
+html:not([data-rx-native-surface])[data-surface="dark"] .card-foot,
+html:not([data-rx-native-surface])[data-surface="dark"] .selection-cards,
+html:not([data-rx-native-surface])[data-surface="dark"] .paneltop,
+html:not([data-rx-native-surface])[data-surface="dark"] .panel-head,
+html:not([data-rx-native-surface])[data-surface="dark"] .panel-body,
+html:not([data-rx-native-surface])[data-surface="dark"] .panel-foot,
+html:not([data-rx-native-surface])[data-surface="dark"] .choicebox,
+html:not([data-rx-native-surface])[data-surface="dark"] .value-grid,
+html:not([data-rx-native-surface])[data-surface="dark"] .metrics-grid,
+html:not([data-rx-native-surface])[data-surface="dark"] .capgrid,
+html:not([data-rx-native-surface])[data-surface="dark"] .portal-list,
+html:not([data-rx-native-surface])[data-surface="dark"] .box-row,
+html:not([data-rx-native-surface])[data-surface="dark"] .box-grid,
+html:not([data-rx-native-surface])[data-surface="dark"] .tile-head,
+html:not([data-rx-native-surface])[data-surface="dark"] .tile-grid,
+html:not([data-rx-native-surface])[data-surface="dark"] .tile-row,
+html:not([data-rx-native-surface])[data-surface="dark"] .band-inner,
+html:not([data-rx-native-surface])[data-surface="dark"] .band-grid,
+html:not([data-rx-native-surface])[data-surface="dark"] .wallet-card-action,
+html:not([data-rx-native-surface])[data-surface="dark"] .eyebrow,
+html:not([data-rx-native-surface])[data-surface="dark"] .filters,
+html:not([data-rx-native-surface])[data-surface="dark"] .step .number,
+html:not([data-rx-native-surface])[data-surface="dark"] .step .icon {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .eyebrow {
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.6px !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .filters {
+  border-color: #253647 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .filter[aria-pressed="true"] {
+  background: var(--rx-embed-accent, #176b65) !important;
+  border-color: var(--rx-embed-accent, #176b65) !important;
+  color: #ffffff !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .feature {
+  background: #141f2b !important;
+  border-color: #253647 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .feature:hover {
+  border-color: var(--rx-embed-accent, #176b65) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .featurefoot {
+  border-top-color: #253647 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .step {
+  background: #141f2b !important;
+  border-color: #253647 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .step.featured {
+  background: #141f2b !important;
+  border-color: var(--rx-embed-accent, #f45119) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .step:hover {
+  border-color: var(--rx-embed-accent, #f45119) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .tileicon {
+  background: #1b2a3b !important;
+  border: 1px solid #2b3f54 !important;
+  color: var(--rx-embed-mint, #b8f2da) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .step .number {
+  color: var(--rx-embed-mint, #ffd2bd) !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .buy-event {
+  background: #182534 !important;
+  border-color: #253647 !important;
+}
+html:not([data-rx-native-surface])[data-surface="dark"] .journeybar,
+html:not([data-rx-native-surface])[data-surface="dark"] .ribbon,
+html:not([data-rx-native-surface])[data-surface="dark"] .metrics,
+html:not([data-rx-native-surface])[data-surface="dark"] .values,
+html:not([data-rx-native-surface])[data-surface="dark"] .buyer {
+  background: #0f1722 !important;
+  border-color: #253647 !important;
+}
+</style><style id="rx-astryx-embed-motion">:root{--rx-tempo:1;--duration-fast-min:calc(120ms * var(--rx-tempo));--duration-fast:calc(170ms * var(--rx-tempo));--duration-fast-max:calc(220ms * var(--rx-tempo));--ease-standard:cubic-bezier(0.24,1,0.4,1);--ease-entry:cubic-bezier(0.23,1,0.32,1);--radius-inner:8px;--radius-element:12px;--radius-container:16px;}button,.btn,.nav,.navitem,.tab,.chip{transition:background-color var(--duration-fast-min) ease,border-color var(--duration-fast-min) ease,color var(--duration-fast-min) ease;}button:active:not(:disabled),.btn:active:not(:disabled){transform:scale(0.985);}dialog,.modal{animation:rxEmbIn var(--duration-fast-max) var(--ease-entry) both;}@keyframes rxEmbIn{from{opacity:0;transform:translate3d(0,6px,0) scale(0.985);}to{opacity:1;transform:none;}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0.06s!important;animation-duration:0.06s!important;}}</style><script id="rx-astryx-embed-sync">(function(){function apply(c,t){try{if(c)document.documentElement.setAttribute('data-motion',c);var n=parseFloat(t||'');if(!isNaN(n)&&n>=0.7&&n<=1.5)document.documentElement.style.setProperty('--rx-tempo',String(n));}catch(e){}}try{apply(localStorage.getItem('roxsel_motion_character'),localStorage.getItem('roxsel_motion_tempo'));}catch(e){}window.addEventListener('message',function(ev){if(ev&&ev.data&&ev.data.type==='rx-motion-sync')apply(ev.data.character,ev.data.tempo);});})();</script><script id="rx-embed-v4-layout">(function(){try{var q=new URLSearchParams(location.search);if(q.get('embed')==='1'){var es=document.createElement('style');es.textContent='html,body{overflow-y:hidden!important;background:transparent!important;}.side .brand{display:none!important;}.side,aside{position:static!important;height:auto!important;overflow:visible!important;}.content,.wide,main{max-width:none!important;}.app{min-height:0!important;}html[data-surface="dark"] .app,html[data-surface="dark"] body{background:#0b1118!important;}html[data-surface="dark"] .side,html[data-surface="dark"] aside{border-right:1px solid #253647!important;}';document.head.appendChild(es);var lastH=0,hTimer=0;var postFullH=function(){try{var h=Math.ceil(Math.max(document.body?document.body.scrollHeight:0,document.body?document.body.offsetHeight:0));if(h>120&&Math.abs(h-lastH)>8&&window.parent&&window.parent!==window){lastH=h;window.parent.postMessage({type:'rx-embed-height',href:location.href,height:h},'*');}}catch(err){}};var queueH=function(){clearTimeout(hTimer);hTimer=setTimeout(postFullH,100);};window.addEventListener('load',function(){postFullH();setTimeout(postFullH,260);});document.addEventListener('DOMContentLoaded',function(){postFullH();if(typeof ResizeObserver!=='undefined'&&document.body)new ResizeObserver(queueH).observe(document.body);});document.addEventListener('click',queueH);}}catch(e){}})();</script><style>
+*{box-sizing:border-box}body{margin:0;background:#181513;color:#f5f6fa;font:15px/1.55 system-ui,sans-serif}main,nav,footer{max-width:1160px;margin:auto;padding:24px}nav{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #4b3b33}.brand{font-size:24px;font-weight:800;letter-spacing:-1px}.brand b{color:#ff8250}a{color:inherit;text-decoration:none}nav .links{display:flex;gap:24px;color:#c9bdb6}button,.btn{display:inline-block;background:#F05A28;color:#110b08;border:0;border-radius:8px;padding:12px 20px;font-weight:750;cursor:pointer;font:inherit;font-weight:750}.outline{background:transparent;color:#fff;border:1px solid #6d5142}.hero{text-align:center;padding:40px 0 28px;background:radial-gradient(ellipse at top,#4b281c 0,transparent 70%)}.eyebrow{color:#ff8250;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:700}h1{font-size:clamp(36px,5vw,62px);line-height:1.05;letter-spacing:-2px;margin:12px 0}h2{font-size:26px;letter-spacing:-.7px;margin:0 0 14px}h3{margin:0;font-size:19px}p{color:#c9bdb6;margin:8px 0 16px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:#25211e;border:1px solid #4b3b33;border-radius:14px;padding:24px;display:flex;flex-direction:column}.featured{border:1px solid #ff8250;background:linear-gradient(145deg,#3b271f,#25211e 65%)}.price{font-size:48px;font-weight:800;letter-spacing:-2px;line-height:1.2;margin:12px 0}.price small{font-size:14px;letter-spacing:0;color:#c9bdb6;font-weight:400}ul{list-style:none;padding:0;margin:8px 0 24px}li{padding:5px 0;color:#f0e5df}li:before{content:'✓';color:#ff8250;margin-right:9px}.card .btn{margin-top:auto;text-align:center}.strip{display:flex;justify-content:space-around;flex-wrap:wrap;gap:12px;padding:20px 0;color:#e1d4cc;font-size:13px}.strip span:before{content:'✓ ';color:#ff8250}section{margin:30px 0}.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:#25211e;border:1px solid #4b3b33;border-radius:14px;padding:24px}label{display:block;color:#e1d4cc;margin:10px 0 5px}input,select{width:100%;background:#181513;color:white;border:1px solid #6d5142;border-radius:7px;padding:11px;font:inherit}.result{font-size:42px;font-weight:800;color:#ff8250;letter-spacing:-1px}.muted,small{color:#c9bdb6}.line{display:flex;justify-content:space-between;border-bottom:1px solid #4b3b33;padding:10px 0}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:12px;border-bottom:1px solid #4b3b33}th{color:#c9bdb6;font-size:13px}details{border-bottom:1px solid #4b3b33;padding:14px 0}summary{cursor:pointer;font-weight:600}.cta{text-align:center;background:linear-gradient(120deg,#3b271f,#30231d);border-radius:14px;padding:32px}footer{border-top:1px solid #4b3b33;color:#c9bdb6;font-size:13px}.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}@media(max-width:720px){.grid,.split{grid-template-columns:1fr}nav .links{display:none}main,nav,footer{padding:16px}.hero{padding:28px 0}.card{padding:20px}}
+input[type=checkbox],input[type=radio]{width:auto;margin-right:8px;accent-color:#F05A28;flex-shrink:0}.gateway label{border:1px solid #6d5142;padding:12px;border-radius:8px}.gateway small{display:block;margin-left:24px}.gateway label:has(input:checked){border-color:#ff8250;background:#3b271f}[hidden]{display:none!important}
+:root{--ignite:#F05A28;--accent:#ff8250;--muted:#c9bdb6}button:hover,.btn:hover{filter:brightness(1.12)}button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.panel{min-width:0}.inline-check{display:flex;align-items:center;gap:6px;padding:10px 0}.inline-check input{margin:0}.note{font-size:13px;color:var(--muted)}.table-scroll{overflow:auto}.table-scroll table{min-width:620px}.fee-source{font-size:12px;color:var(--muted);font-weight:500}.line{gap:12px;align-items:baseline}.line strong{text-align:right;white-space:nowrap}.subheading{margin-top:18px;font-weight:700;color:var(--accent)}.price-basis{margin-top:-8px;font-size:12px;color:var(--muted)}.brand b{color:#F05A28}.featured{border-color:#F05A28}select:disabled,input:disabled{opacity:.6;cursor:not-allowed} @media(max-width:720px){.line{gap:8px}.price{font-size:42px}.result{font-size:34px}.panel{padding:18px}.foot{gap:8px}}
+
+#features .feature-intro{max-width:820px}.feature-table{overflow-x:auto;border:1px solid #4b3b33;border-radius:10px}.feature-table table{min-width:640px}.feature-table th:first-child{width:50%}.feature-table th:nth-child(2),.feature-table th:nth-child(3){width:25%}.feature-table td{vertical-align:top}.feature-table td:nth-child(n+2){font-weight:600}.feature-table tr:last-child td{border-bottom:0}.feature-table .feature-group th{background:#36251e;color:var(--accent);font-size:13px;letter-spacing:.5px}.feature-table .feature-description{font-size:13px;display:block;line-height:1.45;margin-top:3px}.feature-table .feature-included{color:#e9e0da}.feature-table .feature-included:before{content:'✓ ';color:var(--accent)}.feature-table .feature-rate{color:var(--accent)}.feature-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}.feature-option{background:#211b18;border:1px solid #523a2e;border-radius:10px;padding:15px;min-width:0}.feature-option h3{font-size:16px;margin-bottom:6px}.feature-option p{font-size:13px;margin:6px 0 0}.feature-option .feature-status{color:var(--accent);font-size:12px;font-weight:700}.feature-options-heading{margin:22px 0 4px}.feature-note{margin:14px 0 0}.feature-table th[scope=row]{color:#f5f6fa;font-size:14px;font-weight:600}.feature-table th[scope=row] small{font-weight:400}@media(max-width:850px){.feature-options{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.feature-options{grid-template-columns:1fr}.feature-table td,.feature-table th{padding:10px}}
+
+.event-plans{grid-template-columns:repeat(4,minmax(0,1fr))}.event-plans .card{padding:20px;min-width:0}.event-plans .price{font-size:40px;letter-spacing:-1.5px}.event-plans .price small{display:block;font-size:13px;letter-spacing:0;margin-top:4px}.event-plans h3{font-size:19px}.pro-card{border-color:#926044}.pro-price{color:var(--accent)}.pro-phone{margin-top:8px;text-align:center}.benefits-panel{margin-top:12px;background:linear-gradient(110deg,#38251e,#25211e);border-color:#71462f}.benefits-panel h2{font-size:22px}.benefits-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 16px;margin:8px 0 12px}.benefits-panel p{margin:0}.auto-plan{margin-top:14px;background:#181513;border:1px solid #6d5142;border-radius:8px;padding:12px;color:var(--accent);font-weight:650}.feature-table table{min-width:520px}.feature-table th:first-child{width:66%}.feature-table th:nth-child(2){width:34%}.charity-price{font-size:36px}.charity-panel{background:linear-gradient(110deg,#25211e,#37231b)}@media(max-width:1000px){.event-plans{grid-template-columns:repeat(2,minmax(0,1fr))}.benefits-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.event-plans,.benefits-grid{grid-template-columns:1fr}.event-plans .card{padding:20px}.feature-table table{min-width:480px}}
+</style><nav><a class="brand" href="#"> <b>R</b> ROXSEL <small>TICKETS</small></a><div class="links"><a href="#plans">Pricing</a><a href="#calculator">Calculator</a><a href="#features">Features</a><a href="#faq">FAQs</a></div><a class="btn" href="../01_public_web/onboarding.html" target="_top">Get started</a></nav><main><header class="hero"><div class="eyebrow">Simple pricing · Built for organisers</div><h1>More event. <span style="color:#ff8250">Less fees.</span></h1><p>Powerful ticketing, transparent pricing and your brand at the centre.<br>Simple event-based pricing. Transparent charges. Your choice of payment provider.</p></header><div class="grid event-plans" id="plans"><article class="card"><h3>Free Events</h3><div class="price"><span id="freePrice"></span> <small>/ free ticket</small></div><p>Bring people together without standard online ticketing fees.</p><ul><li>Free GA and reserved-seat tickets</li><li>Branded event pages</li><li>QR tickets and scanning</li><li>Standard reporting</li></ul><a class="btn outline" href="../01_public_web/onboarding.html" target="_top">Create a free event</a></article><article class="card featured"><h3>GA Events</h3><div class="price"><span id="gaPrice"></span> <small>/ paid ticket</small></div><p>For standing, open-access and general admission events.</p><ul><li>Flat fee per paid GA ticket</li><li>Promotions and discount codes</li><li>White labelling available</li><li>Custom domain connection available</li></ul><a class="btn" href="#calculator">Calculate your fees</a></article><article class="card"><h3>Seated Events</h3><div class="price"><span id="seatPrice"></span> <small>/ paid reserved ticket</small></div><p>For reserved seating, dinner dances and table-based events.</p><ul><li>Reserved-seat booking</li><li>Mixed GA and seated events</li><li>Meal and attendee options</li><li>Standard organiser tools</li></ul><a class="btn outline" href="#calculator">Calculate your fees</a></article><article class="card pro-card"><h3>Event Pro</h3><div class="price pro-price">Call</div><p>For organisers selling over <strong id="proThreshold"></strong> tickets per year.</p><ul><li>Individually agreed pricing</li><li>Large events and recurring organisers</li><li>Commercial and integration needs reviewed</li><li>Standard pricing until a quote is agreed</li></ul><a class="btn outline" href="tel:+447846461488">Call Roxsel</a><small class="pro-phone">078 4646 1488</small></article></div><p class="price-basis" id="priceBasis">Platform ticket prices include VAT where applicable. Payment processing and optional charges are separate.</p><div class="strip"><span>Direct organiser payments</span><span>White labelling available</span><span>Secure checkout</span><span>Online & offline scanning*</span></div><section class="benefits-panel panel" aria-labelledby="benefits-title"><h2 id="benefits-title">Benefits to organisers</h2><ul class="benefits-grid"><li>No credit purchases.</li><li>No upfront payments.</li><li>No monthly subscriptions.</li><li>No unused credit balances.</li><li>No need to change plans manually.</li></ul><p class="note">Standard ticket fees are applied automatically based on each ticket type. Event Pro pricing is available by individual agreement.</p></section><section id="calculator"><div class="eyebrow">Know your costs</div><h2>Calculate your total ticketing fees</h2><div class="split"><div class="panel"><h3>Event & pricing</h3><label for="qty">Online tickets expected to sell</label><input id="qty" type="number" min="0" max="10000000" value="1000"><label for="printed">Printed tickets to generate</label><input id="printed" type="number" min="0" max="10000000" value="0"><small id="printRate"></small><label for="value">Ticket price</label><input id="value" type="number" min="0" step="0.01" value="30"><label for="type">Ticket type</label><select id="type"><option value="ga">General admission</option><option value="seat">Reserved seating</option><option value="mixed">Seated + General Admission</option></select><div id="mixedFields" hidden><label for="seatedQty">Reserved-seat tickets (of online tickets)</label><input id="seatedQty" type="number" min="0" max="1000" value="500"><small id="mixedNote"></small></div><div class="auto-plan" id="autoPlan" role="status"></div><label class="inline-check"><input type="checkbox" id="customDesign"> Use own ticket design (<span id="designRate"></span> per paid online ticket)</label></div><div class="panel"><h3>Payment processing</h3><label for="country">Merchant country</label><select id="country"><option value="GB">United Kingdom</option><option value="US">United States</option><option value="IE">Ireland</option><option value="AU">Australia</option><option value="CA">Canada</option><option value="LK">Sri Lanka</option></select><div class="gateway"><label><input type="radio" name="mode" value="roxsel" checked> <strong>Roxsel payment processing</strong><small>One combined charge on paid online orders. No separate provider fee or Roxsel markup.</small></label><label><input type="radio" name="mode" value="own"> <strong>Your own payment gateway</strong><small>Direct merchant agreement. No Roxsel processing markup.</small></label></div><div id="ownProviderFields" hidden><label for="provider">Your payment provider</label><select id="provider"></select></div><p id="rateSource"></p><label for="orders">Estimated paid online orders (optional)</label><input id="orders" type="number" min="1" max="1000" step="1" placeholder="Automatic" aria-describedby="orderNote"><small id="orderNote"></small><p id="freshness" role="status"></p><button id="refresh" class="outline" type="button">Refresh published rate configuration</button><p><small>Roxsel processing is a single combined rate. Own-gateway estimates use standard domestic provider rates. PayPal integration is proposed. FX, Connect, disputes and refunds are excluded.</small></p></div></div><div class="panel" style="margin-top:16px" aria-live="polite"><div class="eyebrow" id="estimateLabel">Estimated total event fees</div><div class="result" id="fee"></div><div id="breakdown"></div><p id="calcNote"></p><a class="btn" href="../01_public_web/onboarding.html" target="_top">Get started</a></div></section><section id="features"><div class="panel"><h2>Features for your events</h2><p class="feature-intro">Standard organiser tools are available across event types, subject to activation and permissions. Each ticket attracts its own applicable rate automatically.</p><div class="feature-table" tabindex="0" aria-label="Scrollable Roxsel plan features"><table><thead><tr><th scope="col">Feature</th><th scope="col">Pricing / availability</th></tr></thead><tbody>
+<tr class="feature-group"><th colspan="2" scope="rowgroup">Event types &amp; ticket charges</th></tr>
+<tr><th scope="row">Free events<small class="feature-description">Free online GA and reserved-seat tickets.</small></th><td><span class="feature-rate" id="featureFree"></span> / free ticket</td></tr>
+<tr><th scope="row">General admission<small class="feature-description">Paid general admission tickets.</small></th><td><span class="feature-rate" id="featureGA"></span> / paid ticket</td></tr>
+<tr><th scope="row">Reserved seating &amp; mixed events<small class="feature-description">GA and reserved seats can be sold together; only reserved tickets incur the higher charge.</small></th><td><span class="feature-rate" id="featureSeat"></span> / paid reserved ticket</td></tr>
+<tr><th scope="row">Dinner dances &amp; table events<small class="feature-description">Table and seat allocations, meal/dessert selections and attendee options.</small></th><td>GA or reserved rate per ticket</td></tr>
+<tr><th scope="row">Online &amp; hybrid events<small class="feature-description">Online access and in-person ticketing formats.</small></th><td>Applicable ticket rate</td></tr>
+<tr class="feature-group"><th colspan="2" scope="rowgroup">Organiser tools</th></tr>
+<tr><th scope="row">Branded event &amp; organiser pages<small class="feature-description">Publish events, sell tickets and manage your own box office.</small></th><td>Available</td></tr>
+<tr><th scope="row">Standard e-tickets &amp; scanning<small class="feature-description">QR/barcode tickets, digital delivery and organiser check-in tools.</small></th><td class="feature-included">Included</td></tr>
+<tr><th scope="row">Ticket types, offers &amp; promotions<small class="feature-description">Ticket categories, sale windows, discount codes and quantity controls.</small></th><td>Available</td></tr>
+<tr><th scope="row">Orders &amp; customer management<small class="feature-description">Manage orders, resends, cancellations, exchanges and eligible refunds.</small></th><td>Available</td></tr>
+<tr><th scope="row">Box office &amp; external sales<small class="feature-description">Cash and bank-transfer allocations, complimentary tickets and printed tickets.</small></th><td>Available</td></tr>
+<tr><th scope="row">Reporting &amp; staff permissions<small class="feature-description">Sales, attendance, event reporting and role-based team access.</small></th><td>Available</td></tr>
+<tr><th scope="row">White labelling &amp; custom domain<small class="feature-description">Brand your own box office and connect an eligible verified domain.</small></th><td>See service pricing</td></tr>
+<tr><th scope="row">Private &amp; invitation-only events<small class="feature-description">Restricted event visibility and organiser-controlled guest invitations.</small></th><td>Available with permission</td></tr>
+</tbody></table></div><p class="note feature-note">Paid GA and reserved seats are charged at their respective per-ticket rates. Free online tickets have no standard platform fee. Payment processing, printed-ticket generation and optional services are separate.</p><h3 class="feature-options-heading">Optional features &amp; services</h3><p>Enable the tools relevant to your events. Except for the stated own-design charge, optional module availability, permissions and fees are subject to configuration and commercial approval.</p><div class="feature-options"><article class="feature-option"><h3>Own ticket design</h3><div class="feature-status"><span id="featureDesignRate"></span> / paid online ticket</div><p>Upload or use your own ticket design instead of the standard e-ticket.</p></article><article class="feature-option"><h3>Waitlist &amp; priority access</h3><div class="feature-status">Optional module</div><p>Pre-registration, sold-out waitlists and controlled ticket release with invitations.</p></article><article class="feature-option"><h3>Ticket resale</h3><div class="feature-status">Optional module</div><p>Allow eligible buyers to resell tickets under organiser and platform rules.</p></article><article class="feature-option"><h3>Support</h3><div class="feature-status">Configurable service</div><p>Organiser and customer support tools; support scope and any premium service fees subject to agreement.</p></article><article class="feature-option"><h3>Raffle draws</h3><div class="feature-status">Subject to approval</div><p>Raffle campaigns and prize-draw management enabled only after applicable product, payment-provider and jurisdiction approvals.</p></article><article class="feature-option"><h3>Real-time donations</h3><div class="feature-status">Optional module</div><p>Event-linked fundraising, donation campaigns and confirmed donation totals; eligibility and terms apply.</p></article></div><p class="note feature-note">Feature availability depends on implementation, organiser permissions and country-specific rules. Optional modules are not added to the ticket-fee estimate unless configured; no new optional module fees have been assumed.</p></div></section><section class="panel charity-panel"><div class="eyebrow">Make a difference</div><div><h2>Charities &amp; communities</h2><div class="price charity-price">Up to 100% <small>discount</small></div><p>Reduced fees for eligible charities, community groups and approved fundraising events.</p><a class="btn outline" href="../01_public_web/contact.html?topic=charity" target="_top">Enquire about eligibility</a></div></section><section class="panel"><h2>Your brand. Your choice.</h2><p>Standard services and optional extras. Zero-priced services are shown as Included.</p><table><thead><tr><th>Feature</th><th>Price</th></tr></thead><tbody id="serviceRows"></tbody></table><small>One custom domain per eligible box office; fair usage applies. Domain registration is separate.</small></section><section id="faq"><h2>Frequently asked questions</h2><details><summary>How are printed tickets charged?</summary><p>Printed tickets attract only the configured generation fee per ticket, assuming cash sales. No online platform, seating or payment processing fees apply.</p></details><details><summary>Are there any monthly fees?</summary><p>No. There is no monthly subscription or upfront payment for standard ticketing. Separate optional or individually agreed services may carry their own charges.</p></details><details><summary>Are payment processing fees included?</summary><p>No. Roxsel payment processing is one combined percentage and fixed charge per paid online order, not a separate provider fee plus a markup. If you use your own gateway, only your provider’s applicable rate is estimated. Printed tickets attract a separate fixed generation charge. Platform ticket prices include VAT where applicable; the calculator separately shows applicable VAT on other configured charges.</p></details><details><summary>Do I need to choose or change a pricing plan?</summary><p>No. Roxsel applies the correct standard ticket fee automatically according to whether a ticket is free, general admission or reserved seating. Event Pro requires a separately agreed quote, not an automatic discount.</p></details><details><summary>What happens if an event has both general admission and reserved seats?</summary><p>Only the paid reserved-seat tickets attract the seated rate. Paid general admission tickets are charged the GA rate; free online tickets have no standard platform fee.</p></details><details><summary>Who is Event Pro for?</summary><p>Organisers selling over 3,000 tickets per year can call Roxsel to discuss individually agreed pricing. Standard rates continue to apply until the agreement is approved.</p></details><details><summary>Can I pass fees to ticket buyers?</summary><p>Mandatory fees must be included in the advertised total price. Local consumer pricing and payment surcharge rules apply.</p></details><details><summary>Can I use my own domain?</summary><p>Yes. See the service pricing table for the current connection charge; domain registration is your responsibility.</p></details><details><summary>Do you offer charity discounts?</summary><p>Yes, subject to verification and approval.</p></details></section><section class="cta"><h2>Make your next event a Roxsel event.</h2><p>Start with no upfront platform commitment.</p><a class="btn" href="../01_public_web/onboarding.html" target="_top">Create your organiser account</a></section><small>*Design prototype: rates and feature availability are subject to commercial approval and implementation. Ticket prices include VAT where applicable, subject to Roxsel’s confirmed tax position. Existing ancillary rates retain their configured tax basis.</small></main><footer><div class="foot"><strong>ROXSEL TICKETS</strong><span>Connecting People Through Events</span><span>Pricing · Support · Privacy · Terms</span></div></footer><script id="pricing-config" type="application/json">{"version":"UK-draft-v5-combined-processing","checked":"2026-12-07","vatBps":2000,"tax":{"platform":true,"provider":false,"services":true,"roxselProcessing":false},"services":[{"id":"subscription","name":"Monthly subscription","pence":0},{"id":"white","name":"White labelling","pence":0},{"id":"domain","name":"Custom domain connection","pence":0}],"providers":[{"id":"stripe-uk","name":"Stripe – standard UK","bps":150,"fixed":20,"source":"https://stripe.com/gb/pricing"},{"id":"paypal","name":"PayPal – standard UK","bps":290,"fixed":30,"source":"https://www.paypal.com/uk/business/paypal-business-fees"}],"country":"GB","currency":"GBP","locale":"en-GB","minorUnit":2,"estimateTicketsPerOrder":2,"printedTicketFee":10,"estimateIncludesVat":true,"pricingUpdated":"2026-12-28","customDesignFee":10,"ticketPricesIncludeVat":true,"pricingModel":"event-type","gaTicketFee":50,"reservedTicketFee":100,"freeTicketFee":0,"eventProAnnualThreshold":3000,"roxselProcessingBps":200,"roxselProcessingFixed":20}</script><script>
+'use strict';
+let C=JSON.parse(document.getElementById('pricing-config').textContent);
+const $=id=>document.getElementById(id), money=p=>(p/10**C.minorUnit).toLocaleString(C.locale,{style:'currency',currency:C.currency}),
+  num=(id,max=1e9)=>Math.min(max,Math.max(0,Number($(id).value)||0)), pct=b=>(b/100).toFixed(2)+'%', fmt=n=>n.toLocaleString(C.locale);
+let live=false, available=true, requestId=0;
+try{var _ps=window.parent&&window.parent!==window&&window.parent.RoxselStore;var _sc=_ps&&_ps.getPricingConfig&&_ps.getPricingConfig();if(_sc){if(typeof _sc.freeFee==='number')C.freeTicketFee=Math.round(_sc.freeFee*100);if(typeof _sc.paygTicketFee==='number')C.gaTicketFee=Math.round(_sc.paygTicketFee*100);if(typeof _sc.paygSeatFee==='number')C.reservedTicketFee=Math.round(_sc.paygSeatFee*100);if(typeof _sc.customDesignFee==='number')C.customDesignFee=Math.round(_sc.customDesignFee*100);if(typeof _sc.printedFee==='number')C.printedTicketFee=Math.round(_sc.printedFee*100);if(typeof _sc.eventProAnnualThreshold==='number'&&_sc.eventProAnnualThreshold>0)C.eventProAnnualThreshold=Math.round(_sc.eventProAnnualThreshold);if(typeof _sc.roxselProcessingBps==='number')C.roxselProcessingBps=Math.round(_sc.roxselProcessingBps);if(typeof _sc.roxselProcessingFixed==='number')C.roxselProcessingFixed=Math.round(_sc.roxselProcessingFixed);if(typeof _sc.vatPct==='number')C.vatBps=Math.round(_sc.vatPct*100);if(typeof _sc.domainFee==='number'&&Array.isArray(C.services))C.services.forEach(function(sv){if(sv.id==='domain')sv.pence=Math.round(_sc.domainFee*100);});}}catch(e){}
+const snapshot=structuredClone(C), markets={GB:'GBP',US:'USD',IE:'EUR',AU:'AUD',CA:'CAD',LK:'LKR'};
+const addVat=(amount,taxable)=>taxable?Math.round(amount*C.vatBps/10000):0;
+const grossCore=amount=>amount+(C.ticketPricesIncludeVat?0:addVat(amount,C.tax.platform));
+const basis=()=>C.ticketPricesIncludeVat?'including VAT where applicable':'excluding VAT';
+function makeRow(values){const tr=document.createElement('tr');for(const value of values){const td=document.createElement('td');td.textContent=value;tr.append(td)}return tr}
+function makeLine(label,value){const div=document.createElement('div');div.className='line';const span=document.createElement('span'),strong=document.createElement('strong');span.textContent=label;strong.textContent=value;div.append(span,strong);return div}
+function drawLines(container,items){$(container).replaceChildren(...items.map(([a,b])=>makeLine(a,b)))}
+function render(){
+  $('value').previousElementSibling.textContent='Ticket price ('+C.currency+')';
+  $('freePrice').textContent=money(C.freeTicketFee);
+  $('gaPrice').textContent=money(C.gaTicketFee);
+  $('seatPrice').textContent=money(C.reservedTicketFee);
+  $('designRate').textContent=money(C.customDesignFee);
+  $('featureGA').textContent=money(C.gaTicketFee);
+  $('featureSeat').textContent=money(C.reservedTicketFee);
+  $('featureFree').textContent=money(C.freeTicketFee);
+  $('featureDesignRate').textContent=money(C.customDesignFee);
+  $('proThreshold').textContent=fmt(C.eventProAnnualThreshold);
+  $('priceBasis').textContent='Standard platform ticket prices are '+basis()+'. Roxsel payment processing: '+pct(C.roxselProcessingBps)+' + '+money(C.roxselProcessingFixed)+' per paid online order. Optional charges are separate.';
+  $('serviceRows').replaceChildren(...C.services.map(x=>makeRow([x.name,x.id==='subscription'?money(0):x.pence?money(x.pence)+' / month (ex VAT)':'Included'])),makeRow(['Own ticket design',money(C.customDesignFee)+' / paid online ticket ('+basis()+')']));
+  const prev=$('provider').value;
+  $('provider').replaceChildren(...C.providers.map(x=>new Option(x.name,x.id)));
+  if([...$('provider').options].some(o=>o.value===prev))$('provider').value=prev;
+  calc();
+}
+function calc(){
+  const mixed=$('type').value==='mixed';
+  $('mixedFields').hidden=!mixed;
+  const n=Math.floor(num('qty',10000000));$('seatedQty').max=String(n);
+  const reserved=$('type').value==='seat'?n:mixed?Math.floor(num('seatedQty',n)):0, ga=n-reserved;
+  if(mixed&&Number($('seatedQty').value)>n)$('seatedQty').value=String(n);
+  $('mixedNote').textContent=fmt(ga)+' general admission · '+fmt(reserved)+' reserved seats';
+  if(!available)return;
+  const own=document.querySelector('[name=mode]:checked').value==='own';
+  const pr=C.providers.find(x=>x.id===$('provider').value)||C.providers[0],bps=pr.bps,fixed=pr.fixed;
+  const p=Math.round(num('value',1000000)*10**C.minorUnit);
+  const autoOrders=p?Math.ceil(n/C.estimateTicketsPerOrder):0;
+  const supplied=$('orders').value.trim();
+  const manualOrders=supplied!==''&&Number.isFinite(Number(supplied))&&Number(supplied)>0;
+  const orders=p&&n?(manualOrders?Math.min(n,Math.max(1,Math.floor(Number(supplied)))):autoOrders):0;
+  $('orders').max=String(n);
+  $('orders').disabled=!n||!p;
+  $('orders').placeholder=autoOrders?fmt(autoOrders)+' (automatic)':'No paid orders';
+  if(p&&n&&manualOrders&&Number(supplied)!==orders)$('orders').value=String(orders);
+  $('orderNote').textContent=orders
+    ?fmt(orders)+' estimated paid order'+(orders===1?'':'s')+(manualOrders?' · your entered order count.':' · assumes '+C.estimateTicketsPerOrder+' tickets per order. Leave blank to estimate automatically.')
+    :'No payment processing charge when there are no paid online orders.';
+  const basket=orders?Math.floor(n/orders):0,rem=orders?n%orders:0;
+  const printed=Math.floor(num('printed',10000000)),printCharge=printed*C.printedTicketFee,gross=(n+printed)*p;
+  // The event-type rate is applied to each ticket; complimentary seats and GA tickets are free.
+  const base=ga*(p?C.gaTicketFee:C.freeTicketFee),seat=reserved*(p?C.reservedTicketFee:C.freeTicketFee);
+  const design=p&&$('customDesign').checked?n*C.customDesignFee:0,designVat=grossCore(design)-design;
+  // Distribute the estimated tickets as evenly as possible across paid orders.
+  // Round the percentage to minor currency units on each order; fixed fee applies once per order.
+  const per=(amount,b,f)=>Number((BigInt(amount)*BigInt(b)+5000n)/10000n)+f;
+  const aggregate=(b,f)=>orders?(orders-rem)*per(p*basket,b,f)+rem*per(p*(basket+1),b,f):0;
+  const processingBps=own?bps:C.roxselProcessingBps,processingFixed=own?fixed:C.roxselProcessingFixed;
+  const processing=aggregate(processingBps,processingFixed);
+  // Roxsel processing is one combined charge. Never include the underlying provider's cost again.
+  const vatExtra=grossCore(base)-base+grossCore(seat)-seat+designVat+addVat(processing,own?C.tax.provider:C.tax.roxselProcessing)+addVat(printCharge,C.tax.platform);
+  const total=base+seat+design+processing+printCharge+vatExtra;
+  $('fee').textContent=money(total);
+  $('estimateLabel').textContent='Estimated total event fees · including configured VAT';
+  $('autoPlan').textContent=!p?'Free Events · no online ticket platform fee':reserved&&ga?'Mixed event · GA and seated ticket rates applied separately':reserved?'Seated Events rate · '+money(C.reservedTicketFee)+' per paid reserved ticket':'GA Events rate · '+money(C.gaTicketFee)+' per paid GA ticket';
+  $('ownProviderFields').hidden=!own;$('provider').disabled=!own||n===0||p===0;document.querySelectorAll('[name=mode]').forEach(x=>x.disabled=n===0||p===0);
+  const rows=[['Gross ticket revenue',money(gross)],['GA ticket platform fees',money(base)],['Reserved-seat platform fees',money(seat)],
+    ['Own ticket design',money(design)],[(own?'Payment provider':'Roxsel payment processing')+' ('+pct(processingBps)+' + '+money(processingFixed)+'/order · '+fmt(orders)+' order'+(orders===1?'':'s')+')',money(processing)],
+    ['Printed ticket generation ('+fmt(printed)+' × '+money(C.printedTicketFee)+')',money(printCharge)]];
+  if(vatExtra)rows.push(['Additional VAT on applicable charges',money(vatExtra)]);
+  rows.push(['Net revenue after estimated fees',money(gross-total)]);drawLines('breakdown',rows);
+  $('printRate').textContent=money(C.printedTicketFee)+' per printed ticket (ex VAT) · cash sales';
+  $('rateSource').textContent=(own?pr.name:'Roxsel payment processing')+' · '+pct(processingBps)+' + '+money(processingFixed)+' per paid order'+(own?'':' (combined fee; no separate provider charge)');
+  $('freshness').textContent=(live?'Loaded from Roxsel pricing API. ':'Offline rate snapshot; not live. ')+(own?'Provider rate snapshot dated '+C.checked+'.':'')+(C.pricingUpdated?' Pricing updated '+C.pricingUpdated+'.':'');
+  $('calcNote').textContent='Estimate based on '+fmt(orders)+' paid online order'+(orders===1?'':'s')+(manualOrders?' (entered order count).':' (automatic estimate of '+C.estimateTicketsPerOrder+' tickets/order).')+' Standard ticket and own-design prices are '+basis()+'. Roxsel processing uses one combined rate; own gateway estimates use standard rates, not negotiated rates. Organiser absorbs fees. Optional branding/domain charges are excluded; any additional configured VAT is shown separately. Printed tickets are assumed sold at the same face value for revenue estimates; generation fees apply even if unsold. No online platform, seating or processing charges apply to printed tickets. Free online tickets incur no standard ticket or payment processing fees. Event Pro is available by agreement for organisers selling over '+fmt(C.eventProAnnualThreshold)+' tickets per year; standard rates are used here until an individual quote is agreed. Actual settlement may differ.';
+}
+function validConfig(x,country){
+  const integer=n=>Number.isSafeInteger(n)&&n>=0;
+  return x&&x.pricingModel==='event-type'&&x.country===country&&x.currency===markets[country]&&typeof x.locale==='string'&&typeof x.checked==='string'&&
+    Number.isInteger(x.minorUnit)&&x.minorUnit>=0&&x.minorUnit<=3&&[x.gaTicketFee,x.reservedTicketFee,x.freeTicketFee,x.eventProAnnualThreshold,x.roxselProcessingBps,x.roxselProcessingFixed,x.vatBps,x.printedTicketFee,x.customDesignFee].every(integer)&&x.freeTicketFee===0&&x.eventProAnnualThreshold>0&&x.reservedTicketFee>=x.gaTicketFee&&
+    typeof x.ticketPricesIncludeVat==='boolean'&&x.tax&&['platform','provider','roxselProcessing','services'].every(k=>typeof x.tax[k]==='boolean')&&
+    Array.isArray(x.providers)&&x.providers.length>0&&x.providers.every(q=>typeof q.id==='string'&&typeof q.name==='string'&&integer(q.bps)&&integer(q.fixed))&&
+    Array.isArray(x.services)&&x.services.every(v=>typeof v.id==='string'&&typeof v.name==='string'&&integer(v.pence)&&(v.id!=='subscription'||v.pence===0))&&
+    Number.isSafeInteger(x.estimateTicketsPerOrder)&&x.estimateTicketsPerOrder>0&&x.roxselProcessingBps<=10000&&x.vatBps<=10000;
+}
+async function refresh(){
+  const country=$('country').value,id=++requestId;available=false;
+  $('fee').textContent='—';$('breakdown').textContent='';$('calcNote').textContent='';$('freshness').textContent='Loading country pricing…';$('rateSource').textContent='';$('printRate').textContent='';$('orderNote').textContent='';$('orders').disabled=true;$('orders').placeholder='Waiting for pricing';$('priceBasis').textContent='Waiting for country-specific pricing.';$('autoPlan').textContent='Waiting for country-specific pricing.';
+  for(const k of ['gaPrice','seatPrice','freePrice','designRate','featureGA','featureSeat','featureFree','featureDesignRate','proThreshold'])$(k).textContent='—';
+  $('serviceRows').textContent='';$('provider').replaceChildren();
+  try{
+    if(!location.protocol.startsWith('http'))throw Error('Offline preview');
+    const response=await fetch('/api/public/pricing?country='+country+'&currency='+markets[country],{cache:'no-store'});
+    if(!response.ok)throw Error('Unavailable');const next=await response.json();if(id!==requestId)return;
+    if(!validConfig(next,country))throw Error('Combined-processing pricing configuration missing or invalid');
+    C=next;live=true;available=true;render();
+  }catch{
+    if(id!==requestId)return;live=false;
+    var _fx={GB:['en-GB',2,1,'stripe-uk','Stripe – standard UK',150,20],US:['en-US',2,1.28,'stripe-us','Stripe – standard US',290,30],IE:['en-IE',2,1.17,'stripe-ie','Stripe – standard EEA',150,25],AU:['en-AU',2,1.95,'stripe-au','Stripe – standard AU',175,30],CA:['en-CA',2,1.74,'stripe-ca','Stripe – standard CA',290,30],LK:['en-LK',0,390,'payhere-lk','Local Gateway – LK (est.)',330,0]};
+    var _fi=_fx[country]||_fx.GB;var _r=_fi[2];var _s=function(p){return _fi[1]===0?Math.round((p/100)*_r):Math.round(p*_r);};
+    C=Object.assign(structuredClone(snapshot),{country:country,currency:markets[country]||'GBP',locale:_fi[0],minorUnit:_fi[1],gaTicketFee:_s(snapshot.gaTicketFee),reservedTicketFee:_s(snapshot.reservedTicketFee),freeTicketFee:0,customDesignFee:_s(snapshot.customDesignFee),printedTicketFee:_s(snapshot.printedTicketFee),roxselProcessingFixed:_s(snapshot.roxselProcessingFixed),services:snapshot.services.map(function(sv){return Object.assign({},sv,{pence:_s(sv.pence)});}),providers:[{id:_fi[3],name:_fi[4],bps:_fi[5],fixed:_fi[6]}]});
+    available=true;render();$('freshness').textContent=(country==='GB'?'UK-draft-v5 snapshot synced. ':'Illustrative FX estimate for '+country+' · ')+'No prepaid credits required.';
+  }
+}
+document.addEventListener('input',e=>{if(e.target.matches('input[type=number]'))calc()});
+document.addEventListener('change',e=>{if(e.target.id==='country')refresh();else if(e.target.matches('input,select'))calc()});
+$('refresh').addEventListener('click',refresh);render();if(location.protocol.startsWith('http'))refresh();
+
+</script></html><script id="rx-pricing-v5-embed-boot">(function(){try{if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('rx-pr-embed');}catch(e){}})();</script>
+<style id="rx-pricing-v5-theme-css">
+  html, body { max-width: 100% !important; overflow-x: clip !important; }
+  html.rx-pr-embed nav, html.rx-pr-embed footer { display: none !important; }
+  html.rx-pr-embed body { background: transparent !important; }
+  main, nav, footer { max-width: none !important; width: 100% !important; padding-inline: clamp(16px, 2.2vw, 36px) !important; }
+  /* Light mode support matching Petrol/Ignite/9 Themes */
+  html[data-surface="light"] body { background: transparent !important; color: #142b30 !important; }
+  html[data-surface="light"] .hero { background: transparent !important; }
+  html[data-surface="light"] .card,
+  html[data-surface="light"] .panel { background: #ffffff !important; border-color: #dce4df !important; color: #142b30 !important; }
+  html[data-surface="light"] .featured { border-color: var(--rx-embed-accent, #176b65) !important; background: linear-gradient(145deg, #f3faf7, #ffffff 68%) !important; }
+  html[data-surface="light"] .benefits-panel { background: linear-gradient(110deg, #f3f7f5, #ffffff) !important; border-color: var(--rx-embed-accent, #176b65) !important; }
+  html[data-surface="light"] .charity-panel { background: linear-gradient(110deg, #ffffff, #f3faf7) !important; }
+  html[data-surface="light"] .cta { background: linear-gradient(120deg, #082f35, #12494d) !important; color: #ffffff !important; }
+  html[data-surface="light"] .cta h2, html[data-surface="light"] .cta p { color: #ffffff !important; }
+  html[data-surface="light"] .feature-option { background: #f7f8f4 !important; border-color: #dce4df !important; color: #142b30 !important; }
+  html[data-surface="light"] .feature-table { border-color: #dce4df !important; }
+  html[data-surface="light"] .feature-table .feature-group th { background: #eef4f1 !important; color: var(--rx-embed-accent, #176b65) !important; }
+  html[data-surface="light"] .feature-table th[scope=row] { color: #142b30 !important; }
+  html[data-surface="light"] .feature-table td, html[data-surface="light"] th { border-color: #dce4df !important; }
+  html[data-surface="light"] .feature-table .feature-included, html[data-surface="light"] li { color: #1f363c !important; }
+  html[data-surface="light"] .price small, html[data-surface="light"] p, html[data-surface="light"] .muted, html[data-surface="light"] small, html[data-surface="light"] label, html[data-surface="light"] th { color: #536568 !important; }
+  html[data-surface="light"] input, html[data-surface="light"] select { background: #ffffff !important; color: #142b30 !important; border-color: #c5d2cd !important; }
+  html[data-surface="light"] .auto-plan { background: #f3f7f5 !important; border-color: #b8d3c9 !important; color: var(--rx-embed-accent, #176b65) !important; }
+  html[data-surface="light"] .gateway label { border-color: #c5d2cd !important; background: #ffffff !important; }
+  html[data-surface="light"] .gateway label:has(input:checked) { border-color: var(--rx-embed-accent, #176b65) !important; background: #f0f9f5 !important; }
+  html[data-surface="light"] .outline { color: #142b30 !important; border-color: #9cb4ae !important; background: #ffffff !important; }
+  html[data-surface="light"] .eyebrow, html[data-surface="light"] .result, html[data-surface="light"] .pro-price, html[data-surface="light"] .feature-rate, html[data-surface="light"] .feature-status { color: var(--rx-embed-accent, #176b65) !important; }
+  html[data-surface="light"] button:not(.outline), html[data-surface="light"] .btn:not(.outline) { background: var(--rx-embed-accent, #176b65) !important; color: #ffffff !important; }
+  html[data-surface="light"] .hero h1 span { color: var(--rx-embed-accent, #176b65) !important; }
+  html[data-surface="dark"] .featured { border-color: var(--rx-embed-mint, #ff8250) !important; }
+  html[data-surface="dark"] button:not(.outline), html[data-surface="dark"] .btn:not(.outline) { background: var(--rx-embed-accent, #F05A28) !important; color: #ffffff !important; }
+  html[data-surface="dark"] .hero h1 span, html[data-surface="dark"] .eyebrow, html[data-surface="dark"] .result, html[data-surface="dark"] .pro-price, html[data-surface="dark"] .feature-rate, html[data-surface="dark"] .feature-status, html[data-surface="dark"] .auto-plan { color: var(--rx-embed-mint, #ff8250) !important; }
+</style>

@@ -26,10 +26,11 @@ function gatekeeperHeader(active) {
 
 function superAdminHeader(active) {
   const nav = [
-    ['charity', 'Charity & Policies', './index.html'],
+    ['charity', 'Dashboard & Charity', './index.html'],
     ['journey', 'Journey Review', './journey-review.html'],
-    ['pricing', 'Pricing & Fees', './pricing.html'],
-    ['billing', 'Prepaid & PAYG', './billing.html'],
+    ['pricing', 'Pricing & Rates', './pricing.html'],
+    ['billing', 'Finance & Billing', './billing.html'],
+    ['modules', 'Modules, Barcode & Help', './modules.html'],
     ['metrics', 'Metrics & Costs', './metrics.html'],
     ['audit', 'Audit Logs', './audit.html'],
     ['privacy', 'Privacy & DSAR', './privacy.html'],
@@ -517,7 +518,7 @@ export function buildScannerAdminScreens() {
         <div>
           <span class="badge badge-blue">Platform Staff · Passkey Authenticated (Preview)</span>
           <h1 class="rx-h2" style="margin-top:8px;">Charity Approvals &amp; Global Fee Policies</h1>
-          <p class="rx-muted" style="margin-top:4px;">Approve charity rate exemptions, review organiser readiness, and manage UK-draft-v4 platform pricing.</p>
+          <p class="rx-muted" style="margin-top:4px;">Approve charity rate exemptions, review organiser readiness, and manage UK-draft-v5 flat event pricing.</p>
         </div>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
           <label for="saRolePreview" class="rx-subtle" style="font-weight:700;">Workforce role preview:</label>
@@ -539,7 +540,7 @@ export function buildScannerAdminScreens() {
 
       <div class="grid-4" style="margin-bottom:24px;">
         <div class="card"><div class="rx-muted">Free Ticket Rate</div><div class="rx-h2 tabular" style="margin-top:6px;color:#087448;">£0.00</div><div class="rx-subtle" style="margin-top:4px;">Always free worldwide</div></div>
-        <div class="card"><div class="rx-muted">PAYG GA / Seat Fee</div><div class="rx-h2 tabular" style="margin-top:6px;"><span data-rx-fee-payg>£0.45</span> <span class="rx-subtle">/ <span data-rx-fee-seat>£0.65</span></span></div><div class="rx-subtle" style="margin-top:4px;">Prepaid from <span data-rx-fee-prepaid>£0.20</span></div></div>
+        <div class="card"><div class="rx-muted">Flat GA / Seated Fee</div><div class="rx-h2 tabular" style="margin-top:6px;"><span data-rx-fee-payg>£0.50</span> <span class="rx-subtle">/ <span data-rx-fee-seat>£1.00</span></span></div><div class="rx-subtle" style="margin-top:4px;">Zero prepaid credits required</div></div>
         <div class="card"><div class="rx-muted">Charity Reduction</div><div id="kpiCharityRate" class="rx-h2 tabular" style="margin-top:6px;color:#176b65;">-30%</div><div class="rx-subtle" style="margin-top:4px;">Instant checkout sync</div></div>
         <div class="card-dark"><div style="color:#d6e4e0;font-size:13px;">Active Charities</div><div class="rx-h2 tabular" style="color:#b8f2da;margin-top:6px;">184</div><div style="font-size:12px;color:#d6e4e0;margin-top:4px;">Illustrative sandbox figure</div></div>
       </div>
@@ -724,7 +725,6 @@ export function buildScannerAdminScreens() {
         var rows = [
           ['Save Incomplete Draft', 'None required', []],
           ['Publish Free Event (£0)', 'Org, Contact, Verification, Settings', window.RoxselStore.getMissingForAction('free', em)],
-          ['Buy Prepaid Credits', 'Org Details & Billing Consent', window.RoxselStore.getMissingForAction('credits', em)],
           ['Publish Paid Event', 'All 7 Readiness Steps', window.RoxselStore.getMissingForAction('paid', em)],
           ['Receive Bank Payouts', 'Verification, Gateway & Bank', window.RoxselStore.getMissingForAction('payout', em)]
         ];
@@ -750,7 +750,7 @@ export function buildScannerAdminScreens() {
     `,
   });
 
-  // ADMIN LIVE PRICING & FEE CONFIGURATOR (Added fixedOrderFee + finite >= 0 validation!)
+  // ADMIN LIVE PRICING & FEE CONFIGURATOR (28 Dec UK-draft-v5-combined-processing: Flat Event-Type Pricing!)
   out['03_super_admin/pricing.html'] = renderHtmlDocument({
     title: 'Roxsel Admin · Pricing & Fees Configurator',
     headExtra: SCANNER_ADMIN_SHARED_HEAD,
@@ -759,9 +759,9 @@ export function buildScannerAdminScreens() {
     <main id="mainContent" tabindex="-1" class="rx-studio-wrap">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:22px;">
         <div>
-          <span class="badge badge-gold">Single Source of Truth · UK-draft-v4</span>
-          <h1 class="rx-h2" style="margin-top:8px;">Global Pricing &amp; Fee Configurator</h1>
-          <p class="rx-muted" style="margin-top:4px;">Save updated rates here to immediately sync Public Home, Pricing Calculator, Checkout, Organiser Settings &amp; Service Agreements.</p>
+          <span class="badge badge-gold">Single Source of Truth · UK-draft-v5 (28 Dec 2026)</span>
+          <h1 class="rx-h2" style="margin-top:8px;">Global Pricing &amp; Flat Fee Configurator</h1>
+          <p class="rx-muted" style="margin-top:4px;">Prepaid credit wallets retired. Save flat GA, Reserved Seat, Custom Design &amp; Combined Processing rates here to sync across Public Calculator, Checkout &amp; Organiser Settings.</p>
         </div>
         <a href="../01_public_web/pricing.html" target="_blank" class="btn btn-sm btn-outline">Preview Public Calculator ↗</a>
       </div>
@@ -769,50 +769,50 @@ export function buildScannerAdminScreens() {
       <div class="grid-2" style="align-items:start;">
         <form class="card" onsubmit="event.preventDefault();saveAdminPricing();" style="display:flex;flex-direction:column;gap:14px;">
           <div class="grid-2">
-            <div class="field"><label for="pcVer">Config Version</label><input id="pcVer" class="input mono" value="UK-draft-v4"></div>
-            <div class="field"><label for="pcFree">Free Event Fee (£)</label><input id="pcFree" type="number" step="0.01" min="0" class="input tabular" value="0.00"></div>
+            <div class="field"><label for="pcVer">Config Version</label><input id="pcVer" class="input mono" value="UK-draft-v5-combined-processing"></div>
+            <div class="field"><label for="pcFree">Free Event Fee (£)</label><input id="pcFree" type="number" step="0.01" min="0" class="input tabular" value="0.00" readonly></div>
           </div>
           <div class="grid-2">
-            <div class="field"><label for="pcGa">PAYG GA Ticket Fee (£)</label><input id="pcGa" type="number" step="0.01" min="0" class="input tabular" value="0.45" oninput="previewAdminPricing()"></div>
-            <div class="field"><label for="pcSeat">PAYG Reserved Seat Fee (£)</label><input id="pcSeat" type="number" step="0.01" min="0" class="input tabular" value="0.65" oninput="previewAdminPricing()"></div>
+            <div class="field"><label for="pcGa">Paid GA Ticket Fee (£)</label><input id="pcGa" type="number" step="0.01" min="0" class="input tabular" value="0.50" oninput="previewAdminPricing()"></div>
+            <div class="field"><label for="pcSeat">Reserved Seat Ticket Fee (£)</label><input id="pcSeat" type="number" step="0.01" min="0" class="input tabular" value="1.00" oninput="previewAdminPricing()"></div>
           </div>
           <div class="grid-2">
-            <div class="field"><label for="pcLowThr">Low-Value Threshold (£)</label><input id="pcLowThr" type="number" step="0.50" min="0" class="input tabular" value="5.00"></div>
-            <div class="field"><label for="pcLowFee">Low-Value Ticket Fee (£)</label><input id="pcLowFee" type="number" step="0.01" min="0" class="input tabular" value="0.20"></div>
+            <div class="field"><label for="pcDesign">Own Ticket Design Fee (£)</label><input id="pcDesign" type="number" step="0.01" min="0" class="input tabular" value="0.10" oninput="previewAdminPricing()"></div>
+            <div class="field"><label for="pcPrinted">Printed / Cash Ticket Fee (£)</label><input id="pcPrinted" type="number" step="0.01" min="0" class="input tabular" value="0.10" oninput="previewAdminPricing()"></div>
           </div>
           <div class="grid-2">
-            <div class="field"><label for="pcPrepaid">Prepaid From Rate (£)</label><input id="pcPrepaid" type="number" step="0.01" min="0" class="input tabular" value="0.20" oninput="previewAdminPricing()"></div>
-            <div class="field"><label for="pcPrinted">Printed / Thermal Fee (£)</label><input id="pcPrinted" type="number" step="0.01" min="0" class="input tabular" value="0.10"></div>
+            <div class="field"><label for="pcProcBps">Roxsel Processing (% in bps)</label><input id="pcProcBps" type="number" min="0" max="1000" class="input tabular" value="200" oninput="previewAdminPricing()"></div>
+            <div class="field"><label for="pcProcFix">Roxsel Processing Fixed (pence/order)</label><input id="pcProcFix" type="number" min="0" max="500" class="input tabular" value="20" oninput="previewAdminPricing()"></div>
           </div>
           <div class="grid-2">
-            <div class="field"><label for="pcOrderFee">Fixed Order Fee (£)</label><input id="pcOrderFee" type="number" step="0.01" min="0" class="input tabular" value="1.50" oninput="previewAdminPricing()"></div>
-            <div class="field"><label for="pcChar">Charity Discount (%)</label><input id="pcChar" type="number" min="0" max="100" class="input tabular" value="30" oninput="previewAdminPricing()"></div>
+            <div class="field"><label for="pcProThr">Event Pro Threshold (tickets/yr)</label><input id="pcProThr" type="number" min="100" step="100" class="input tabular" value="3000" oninput="previewAdminPricing()"></div>
+            <div class="field"><label for="pcChar">Charity Discount (% · up to 100%)</label><input id="pcChar" type="number" min="0" max="100" class="input tabular" value="30" oninput="previewAdminPricing()"></div>
           </div>
           <div class="grid-2">
             <div class="field"><label for="pcDom">Custom Domain Fee (£)</label><input id="pcDom" type="number" step="0.01" min="0" class="input tabular" value="0.00"></div>
             <div class="field"><label for="pcVat">VAT Rate (%)</label><input id="pcVat" type="number" min="0" max="30" class="input tabular" value="20" oninput="previewAdminPricing()"></div>
           </div>
-          <div class="field"><label for="pcBps">Processing Markup (bps)</label><input id="pcBps" type="number" min="0" max="200" class="input tabular" value="20"></div>
           <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line);">
-            <button type="button" class="btn btn-outline" onclick="resetAdminPricing()">Restore UK-draft-v4 Defaults</button>
+            <button type="button" class="btn btn-outline" onclick="resetAdminPricing()">Restore UK-draft-v5 Defaults</button>
             <button type="submit" class="btn btn-mint">Save &amp; Publish Across Site</button>
           </div>
         </form>
 
         <section class="card-dark" style="padding:26px;display:flex;flex-direction:column;gap:14px;">
           <span class="micro" style="color:var(--mint);">LIVE EFFECTIVE SUMMARY</span>
-          <h2 class="rx-h3" style="color:#ffffff;margin:0;">Computed Organiser Fees (ex VAT)</h2>
+          <h2 class="rx-h3" style="color:#ffffff;margin:0;">UK-draft-v5 Flat Event-Type Rates</h2>
           <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;color:#d6e4e0;">
-            <div style="display:flex;justify-content:space-between;"><span>Standard GA PAYG</span><strong id="pvGa" class="tabular" style="color:#ffffff;">£0.45</strong></div>
-            <div style="display:flex;justify-content:space-between;"><span>Standard Reserved Seat PAYG</span><strong id="pvSeat" class="tabular" style="color:#ffffff;">£0.65</strong></div>
-            <div style="display:flex;justify-content:space-between;"><span>Verified Charity GA Net</span><strong id="pvCharGa" class="tabular" style="color:#b8f2da;">£0.32</strong></div>
-            <div style="display:flex;justify-content:space-between;"><span>Verified Charity Seat Net</span><strong id="pvCharSeat" class="tabular" style="color:#b8f2da;">£0.46</strong></div>
-            <div style="display:flex;justify-content:space-between;"><span>Charity GA Inc. VAT</span><strong id="pvCharVat" class="tabular" style="color:#b8f2da;">£0.38</strong></div>
-            <div style="display:flex;justify-content:space-between;"><span>Fixed Order Processing</span><strong id="pvOrderFee" class="tabular" style="color:#ffffff;">£1.50</strong></div>
-            <div style="display:flex;justify-content:space-between;"><span>Prepaid Credit Floor</span><strong id="pvPrepaid" class="tabular" style="color:#ffffff;">£0.20</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>Free Admission</span><strong class="tabular" style="color:#b8f2da;">£0.00</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>General Admission (GA)</span><strong id="pvGa" class="tabular" style="color:#ffffff;">£0.50</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>Reserved Seating</span><strong id="pvSeat" class="tabular" style="color:#ffffff;">£1.00</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>Verified Charity GA Net</span><strong id="pvCharGa" class="tabular" style="color:#b8f2da;">£0.35</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>Verified Charity Seat Net</span><strong id="pvCharSeat" class="tabular" style="color:#b8f2da;">£0.70</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>Own Ticket Design / Printed</span><strong id="pvDesign" class="tabular" style="color:#ffffff;">£0.10 / £0.10</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>Roxsel Combined Processing</span><strong id="pvProc" class="tabular" style="color:#ffffff;">2.00% + £0.20</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>Event Pro Agreement Threshold</span><strong id="pvProThr" class="tabular" style="color:#ffffff;">3,000 / year</strong></div>
           </div>
           <div style="margin-top:8px;padding-top:12px;border-top:1px solid #285b5e;font-size:12px;color:#c1d6ce;">
-            Last effective date: <strong id="pvDate" style="color:#ffffff;">2026-12-07</strong> · Written to immutable Audit Log on save.
+            Last effective date: <strong id="pvDate" style="color:#ffffff;">2026-12-28</strong> · Production requires independent maker/checker approval (C12).
           </div>
         </section>
       </div>
@@ -824,65 +824,64 @@ export function buildScannerAdminScreens() {
       }
       function loadAdminPricing() {
         var pc = window.RoxselStore.getPricingConfig();
-        document.getElementById('pcVer').value = pc.version || 'UK-draft-v4';
+        document.getElementById('pcVer').value = pc.version || 'UK-draft-v5-combined-processing';
         document.getElementById('pcFree').value = Number(pc.freeFee || 0).toFixed(2);
-        document.getElementById('pcGa').value = Number(pc.paygTicketFee || 0.45).toFixed(2);
-        document.getElementById('pcSeat').value = Number(pc.paygSeatFee || 0.65).toFixed(2);
-        document.getElementById('pcLowThr').value = Number(pc.lowValueThreshold || 5).toFixed(2);
-        document.getElementById('pcLowFee').value = Number(pc.lowValueFee || 0.20).toFixed(2);
-        document.getElementById('pcPrepaid').value = Number(pc.prepaidFrom || 0.20).toFixed(2);
-        document.getElementById('pcPrinted').value = Number(pc.printedFee || 0.10).toFixed(2);
-        document.getElementById('pcOrderFee').value = Number(pc.fixedOrderFee != null ? pc.fixedOrderFee : 1.50).toFixed(2);
-        document.getElementById('pcChar').value = Number(pc.charityDiscountPct || 30);
+        document.getElementById('pcGa').value = Number(pc.paygTicketFee != null ? pc.paygTicketFee : 0.50).toFixed(2);
+        document.getElementById('pcSeat').value = Number(pc.paygSeatFee != null ? pc.paygSeatFee : 1.00).toFixed(2);
+        document.getElementById('pcDesign').value = Number(pc.customDesignFee != null ? pc.customDesignFee : 0.10).toFixed(2);
+        document.getElementById('pcPrinted').value = Number(pc.printedFee != null ? pc.printedFee : 0.10).toFixed(2);
+        document.getElementById('pcProcBps').value = Number(pc.roxselProcessingBps != null ? pc.roxselProcessingBps : 200);
+        document.getElementById('pcProcFix').value = Number(pc.roxselProcessingFixed != null ? pc.roxselProcessingFixed : 20);
+        document.getElementById('pcProThr').value = Number(pc.eventProAnnualThreshold || 3000);
+        document.getElementById('pcChar').value = Number(pc.charityDiscountPct != null ? pc.charityDiscountPct : 30);
         document.getElementById('pcDom').value = Number(pc.domainFee || 0).toFixed(2);
         document.getElementById('pcVat').value = Number(pc.vatPct || 20);
-        document.getElementById('pcBps').value = Number(pc.processingMarkupBps || 20);
-        document.getElementById('pvDate').textContent = pc.effectiveDate || '2026-12-07';
+        document.getElementById('pvDate').textContent = pc.effectiveDate || '2026-12-28';
         previewAdminPricing();
       }
       window.previewAdminPricing = function() {
-        var ga = readNum('pcGa', 0.45), seat = readNum('pcSeat', 0.65), disc = Math.min(100, readNum('pcChar', 30)), vat = readNum('pcVat', 20), prepaid = readNum('pcPrepaid', 0.20), ordFee = readNum('pcOrderFee', 1.50);
+        var ga = readNum('pcGa', 0.50), seat = readNum('pcSeat', 1.00), des = readNum('pcDesign', 0.10), prn = readNum('pcPrinted', 0.10);
+        var bps = readNum('pcProcBps', 200), fixP = readNum('pcProcFix', 20), disc = Math.min(100, readNum('pcChar', 30)), thr = readNum('pcProThr', 3000);
         var charGa = ga * (1 - disc / 100), charSeat = seat * (1 - disc / 100);
         document.getElementById('pvGa').textContent = '£' + ga.toFixed(2);
         document.getElementById('pvSeat').textContent = '£' + seat.toFixed(2);
         document.getElementById('pvCharGa').textContent = '£' + charGa.toFixed(2);
         document.getElementById('pvCharSeat').textContent = '£' + charSeat.toFixed(2);
-        document.getElementById('pvCharVat').textContent = '£' + (charGa * (1 + vat / 100)).toFixed(2);
-        document.getElementById('pvOrderFee').textContent = '£' + ordFee.toFixed(2);
-        document.getElementById('pvPrepaid').textContent = '£' + prepaid.toFixed(2);
+        document.getElementById('pvDesign').textContent = '£' + des.toFixed(2) + ' / £' + prn.toFixed(2);
+        document.getElementById('pvProc').textContent = (bps / 100).toFixed(2) + '% + £' + (fixP / 100).toFixed(2);
+        document.getElementById('pvProThr').textContent = Math.round(thr).toLocaleString('en-GB') + ' / year';
       };
       window.saveAdminPricing = function() {
-        var fields = ['pcFree','pcGa','pcSeat','pcLowThr','pcLowFee','pcPrepaid','pcPrinted','pcOrderFee','pcChar','pcDom','pcVat','pcBps'];
+        var fields = ['pcFree','pcGa','pcSeat','pcDesign','pcPrinted','pcProcBps','pcProcFix','pcProThr','pcChar','pcDom','pcVat'];
         for (var i = 0; i < fields.length; i++) {
           var v = parseFloat(document.getElementById(fields[i]).value);
           if (!isFinite(v) || v < 0) { window.rxToast('All pricing fields must be valid non-negative numbers.', 'danger'); return; }
         }
         var saved = window.RoxselStore.savePricingConfig({
-          version: document.getElementById('pcVer').value.trim() || 'UK-draft-v4',
-          freeFee: readNum('pcFree', 0),
-          paygTicketFee: readNum('pcGa', 0.45),
-          paygSeatFee: readNum('pcSeat', 0.65),
-          lowValueThreshold: readNum('pcLowThr', 5),
-          lowValueFee: readNum('pcLowFee', 0.20),
-          prepaidFrom: readNum('pcPrepaid', 0.20),
+          version: document.getElementById('pcVer').value.trim() || 'UK-draft-v5-combined-processing',
+          freeFee: 0,
+          paygTicketFee: readNum('pcGa', 0.50),
+          paygSeatFee: readNum('pcSeat', 1.00),
+          customDesignFee: readNum('pcDesign', 0.10),
           printedFee: readNum('pcPrinted', 0.10),
-          fixedOrderFee: readNum('pcOrderFee', 1.50),
+          roxselProcessingBps: Math.round(readNum('pcProcBps', 200)),
+          roxselProcessingFixed: Math.round(readNum('pcProcFix', 20)),
+          eventProAnnualThreshold: Math.max(100, Math.round(readNum('pcProThr', 3000))),
           charityDiscountPct: Math.min(100, readNum('pcChar', 30)),
           domainFee: readNum('pcDom', 0),
-          vatPct: readNum('pcVat', 20),
-          processingMarkupBps: readNum('pcBps', 20)
+          vatPct: readNum('pcVat', 20)
         });
         document.getElementById('pvDate').textContent = saved.effectiveDate;
-        window.rxToast('Pricing configuration published globally!', 'success');
+        window.rxToast('UK-draft-v5 Pricing configuration published globally!', 'success');
       };
       window.resetAdminPricing = function() {
         window.RoxselStore.savePricingConfig({
-          version: 'UK-draft-v4', freeFee: 0, paygTicketFee: 0.45, paygSeatFee: 0.65,
-          lowValueThreshold: 5, lowValueFee: 0.20, prepaidFrom: 0.20, printedFee: 0.10,
-          fixedOrderFee: 1.50, charityDiscountPct: 30, domainFee: 0, vatPct: 20, processingMarkupBps: 20
+          version: 'UK-draft-v5-combined-processing', freeFee: 0, paygTicketFee: 0.50, paygSeatFee: 1.00,
+          customDesignFee: 0.10, printedFee: 0.10, roxselProcessingBps: 200, roxselProcessingFixed: 20,
+          eventProAnnualThreshold: 3000, charityDiscountPct: 30, domainFee: 0, vatPct: 20
         }, 'Roxsel Admin (Reset)');
         loadAdminPricing();
-        window.rxToast('Restored canonical UK-draft-v4 defaults.', 'info');
+        window.rxToast('Restored canonical UK-draft-v5 (28 Dec) defaults.', 'info');
       };
       loadAdminPricing();
     `,
@@ -1069,29 +1068,243 @@ export function buildScannerAdminScreens() {
     </main>`,
   });
 
-  // ADMIN PREPAID & PAYG BILLING
+  // ADMIN FINANCE, PAYG SETTLEMENT & BACS RECONCILIATION (Admin v1.4 + 28 Dec Prepaid Retirement)
   out['03_super_admin/billing.html'] = renderHtmlDocument({
-    title: 'Roxsel Admin · Prepaid & PAYG Billing',
+    title: 'Roxsel Admin · Finance & Billing',
     headExtra: SCANNER_ADMIN_SHARED_HEAD,
     bodyHtml: `
     ${superAdminHeader('billing')}
-    <main id="mainContent" tabindex="-1" class="rx-container">
+    <main id="mainContent" tabindex="-1" class="rx-studio-wrap">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:20px;">
         <div>
-          <span class="badge badge-gold">Roxsel Admin Finance · Prepaid Credits &amp; PAYG</span>
-          <h1 class="rx-h2" style="margin-top:8px;">Organiser Prepaid Credits, PAYG &amp; Refund Approvals</h1>
-          <p class="rx-muted">Inspect organiser credit balances, 7-day coverage warnings, daily PAYG invoices, and approve or reject unused credit refunds.</p>
+          <span class="badge badge-green">Roxsel Admin v1.4 Finance · UK-draft-v5 Settlement</span>
+          <h1 class="rx-h2" style="margin-top:8px;">Finance, Payouts &amp; Order Reconciliation</h1>
+          <p class="rx-muted">Per 28 Dec simplification, prepaid credit lot purchases are retired. Review flat PAYG ticket fees, pending BACS / payment links, and dual-approval Roxsel-managed payouts (C18–C19).</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a href="./pricing.html" class="btn btn-sm btn-outline">Edit Pricing Config</a>
-          <a href="../assets/prepaid-payg-v2.html?role=admin" target="_blank" class="btn btn-sm btn-outline">Open Full Screen ↗</a>
+          <a href="./pricing.html" class="btn btn-sm btn-outline">Edit Flat Rates</a>
+          <a href="./modules.html" class="btn btn-sm btn-dark">Module Grants &amp; Barcodes &rarr;</a>
         </div>
       </div>
 
-      <div class="rx-embed-flush">
-        <iframe data-rx-autoheight="1" src="../assets/prepaid-payg-v2.html?role=admin&amp;embed=1" title="Roxsel Admin Prepaid and PAYG Console" style="width:100%;height:960px;border:0;display:block;"></iframe>
+      <div class="grid-4" style="margin-bottom:22px;">
+        <div class="card"><div class="rx-muted">Active Pricing Mode</div><div class="rx-h3" style="margin-top:6px;">Event-Type Flat PAYG</div><div class="rx-subtle" style="margin-top:4px;">£0 Free · £0.50 GA · £1.00 Seated</div></div>
+        <div class="card"><div class="rx-muted">Reconciled Orders</div><div id="finOrdCnt" class="rx-h2 tabular" style="margin-top:6px;">0</div><div class="rx-subtle" style="margin-top:4px;">Synced with RoxselStore</div></div>
+        <div class="card"><div class="rx-muted">Awaiting Bank / Link</div><div id="finPendCnt" class="rx-h2 tabular" style="margin-top:6px;color:#d97706;">0</div><div class="rx-subtle" style="margin-top:4px;">BACS &amp; Payment Link hold</div></div>
+        <div class="card-dark"><div style="color:#d6e4e0;font-size:13px;">Prepaid Credit Option</div><div class="rx-h3" style="color:#b8f2da;margin-top:6px;">Retired (28 Dec)</div><div style="font-size:12px;color:#d6e4e0;margin-top:4px;">No upfront wallets or credit lots</div></div>
+      </div>
+
+      <div class="card" style="margin-bottom:22px;">
+        <h2 class="rx-h3" style="margin-bottom:12px;">Maker / Checker Payout Authorisations (C18–C19 · Roxsel Managed)</h2>
+        <div class="rx-table-wrap">
+          <table class="rx-table">
+            <thead><tr><th>Payout ID</th><th>Organiser</th><th>Settlement Source</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="finPayoutBody">
+              <tr><td class="mono">PAY-2026-881</td><td><strong>Smoke Arts Charitable Trust</strong></td><td>Roxsel Managed + BACS</td><td class="tabular"><strong>£1,420.00</strong></td><td id="paySt1"><span class="badge badge-gold">Reviewed · Awaiting Checker</span></td><td><button type="button" class="btn btn-sm btn-mint" onclick="authoriseDemoPayout()">Authorise Payout</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="rx-h3" style="margin-bottom:12px;">Cross-Channel Order &amp; BACS Reconciliation</h2>
+        <div class="rx-table-wrap">
+          <table class="rx-table">
+            <thead><tr><th>Order #</th><th>Event &amp; Buyer</th><th>Method</th><th>Total</th><th>Status</th><th>Reconcile</th></tr></thead>
+            <tbody id="finOrdersBody"></tbody>
+          </table>
+        </div>
       </div>
     </main>`,
+    scriptExtra: `
+      function renderAdminFinance() {
+        if (!window.RoxselStore) return;
+        var orders = window.RoxselStore.getOrders() || [];
+        var pend = orders.filter(function(o){ return /awaiting/i.test(String(o.status || '')); });
+        document.getElementById('finOrdCnt').textContent = String(orders.length);
+        document.getElementById('finPendCnt').textContent = String(pend.length);
+        document.getElementById('finOrdersBody').innerHTML = orders.map(function(o) {
+          var isPend = /awaiting/i.test(String(o.status || ''));
+          return '<tr><td class="mono">#' + window.rxEsc(o.id) + '</td>'
+            + '<td><strong>' + window.rxEsc(o.eventName) + '</strong><div class="rx-subtle">' + window.rxEsc(o.buyer) + ' (' + window.rxEsc(o.email) + ')</div></td>'
+            + '<td>' + window.rxEsc(o.paymentMethod) + '</td>'
+            + '<td class="tabular"><strong>' + window.rxEsc(o.totalText) + '</strong></td>'
+            + '<td><span class="badge ' + (isPend ? 'badge-gold' : 'badge-green') + '">' + window.rxEsc(o.status) + '</span></td>'
+            + '<td>' + (isPend ? '<button type="button" class="btn btn-sm btn-mint" onclick="adminConfirmBacs(\\'' + window.rxEsc(o.id) + '\\')">Mark Paid</button>' : '<span class="rx-subtle">Settled</span>') + '</td></tr>';
+        }).join('');
+      }
+      window.adminConfirmBacs = function(id) {
+        if (window.RoxselStore) window.RoxselStore.confirmBacsOrder(id, 'Roxsel Finance Admin');
+        renderAdminFinance();
+        window.rxToast('Order #' + id + ' marked settled & logged.', 'success');
+      };
+      window.authoriseDemoPayout = function() {
+        var el = document.getElementById('paySt1');
+        if (el) el.innerHTML = '<span class="badge badge-green">Authorised &amp; Reserved</span>';
+        if (window.RoxselStore && window.RoxselStore.logActivity) window.RoxselStore.logActivity('Roxsel Finance Approver', 'Independent checker authorised payout PAY-2026-881 (£1,420.00)', 'Approved');
+        window.rxToast('Payout PAY-2026-881 authorised with maker/checker separation.', 'success');
+      };
+      renderAdminFinance();
+    `,
+  });
+
+  // ADMIN V1.4 CONSOLIDATION: MODULES, BARCODE POLICY, PROMO RECIPES, DOCUMENTS & ROXSEL HELP
+  out['03_super_admin/modules.html'] = renderHtmlDocument({
+    title: 'Roxsel Admin · Modules, Barcodes & Operations',
+    headExtra: SCANNER_ADMIN_SHARED_HEAD,
+    bodyHtml: `
+    ${superAdminHeader('modules')}
+    <main id="mainContent" tabindex="-1" class="rx-studio-wrap">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:20px;">
+        <div>
+          <span class="badge badge-blue">Roxsel Admin v1.4 · Platform Governance &amp; Controls</span>
+          <h1 class="rx-h2" style="margin-top:8px;">Modules, Barcode Policy, Templates &amp; Roxsel Help</h1>
+          <p class="rx-muted">Global/grant switches (C20–C24), Country/Org Barcode &amp; QR policy (C30), Admin Offer Recipes (C25), Document Library (C27–C29), and Scoped Help (C31–C33).</p>
+        </div>
+      </div>
+
+      <div class="rx-tabs" style="margin-bottom:20px;flex-wrap:wrap;">
+        <button type="button" class="rx-tab is-active" onclick="showModTab('mod', this)">1. Modules &amp; Grants</button>
+        <button type="button" class="rx-tab" onclick="showModTab('bar', this)">2. Barcode &amp; QR Standard</button>
+        <button type="button" class="rx-tab" onclick="showModTab('lib', this)">3. Promo Recipes &amp; Document Library</button>
+        <button type="button" class="rx-tab" onclick="showModTab('hlp', this)">4. Scoped Support &amp; Roxsel Help</button>
+      </div>
+
+      <section id="mod_mod" class="mod-pane card" style="display:flex;flex-direction:column;gap:16px;">
+        <h2 class="rx-h3" style="margin:0;">Optional Module Controls (Priority Access · Resale · My Support)</h2>
+        <p class="rx-muted" style="margin:0;">Core Wallet, Receipts &amp; Independent Help remain always active (C20). Changes require a mandatory 3–180 char audit reason.</p>
+        <div class="grid-3">
+          <div class="card" style="background:var(--paper);">
+            <strong>Priority Access &amp; Waitlist</strong>
+            <div class="rx-subtle" style="margin:4px 0 10px;">Quota: 5,000 entries/org</div>
+            <label style="display:flex;gap:8px;align-items:center;font-size:13px;"><input id="mGlobPa" type="checkbox"> Global Availability</label>
+            <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:6px;"><input id="mGrantPa" type="checkbox" checked> Grant to Smoke Arts</label>
+          </div>
+          <div class="card" style="background:var(--paper);">
+            <strong>Fan-to-Fan Resale Portal</strong>
+            <div class="rx-subtle" style="margin:4px 0 10px;">Guest browse · Auth purchase</div>
+            <label style="display:flex;gap:8px;align-items:center;font-size:13px;"><input id="mGlobRsl" type="checkbox" checked> Global Availability</label>
+            <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:6px;"><input id="mGrantRsl" type="checkbox" checked> Grant to Smoke Arts</label>
+          </div>
+          <div class="card" style="background:var(--paper);">
+            <strong>Organiser Support Module</strong>
+            <div class="rx-subtle" style="margin:4px 0 10px;">Shared support inbox &amp; SLAs</div>
+            <label style="display:flex;gap:8px;align-items:center;font-size:13px;"><input id="mGlobSup" type="checkbox" checked> Global Availability</label>
+            <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:6px;"><input id="mGrantSup" type="checkbox" checked> Grant to Smoke Arts</label>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;">
+          <div class="field" style="flex:1;min-width:240px;"><label for="modReason">Mandatory Audit Reason (3–180 chars) *</label><input id="modReason" class="input" maxlength="180" value="Reviewed UK commercial policy & granted Priority Access to Smoke Arts"></div>
+          <button type="button" class="btn btn-mint" onclick="saveModuleControls()">Apply Module Update</button>
+        </div>
+      </section>
+
+      <section id="mod_bar" class="mod-pane card" style="display:none;flex-direction:column;gap:16px;">
+        <h2 class="rx-h3" style="margin:0;">Platform Barcode &amp; QR Code Standard (C30 · Dec 25 Governance)</h2>
+        <p class="rx-muted" style="margin:0;">Roxsel Super Admin defines country barcode defaults &amp; QR model. Organisers see this read-only/locked inside Box Office Settings.</p>
+        <div class="grid-3">
+          <div class="field"><label for="bcUk">United Kingdom (GB) Default</label><select id="bcUk" class="select"><option value="ean13">EAN-13 (Prefix 04 · 13 digits)</option><option value="upca">UPC-A (12 digits)</option></select></div>
+          <div class="field"><label for="bcUs">United States (US) Default</label><select id="bcUs" class="select"><option value="upca">UPC-A (US Approved · 12 digits)</option><option value="ean13">EAN-13 (Prefix 04)</option></select></div>
+          <div class="field"><label for="bcQr">QR Code Model</label><select id="bcQr" class="select"><option value="2">QR Model 2 (Current Default)</option><option value="1">QR Model 1 (Legacy)</option></select></div>
+        </div>
+        <div class="rx-inline-row" style="padding:14px;border-radius:8px;background:var(--paper);border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div class="field" style="flex:1;min-width:240px;">
+            <label for="bcOrgOvr">Per-Organiser Exception (ops@smokearts.org)</label>
+            <select id="bcOrgOvr" class="select"><option value="">Inherit country default (Recommended)</option><option value="ean13">Force EAN-13</option><option value="upca">Force UPC-A</option></select>
+          </div>
+          <button type="button" class="btn btn-dark" onclick="saveBarcodePolicy()">Publish Barcode &amp; QR Policy</button>
+        </div>
+      </section>
+
+      <section id="mod_lib" class="mod-pane card" style="display:none;flex-direction:column;gap:18px;">
+        <div>
+          <h2 class="rx-h3" style="margin:0 0 8px;">Curated Promotion Templates (C25–C26)</h2>
+          <p class="rx-muted" style="margin:0 0 12px;">Organisers choose approved templates safely inside Studio → Promote without custom scripting.</p>
+          <div class="rx-table-wrap"><table class="rx-table"><thead><tr><th>ID</th><th>Template Name</th><th>Type</th><th>Bounds</th><th>Scope</th><th>Status</th></tr></thead><tbody id="modPromoRows"></tbody></table></div>
+        </div>
+        <div>
+          <h2 class="rx-h3" style="margin:0 0 8px;">Central Document &amp; Agreement Library (C27–C29)</h2>
+          <p class="rx-muted" style="margin:0 0 12px;">Centralised Terms, Privacy Notice, and Service Agreements passed down cleanly to Organisers.</p>
+          <div class="rx-table-wrap"><table class="rx-table"><thead><tr><th>Purpose</th><th>Version</th><th>Updated</th><th>Mandatory</th><th>Summary</th></tr></thead><tbody id="modDocRows"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="mod_hlp" class="mod-pane card" style="display:none;flex-direction:column;gap:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <h2 class="rx-h3" style="margin:0;">Roxsel Help Cases &amp; Scoped Read-Only Assistance (C31–C33)</h2>
+            <p class="rx-muted" style="margin:4px 0 0;">Read-only support grants are explicitly consent-gated and capped at 1–120 minutes.</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline" onclick="grantScopedSupport()">Grant 30m Scoped Session</button>
+        </div>
+        <div class="rx-table-wrap"><table class="rx-table"><thead><tr><th>Case #</th><th>User / Organiser</th><th>Topic</th><th>Summary</th><th>Status</th></tr></thead><tbody id="modHelpRows"></tbody></table></div>
+      </section>
+    </main>`,
+    scriptExtra: `
+      window.showModTab = function(id, btn) {
+        document.querySelectorAll('.rx-tab').forEach(function(b){ b.classList.remove('is-active'); });
+        if (btn) btn.classList.add('is-active');
+        document.querySelectorAll('.mod-pane').forEach(function(p){ p.style.display = 'none'; });
+        var el = document.getElementById('mod_' + id);
+        if (el) el.style.display = 'flex';
+      };
+      function loadModulesScreen() {
+        if (!window.RoxselStore) return;
+        var mc = window.RoxselStore.getModuleControls();
+        document.getElementById('mGlobPa').checked = !!mc.global.priorityAccess;
+        document.getElementById('mGlobRsl').checked = !!mc.global.resale;
+        document.getElementById('mGlobSup').checked = !!mc.global.support;
+        var gr = (mc.orgGrants && mc.orgGrants['ops@smokearts.org']) || {};
+        document.getElementById('mGrantPa').checked = !!gr.priorityAccess;
+        document.getElementById('mGrantRsl').checked = !!gr.resale;
+        document.getElementById('mGrantSup').checked = !!gr.support;
+
+        var bp = window.RoxselStore.getBarcodePolicy('ops@smokearts.org');
+        document.getElementById('bcUk').value = (bp.allCountryDefaults && bp.allCountryDefaults.GB) || 'ean13';
+        document.getElementById('bcUs').value = (bp.allCountryDefaults && bp.allCountryDefaults.US) || 'upca';
+        document.getElementById('bcQr').value = String(bp.qrModel || 2);
+        document.getElementById('bcOrgOvr').value = bp.orgOverride || '';
+
+        document.getElementById('modPromoRows').innerHTML = (window.RoxselStore.getPromoTemplates() || []).map(function(t){
+          return '<tr><td class="mono">' + window.rxEsc(t.id) + '</td><td><strong>' + window.rxEsc(t.name) + '</strong></td><td>' + window.rxEsc(t.type.toUpperCase()) + '</td><td class="tabular">' + t.minVal + '–' + t.maxVal + '</td><td>' + window.rxEsc(t.scope) + '</td><td><span class="badge badge-green">Approved</span></td></tr>';
+        }).join('');
+        document.getElementById('modDocRows').innerHTML = (window.RoxselStore.getGlobalDocuments() || []).map(function(d){
+          return '<tr><td><strong>' + window.rxEsc(d.purpose) + '</strong></td><td class="mono">' + window.rxEsc(d.version) + '</td><td class="tabular">' + window.rxEsc(d.updated) + '</td><td><span class="badge ' + (d.mandatory ? 'badge-blue' : 'badge-slate') + '">' + (d.mandatory ? 'Mandatory' : 'Optional') + '</span></td><td class="rx-subtle">' + window.rxEsc(d.summary) + '</td></tr>';
+        }).join('');
+        document.getElementById('modHelpRows').innerHTML = (window.RoxselStore.getHelpCases() || []).map(function(c){
+          return '<tr><td class="mono">' + window.rxEsc(c.id) + '</td><td>' + window.rxEsc(c.actor) + '</td><td><strong>' + window.rxEsc(c.topic) + '</strong></td><td class="rx-subtle">' + window.rxEsc(c.summary) + '</td><td><span class="badge ' + (c.status === 'Open' ? 'badge-gold' : 'badge-blue') + '">' + window.rxEsc(c.status) + '</span></td></tr>';
+        }).join('');
+      }
+      window.saveModuleControls = function() {
+        var r = document.getElementById('modReason').value;
+        var res = window.RoxselStore.updateModuleControls({
+          global: {
+            priorityAccess: document.getElementById('mGlobPa').checked,
+            resale: document.getElementById('mGlobRsl').checked,
+            support: document.getElementById('mGlobSup').checked
+          },
+          orgEmail: 'ops@smokearts.org',
+          grants: {
+            priorityAccess: document.getElementById('mGrantPa').checked,
+            resale: document.getElementById('mGrantRsl').checked,
+            support: document.getElementById('mGrantSup').checked
+          }
+        }, r, 'Roxsel Super Admin');
+        if (!res.ok) { window.rxToast(res.error, 'danger'); return; }
+        window.rxToast('Module grants updated & logged cleanly.', 'success');
+      };
+      window.saveBarcodePolicy = function() {
+        window.RoxselStore.setBarcodePolicy({ country: 'GB', format: document.getElementById('bcUk').value, qrModel: Number(document.getElementById('bcQr').value) }, 'Roxsel Super Admin');
+        window.RoxselStore.setBarcodePolicy({ country: 'US', format: document.getElementById('bcUs').value }, 'Roxsel Super Admin');
+        window.RoxselStore.setBarcodePolicy({ orgEmail: 'ops@smokearts.org', orgOverride: document.getElementById('bcOrgOvr').value }, 'Roxsel Super Admin');
+        window.rxToast('Barcode & QR policy published across Box Office Settings.', 'success');
+      };
+      window.grantScopedSupport = function() {
+        window.RoxselStore.logActivity('Roxsel Support Approver', 'Approved 30-min read-only scoped support session for HLP-902 (explicit org consent)', 'Active');
+        window.rxToast('30-min read-only scoped support grant recorded in Audit Logs.', 'success');
+      };
+      loadModulesScreen();
+    `,
   });
 
   return out;

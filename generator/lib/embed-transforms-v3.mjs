@@ -502,28 +502,67 @@ function britishClean(html) {
 }
 
 export function transformPricingV4Html(rawHtml) {
-  let out = basePricingV4(rawHtml);
-  out = britishClean(out);
+  let out = britishClean(rawHtml);
+
+  // Sync live rates from parent RoxselStore (UK-draft-v5-combined-processing)
+  const parentSyncSnippet = `try{var _ps=window.parent&&window.parent!==window&&window.parent.RoxselStore;var _sc=_ps&&_ps.getPricingConfig&&_ps.getPricingConfig();if(_sc){if(typeof _sc.freeFee==='number')C.freeTicketFee=Math.round(_sc.freeFee*100);if(typeof _sc.paygTicketFee==='number')C.gaTicketFee=Math.round(_sc.paygTicketFee*100);if(typeof _sc.paygSeatFee==='number')C.reservedTicketFee=Math.round(_sc.paygSeatFee*100);if(typeof _sc.customDesignFee==='number')C.customDesignFee=Math.round(_sc.customDesignFee*100);if(typeof _sc.printedFee==='number')C.printedTicketFee=Math.round(_sc.printedFee*100);if(typeof _sc.eventProAnnualThreshold==='number'&&_sc.eventProAnnualThreshold>0)C.eventProAnnualThreshold=Math.round(_sc.eventProAnnualThreshold);if(typeof _sc.roxselProcessingBps==='number')C.roxselProcessingBps=Math.round(_sc.roxselProcessingBps);if(typeof _sc.roxselProcessingFixed==='number')C.roxselProcessingFixed=Math.round(_sc.roxselProcessingFixed);if(typeof _sc.vatPct==='number')C.vatBps=Math.round(_sc.vatPct*100);if(typeof _sc.domainFee==='number'&&Array.isArray(C.services))C.services.forEach(function(sv){if(sv.id==='domain')sv.pence=Math.round(_sc.domainFee*100);});}}catch(e){}`;
   out = out.replace(
-    "if (typeof sc.prepaidFrom === 'number' && Array.isArray(base.tiers) && base.tiers.length) {\n        base.tiers[base.tiers.length - 1][2] = Math.round(sc.prepaidFrom * 100);\n      }",
-    "if (typeof sc.lowValueFee === 'number') base.lowFee = Math.round(sc.lowValueFee * 100);\n"
-    + "      if (typeof sc.lowValueThreshold === 'number') base.lowPriceThreshold = Math.round(sc.lowValueThreshold * 100);\n"
-    + "      if (typeof sc.processingMarkupBps === 'number') base.markupBps = Math.round(sc.processingMarkupBps);\n"
-    + "      if (typeof sc.domainFee === 'number' && Array.isArray(base.services)) {\n"
-    + "        base.services.forEach(function(sv){ if (sv.id === 'domain') sv.pence = Math.round(sc.domainFee * 100); });\n"
-    + "      }\n"
-    + "      if (typeof sc.prepaidFrom === 'number' && Array.isArray(base.tiers) && base.tiers.length) {\n"
-    + "        base.tiers[base.tiers.length - 1][2] = Math.round(sc.prepaidFrom * 100);\n"
-    + "      }"
+    "const snapshot=structuredClone(C), markets={GB:'GBP',US:'USD',IE:'EUR',AU:'AUD',CA:'CAD',LK:'LKR'};",
+    parentSyncSnippet + "\nconst snapshot=structuredClone(C), markets={GB:'GBP',US:'USD',IE:'EUR',AU:'AUD',CA:'CAD',LK:'LKR'};"
   );
-  out = out.replace(/href="https:\/\/roxsel\.com\/">Enquire about eligibility/g, 'href="../01_public_web/contact.html" target="_top">Enquire about eligibility');
-  out = out.replace(/href="https:\/\/roxsel\.com\/">Talk to our team/g, 'href="../01_public_web/contact.html" target="_top">Talk to our team');
-  out = out.replace(
-    /\*Design prototype: rates and feature availability are subject to commercial approval and implementation\./g,
-    '*Illustrative UK-draft-v4 rates editable in Roxsel Admin → Pricing & Fees; subject to commercial approval.'
-  );
-  const fullWidthPricingCss = `<style id="rx-pricing-fullwidth">main,nav,footer{max-width:none!important;width:100%!important;padding-inline:clamp(16px,2.2vw,36px)!important;}</style>`;
-  out = out.includes('</head>') ? out.replace('</head>', fullWidthPricingCss + '</head>') : out + fullWidthPricingCss;
+
+  // Offline multi-country pricing fallback for static hosting preview
+  const offlineCatchOrig = `if(country==='GB'){C=structuredClone(snapshot);available=true;render();$('freshness').textContent+=' Live refresh unavailable; estimate only.';}
+    else{$('freshness').textContent='Country pricing not configured or unavailable. No UK rates substituted.';$('fee').textContent='Unavailable';$('autoPlan').textContent='Country-specific pricing unavailable.';$('priceBasis').textContent='Country-specific pricing unavailable.';}`;
+  const offlineCatchRepl = `var _fx={GB:['en-GB',2,1,'stripe-uk','Stripe – standard UK',150,20],US:['en-US',2,1.28,'stripe-us','Stripe – standard US',290,30],IE:['en-IE',2,1.17,'stripe-ie','Stripe – standard EEA',150,25],AU:['en-AU',2,1.95,'stripe-au','Stripe – standard AU',175,30],CA:['en-CA',2,1.74,'stripe-ca','Stripe – standard CA',290,30],LK:['en-LK',0,390,'payhere-lk','Local Gateway – LK (est.)',330,0]};
+    var _fi=_fx[country]||_fx.GB;var _r=_fi[2];var _s=function(p){return _fi[1]===0?Math.round((p/100)*_r):Math.round(p*_r);};
+    C=Object.assign(structuredClone(snapshot),{country:country,currency:markets[country]||'GBP',locale:_fi[0],minorUnit:_fi[1],gaTicketFee:_s(snapshot.gaTicketFee),reservedTicketFee:_s(snapshot.reservedTicketFee),freeTicketFee:0,customDesignFee:_s(snapshot.customDesignFee),printedTicketFee:_s(snapshot.printedTicketFee),roxselProcessingFixed:_s(snapshot.roxselProcessingFixed),services:snapshot.services.map(function(sv){return Object.assign({},sv,{pence:_s(sv.pence)});}),providers:[{id:_fi[3],name:_fi[4],bps:_fi[5],fixed:_fi[6]}]});
+    available=true;render();$('freshness').textContent=(country==='GB'?'UK-draft-v5 snapshot synced. ':'Illustrative FX estimate for '+country+' · ')+'No prepaid credits required.';`;
+  out = out.replace(offlineCatchOrig, offlineCatchRepl);
+
+  // Rewrite external roxsel.com links to internal preview destinations
+  out = out.replace(/href="https:\/\/roxsel\.com\/">Enquire about eligibility/g, 'href="../01_public_web/contact.html?topic=charity" target="_top">Enquire about eligibility');
+  out = out.replace(/href="https:\/\/roxsel\.com\/">Create a free event/g, 'href="../01_public_web/onboarding.html" target="_top">Create a free event');
+  out = out.replace(/href="https:\/\/roxsel\.com\/">Create your organiser account/g, 'href="../01_public_web/onboarding.html" target="_top">Create your organiser account');
+  out = out.replace(/href="https:\/\/roxsel\.com\/">Get started/g, 'href="../01_public_web/onboarding.html" target="_top">Get started');
+
+  // Theme, Light/Dark mode, and embed-strip polish CSS + script
+  const pricingThemeCssAndScript = `<script id="rx-pricing-v5-embed-boot">(function(){try{if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('rx-pr-embed');}catch(e){}})();</script>
+<style id="rx-pricing-v5-theme-css">
+  html, body { max-width: 100% !important; overflow-x: clip !important; }
+  html.rx-pr-embed nav, html.rx-pr-embed footer { display: none !important; }
+  html.rx-pr-embed body { background: transparent !important; }
+  main, nav, footer { max-width: none !important; width: 100% !important; padding-inline: clamp(16px, 2.2vw, 36px) !important; }
+  /* Light mode support matching Petrol/Ignite/9 Themes */
+  html[data-surface="light"] body { background: transparent !important; color: #142b30 !important; }
+  html[data-surface="light"] .hero { background: transparent !important; }
+  html[data-surface="light"] .card,
+  html[data-surface="light"] .panel { background: #ffffff !important; border-color: #dce4df !important; color: #142b30 !important; }
+  html[data-surface="light"] .featured { border-color: var(--rx-embed-accent, #176b65) !important; background: linear-gradient(145deg, #f3faf7, #ffffff 68%) !important; }
+  html[data-surface="light"] .benefits-panel { background: linear-gradient(110deg, #f3f7f5, #ffffff) !important; border-color: var(--rx-embed-accent, #176b65) !important; }
+  html[data-surface="light"] .charity-panel { background: linear-gradient(110deg, #ffffff, #f3faf7) !important; }
+  html[data-surface="light"] .cta { background: linear-gradient(120deg, #082f35, #12494d) !important; color: #ffffff !important; }
+  html[data-surface="light"] .cta h2, html[data-surface="light"] .cta p { color: #ffffff !important; }
+  html[data-surface="light"] .feature-option { background: #f7f8f4 !important; border-color: #dce4df !important; color: #142b30 !important; }
+  html[data-surface="light"] .feature-table { border-color: #dce4df !important; }
+  html[data-surface="light"] .feature-table .feature-group th { background: #eef4f1 !important; color: var(--rx-embed-accent, #176b65) !important; }
+  html[data-surface="light"] .feature-table th[scope=row] { color: #142b30 !important; }
+  html[data-surface="light"] .feature-table td, html[data-surface="light"] th { border-color: #dce4df !important; }
+  html[data-surface="light"] .feature-table .feature-included, html[data-surface="light"] li { color: #1f363c !important; }
+  html[data-surface="light"] .price small, html[data-surface="light"] p, html[data-surface="light"] .muted, html[data-surface="light"] small, html[data-surface="light"] label, html[data-surface="light"] th { color: #536568 !important; }
+  html[data-surface="light"] input, html[data-surface="light"] select { background: #ffffff !important; color: #142b30 !important; border-color: #c5d2cd !important; }
+  html[data-surface="light"] .auto-plan { background: #f3f7f5 !important; border-color: #b8d3c9 !important; color: var(--rx-embed-accent, #176b65) !important; }
+  html[data-surface="light"] .gateway label { border-color: #c5d2cd !important; background: #ffffff !important; }
+  html[data-surface="light"] .gateway label:has(input:checked) { border-color: var(--rx-embed-accent, #176b65) !important; background: #f0f9f5 !important; }
+  html[data-surface="light"] .outline { color: #142b30 !important; border-color: #9cb4ae !important; background: #ffffff !important; }
+  html[data-surface="light"] .eyebrow, html[data-surface="light"] .result, html[data-surface="light"] .pro-price, html[data-surface="light"] .feature-rate, html[data-surface="light"] .feature-status { color: var(--rx-embed-accent, #176b65) !important; }
+  html[data-surface="light"] button:not(.outline), html[data-surface="light"] .btn:not(.outline) { background: var(--rx-embed-accent, #176b65) !important; color: #ffffff !important; }
+  html[data-surface="light"] .hero h1 span { color: var(--rx-embed-accent, #176b65) !important; }
+  html[data-surface="dark"] .featured { border-color: var(--rx-embed-mint, #ff8250) !important; }
+  html[data-surface="dark"] button:not(.outline), html[data-surface="dark"] .btn:not(.outline) { background: var(--rx-embed-accent, #F05A28) !important; color: #ffffff !important; }
+  html[data-surface="dark"] .hero h1 span, html[data-surface="dark"] .eyebrow, html[data-surface="dark"] .result, html[data-surface="dark"] .pro-price, html[data-surface="dark"] .feature-rate, html[data-surface="dark"] .feature-status, html[data-surface="dark"] .auto-plan { color: var(--rx-embed-mint, #ff8250) !important; }
+</style>`;
+  out = out.includes('</head>') ? out.replace('</head>', pricingThemeCssAndScript + '</head>') : out + pricingThemeCssAndScript;
   return out;
 }
 
@@ -1241,5 +1280,8 @@ try{var _ps=window.parent&&window.parent!==window&&window.parent.RoxselStore;if(
 }
 
 export function transformEmbeddedModuleHtml(html) {
-  return britishClean(html);
+  let out = britishClean(html);
+  // Dec 25 meeting: replace Code 128 barcode option inside Event Studio v4 with Standards-aligned EAN-13 (Prefix 04, controlled by Roxsel Super Admin)
+  out = out.replace(/Code 128 barcode/g, 'EAN-13 barcode (Prefix 04 · Super Admin Policy)');
+  return out;
 }
