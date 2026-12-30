@@ -15,7 +15,9 @@
 <style>
   html, body, main, .rx-studio-wrap, .rx-container { max-width: 100%; overflow-x: clip; }
   code { overflow-wrap: anywhere; }
-  .rx-scan-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: start; }
+  .rx-scan-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 22px; align-items: start; }
+  .rx-compact-tbl th, .rx-compact-tbl td { padding: 9px 8px !important; font-size: 12px !important; }
+  .rx-compact-tbl td:last-child { width: 1%; white-space: nowrap; }
   @media (max-width: 960px) { .rx-scan-grid { grid-template-columns: 1fr; } }
   @media (max-width: 1180px) {
     .rx-studio-top-inner { height: auto !important; min-height: 58px; padding: 10px 18px !important; flex-wrap: wrap !important; gap: 10px !important; }
@@ -48,12 +50,12 @@
     <header class="rx-studio-top">
     <div class="rx-studio-top-inner">
       <div class="rx-studio-brand">
-        <a href="./index.html" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;">
-          <span style="background:#ffffff;border-radius:6px;padding:4px 9px;display:inline-flex;align-items:center;"><img src="../assets/roxsel-wordmark.png" alt="Roxsel Tickets" style="height:26px;width:auto;display:block;flex-shrink:0;"></span>
+        <a href="./index.html" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;">
+          <span style="background:#ffffff;border-radius:6px;padding:4px 8px;display:inline-flex;align-items:center;"><img src="../assets/roxsel-wordmark.png" alt="Roxsel Tickets" style="height:22px;width:auto;display:block;flex-shrink:0;"></span>
         </a>
-        <span class="badge" style="background:#e6e3f5;color:#082f35;">Roxsel Admin · App #4</span>
+        <span class="badge" style="background:#e6e3f5;color:#082f35;flex-shrink:0;white-space:nowrap;">Admin</span>
       </div>
-      <nav class="rx-studio-nav" aria-label="Roxsel Admin Navigation"><a href="./index.html" class="">Dashboard & Charity</a><a href="./journey-review.html" class="">Journey Review</a><a href="./pricing.html" class="is-active">Pricing & Rates</a><a href="./billing.html" class="">Finance & Billing</a><a href="./modules.html" class="">Modules, Barcode & Help</a><a href="./metrics.html" class="">Metrics & Costs</a><a href="./audit.html" class="">Audit Logs</a><a href="./privacy.html" class="">Privacy & DSAR</a></nav>
+      <nav class="rx-studio-nav" aria-label="Roxsel Admin Navigation"><a href="./index.html" class="">Dashboard</a><a href="./journey-review.html" class="">Journey</a><a href="./pricing.html" class="is-active">Pricing & Rates</a><a href="./billing.html" class="">Finance</a><a href="./modules.html" class="">Modules & Policy</a><a href="./metrics.html" class="">Metrics</a><a href="./audit.html" class="">Audit</a><a href="./privacy.html" class="">Privacy</a></nav>
       <div class="rx-studio-right">
         <button type="button" data-rx-surface-toggle class="btn btn-sm btn-outline" style="background:transparent;color:#ffffff;border-color:#71918f;" onclick="window.rxToggleSurfaceMode && window.rxToggleSurfaceMode()" aria-label="Toggle Light and Dark mode">🌙 Dark</button>
         <div style="display:inline-flex;align-items:center;gap:8px;">
@@ -389,9 +391,6 @@
         eventProAnnualThreshold: 3000,
         roxselProcessingBps: 200,
         roxselProcessingFixed: 20,
-        lowValueThreshold: 0,
-        lowValueFee: 0,
-        prepaidFrom: 0,
         charityDiscountPct: 30,
         domainFee: 0,
         processingMarkupBps: 0,
@@ -2254,8 +2253,8 @@
       reply = 'Roxsel supports card, Apple/Google Pay, Bank Transfer (BACS), and planned Klarna via Stripe acquiring infrastructure (subject to merchant eligibility & activation).';
     } else if (lower.indexOf('ticket') >= 0 || lower.indexOf('find') >= 0 || lower.indexOf('otp') >= 0) {
       reply = 'Open My Tickets in the header to verify your email with the 6-digit code and manage passes, downloads, or refund requests.';
-    } else if (lower.indexOf('seat') >= 0 || lower.indexOf('3d') >= 0 || lower.indexOf('map') >= 0) {
-      reply = 'Choose exact seats using interactive 2D floorplans and 3D stage perspective with a 15-minute hold timer.';
+    } else if (lower.indexOf('seat') >= 0 || lower.indexOf('map') >= 0) {
+      reply = 'Choose exact seats using interactive 2D floorplans with a 15-minute hold timer.';
     } else if (lower.indexOf('journey') >= 0 || lower.indexOf('ready') >= 0 || lower.indexOf('organis') >= 0) {
       reply = 'Inside Organiser Studio, open Organiser Journey to track the 7 setup steps, activity readiness for free vs paid publishing, and exportable audit history.';
     }
@@ -2368,7 +2367,7 @@
     document.querySelectorAll('[data-rx-concept-opt]').forEach(function(btn) { btn.classList.toggle('is-selected', btn.getAttribute('data-rx-concept-opt') === curConcept); });
     var concepts = [
       { eyebrow: 'LIVE EVENTS · RESERVED SEATING', html: 'Make every<br/>moment <em>count.</em>', sub: 'Launch a branded box office in minutes. Free events pay £0 in Roxsel fees, registered charities save 30%, and buyers get local timezone clarity.' },
-      { eyebrow: 'THIS WEEK & NEXT · CURATED LIVE', html: 'Fill every seat,<br/><em>effortlessly.</em>', sub: 'Interactive 2D/3D floorplans, instant QR & EAN-13 passes, and zero platform fees for community & free admission events.' },
+      { eyebrow: 'THIS WEEK & NEXT · CURATED LIVE', html: 'Fill every seat,<br/><em>effortlessly.</em>', sub: 'Interactive 2D floorplans, instant QR & EAN-13 passes, and zero platform fees for community & free admission events.' },
       { eyebrow: 'GLOBAL BOX OFFICES · GBP · EUR · LKR · INR', html: 'Your box office,<br/><em>your rules.</em>', sub: 'Accept cards, Klarna via Stripe or bank transfers, customise your storefront domain, and welcome guests with reliable door check-in.' }
     ];
     var c = concepts[Number(curConcept) || 0] || concepts[0];

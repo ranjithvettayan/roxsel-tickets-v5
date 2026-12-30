@@ -26,23 +26,23 @@ function gatekeeperHeader(active) {
 
 function superAdminHeader(active) {
   const nav = [
-    ['charity', 'Dashboard & Charity', './index.html'],
-    ['journey', 'Journey Review', './journey-review.html'],
+    ['charity', 'Dashboard', './index.html'],
+    ['journey', 'Journey', './journey-review.html'],
     ['pricing', 'Pricing & Rates', './pricing.html'],
-    ['billing', 'Finance & Billing', './billing.html'],
-    ['modules', 'Modules, Barcode & Help', './modules.html'],
-    ['metrics', 'Metrics & Costs', './metrics.html'],
-    ['audit', 'Audit Logs', './audit.html'],
-    ['privacy', 'Privacy & DSAR', './privacy.html'],
+    ['billing', 'Finance', './billing.html'],
+    ['modules', 'Modules & Policy', './modules.html'],
+    ['metrics', 'Metrics', './metrics.html'],
+    ['audit', 'Audit', './audit.html'],
+    ['privacy', 'Privacy', './privacy.html'],
   ].map(([k, label, href]) => `<a href="${href}" class="${active === k ? 'is-active' : ''}">${label}</a>`).join('');
 
   return `<header class="rx-studio-top">
     <div class="rx-studio-top-inner">
       <div class="rx-studio-brand">
-        <a href="./index.html" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;">
-          <span style="background:#ffffff;border-radius:6px;padding:4px 9px;display:inline-flex;align-items:center;">${roxselWordmarkImg(true, 26)}</span>
+        <a href="./index.html" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;">
+          <span style="background:#ffffff;border-radius:6px;padding:4px 8px;display:inline-flex;align-items:center;">${roxselWordmarkImg(true, 22)}</span>
         </a>
-        <span class="badge" style="background:#e6e3f5;color:#082f35;">Roxsel Admin · App #4</span>
+        <span class="badge" style="background:#e6e3f5;color:#082f35;flex-shrink:0;white-space:nowrap;">Admin</span>
       </div>
       <nav class="rx-studio-nav" aria-label="Roxsel Admin Navigation">${nav}</nav>
       <div class="rx-studio-right">
@@ -56,7 +56,9 @@ function superAdminHeader(active) {
 const SCANNER_ADMIN_SHARED_HEAD = `<style>
   html, body, main, .rx-studio-wrap, .rx-container { max-width: 100%; overflow-x: clip; }
   code { overflow-wrap: anywhere; }
-  .rx-scan-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: start; }
+  .rx-scan-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 22px; align-items: start; }
+  .rx-compact-tbl th, .rx-compact-tbl td { padding: 9px 8px !important; font-size: 12px !important; }
+  .rx-compact-tbl td:last-child { width: 1%; white-space: nowrap; }
   @media (max-width: 960px) { .rx-scan-grid { grid-template-columns: 1fr; } }
   @media (max-width: 1180px) {
     .rx-studio-top-inner { height: auto !important; min-height: 58px; padding: 10px 18px !important; flex-wrap: wrap !important; gap: 10px !important; }
@@ -224,8 +226,8 @@ export function buildScannerAdminScreens() {
               <a href="../05_organiser_mobile_app/index.html" class="rx-subtle" style="font-weight:700;color:#176b65;text-decoration:none;">Organiser App ↗</a>
             </div>
             <div class="rx-table-wrap">
-              <table class="rx-table">
-                <thead><tr><th>Ticket # / EAN-13</th><th>Guest &amp; Order</th><th>Status</th><th></th></tr></thead>
+              <table class="rx-table rx-compact-tbl">
+                <thead><tr><th>Ticket # / EAN-13</th><th>Guest &amp; Order</th><th>Status</th><th>Test</th></tr></thead>
                 <tbody id="gateRows"></tbody>
               </table>
             </div>
@@ -267,7 +269,7 @@ export function buildScannerAdminScreens() {
             + '<td class="mono" style="font-size:11.5px;"><strong>#' + window.rxEsc(t.ticketNumber) + '</strong><div class="rx-subtle">' + window.rxEsc(t.barcode) + '</div></td>'
             + '<td><strong>' + window.rxEsc(t.attendee) + '</strong><div class="rx-subtle">Order #' + window.rxEsc(t.orderId) + ' · ' + window.rxEsc(t.label) + '</div></td>'
             + '<td>' + badge + '</td>'
-            + '<td><div style="display:flex;gap:4px;flex-wrap:wrap;"><button type="button" class="btn btn-sm btn-outline" onclick="performScan(\\'' + window.rxEsc(t.barcode) + '\\',false)">EAN</button><button type="button" class="btn btn-sm btn-outline" onclick="performScan(\\'' + window.rxEsc(t.code) + '\\',false)">QR</button></div></td>'
+            + '<td><div style="display:inline-flex;gap:4px;flex-wrap:nowrap;white-space:nowrap;"><button type="button" class="btn btn-sm btn-outline" style="padding:4px 8px;font-size:11px;" onclick="performScan(\\'' + window.rxEsc(t.barcode) + '\\',false)">EAN</button><button type="button" class="btn btn-sm btn-outline" style="padding:4px 8px;font-size:11px;" onclick="performScan(\\'' + window.rxEsc(t.code) + '\\',false)">QR</button></div></td>'
             + '</tr>';
         }).join('');
       }
@@ -1048,7 +1050,7 @@ export function buildScannerAdminScreens() {
         <div class="card"><span class="rx-subtle">Roxsel Intelligence (Future)</span><strong class="rx-h2 tabular" style="display:block;margin:6px 0;">£14.80</strong><span class="badge badge-slate">Est. monthly sample</span></div>
         <div class="card"><span class="rx-subtle">CDN &amp; Bot Protection</span><strong class="rx-h2 tabular" style="display:block;margin:6px 0;">£18.00</strong><span class="badge badge-slate">Est. monthly sample</span></div>
         <div class="card"><span class="rx-subtle">Analytics Traffic (Sample)</span><strong class="rx-h2 tabular" style="display:block;margin:6px 0;">48,920</strong><span class="badge badge-blue">No live GA4 wired</span></div>
-        <div class="card"><span class="rx-subtle">SeatLayer 2D/3D Maps</span><strong class="rx-h2 tabular" style="display:block;margin:6px 0;">£29.00</strong><span class="badge badge-gold">5 venue charts</span></div>
+        <div class="card"><span class="rx-subtle">SeatLayer 2D Floorplans</span><strong class="rx-h2 tabular" style="display:block;margin:6px 0;">£29.00</strong><span class="badge badge-gold">5 venue charts</span></div>
       </div>
 
       <div class="card" style="padding:22px;">

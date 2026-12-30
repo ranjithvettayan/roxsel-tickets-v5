@@ -209,7 +209,7 @@
               <span class="sig-feature-no">02</span>
               <span style="flex:1;">
                 <strong>Run the room</strong>
-                <small>Interactive 2D/3D maps · Companion passes</small>
+                <small>Interactive 2D floorplans · Companion passes</small>
               </span>
               <span style="color:var(--jade);font-weight:700;">↗</span>
             </button>
@@ -331,8 +331,8 @@
               <p class="rx-muted" style="margin:6px 0 0;">Publish free community events in seconds with £0 platform charges.</p>
             </div>
             <div>
-              <strong style="display:block;font-size:14.5px;">2D &amp; 3D SeatLayer floorplans</strong>
-              <p class="rx-muted" style="margin:6px 0 0;">Let guests preview stage perspective and choose exact seats on mobile or desktop.</p>
+              <strong style="display:block;font-size:14.5px;">2D SeatLayer floorplans</strong>
+              <p class="rx-muted" style="margin:6px 0 0;">Let guests view interactive stage layouts and choose exact seats on mobile or desktop.</p>
             </div>
             <div>
               <strong style="display:block;font-size:14.5px;">Automatic local timezones</strong>
@@ -1027,9 +1027,6 @@
         eventProAnnualThreshold: 3000,
         roxselProcessingBps: 200,
         roxselProcessingFixed: 20,
-        lowValueThreshold: 0,
-        lowValueFee: 0,
-        prepaidFrom: 0,
         charityDiscountPct: 30,
         domainFee: 0,
         processingMarkupBps: 0,
@@ -2892,8 +2889,8 @@
       reply = 'Roxsel supports card, Apple/Google Pay, Bank Transfer (BACS), and planned Klarna via Stripe acquiring infrastructure (subject to merchant eligibility & activation).';
     } else if (lower.indexOf('ticket') >= 0 || lower.indexOf('find') >= 0 || lower.indexOf('otp') >= 0) {
       reply = 'Open My Tickets in the header to verify your email with the 6-digit code and manage passes, downloads, or refund requests.';
-    } else if (lower.indexOf('seat') >= 0 || lower.indexOf('3d') >= 0 || lower.indexOf('map') >= 0) {
-      reply = 'Choose exact seats using interactive 2D floorplans and 3D stage perspective with a 15-minute hold timer.';
+    } else if (lower.indexOf('seat') >= 0 || lower.indexOf('map') >= 0) {
+      reply = 'Choose exact seats using interactive 2D floorplans with a 15-minute hold timer.';
     } else if (lower.indexOf('journey') >= 0 || lower.indexOf('ready') >= 0 || lower.indexOf('organis') >= 0) {
       reply = 'Inside Organiser Studio, open Organiser Journey to track the 7 setup steps, activity readiness for free vs paid publishing, and exportable audit history.';
     }
@@ -3006,7 +3003,7 @@
     document.querySelectorAll('[data-rx-concept-opt]').forEach(function(btn) { btn.classList.toggle('is-selected', btn.getAttribute('data-rx-concept-opt') === curConcept); });
     var concepts = [
       { eyebrow: 'LIVE EVENTS · RESERVED SEATING', html: 'Make every<br/>moment <em>count.</em>', sub: 'Launch a branded box office in minutes. Free events pay £0 in Roxsel fees, registered charities save 30%, and buyers get local timezone clarity.' },
-      { eyebrow: 'THIS WEEK & NEXT · CURATED LIVE', html: 'Fill every seat,<br/><em>effortlessly.</em>', sub: 'Interactive 2D/3D floorplans, instant QR & EAN-13 passes, and zero platform fees for community & free admission events.' },
+      { eyebrow: 'THIS WEEK & NEXT · CURATED LIVE', html: 'Fill every seat,<br/><em>effortlessly.</em>', sub: 'Interactive 2D floorplans, instant QR & EAN-13 passes, and zero platform fees for community & free admission events.' },
       { eyebrow: 'GLOBAL BOX OFFICES · GBP · EUR · LKR · INR', html: 'Your box office,<br/><em>your rules.</em>', sub: 'Accept cards, Klarna via Stripe or bank transfers, customise your storefront domain, and welcome guests with reliable door check-in.' }
     ];
     var c = concepts[Number(curConcept) || 0] || concepts[0];
@@ -3138,7 +3135,7 @@
 
         var caps = [
           { k: '01 / SELL', t: 'Sell with confidence', d: 'Create branded box offices, Family 4-Packs and free companion passes with clear itemised fees at checkout.', l: 'Launch a box office ↗', href: './onboarding.html', cap: 'Box office overview · London', l1: 'Tickets issued', v1: '1,248', l2: 'Gross sales', v2: '£24,960', trend: 'Sales pace', bars: [28,43,35,54,49,62,56,80,73,91,83,100] },
-          { k: '02 / OPERATE', t: 'Run the room', d: 'Let buyers explore 2D floorplans and 3D stage perspectives with orphan-seat checks and 15-minute holds.', l: 'Preview 2D/3D Seating ↗', href: './seats.html', cap: 'Royal Albert Hall · Live Chart', l1: 'Seated tiers', v1: '5 Zones', l2: 'Hold timer', v2: '15:00 min', trend: 'Seat demand across rows', bars: [18,32,68,85,94,100,88,64,45,30,22,15] },
+          { k: '02 / OPERATE', t: 'Run the room', d: 'Let buyers explore interactive 2D floorplans with orphan-seat checks and 15-minute holds.', l: 'Preview 2D Seating ↗', href: './seats.html', cap: 'Royal Albert Hall · Live Chart', l1: 'Seated tiers', v1: '5 Zones', l2: 'Hold timer', v2: '15:00 min', trend: 'Seat demand across rows', bars: [18,32,68,85,94,100,88,64,45,30,22,15] },
           { k: '03 / PRICING', t: 'Transparent fees', d: 'Free admissions always pay £0. Paid GA tickets are £' + Number(pc.paygTicketFee).toFixed(2) + ' (seat £' + Number(pc.paygSeatFee).toFixed(2) + ') with an automatic ' + pc.charityDiscountPct + '% charity waiver.', l: 'Open Fee Calculator ↗', href: './pricing.html', cap: 'Charity Rate · Approved (-' + pc.charityDiscountPct + '%)', l1: 'Standard GA', v1: '£' + Number(pc.paygTicketFee).toFixed(2), l2: 'Charity net fee', v2: '£' + charNet, trend: 'Organiser net margin', bars: [20,30,45,52,60,68,74,82,88,92,96,100] },
           { k: '04 / PASSES', t: 'Instant buyer passes', d: 'Every ticket issues both a Roxsel QR credential (RXT1:) and a BS ISO/IEC 15420 EAN-13 barcode.', l: 'Try My Tickets ↗', href: './find-tickets.html', cap: 'Self-Service Order Portal', l1: 'Credentials', v1: 'QR + EAN-13', l2: 'Guest lookup', v2: 'Email OTP', trend: 'Instant pass claims', bars: [45,52,58,64,70,74,78,84,88,92,96,100] }
         ];

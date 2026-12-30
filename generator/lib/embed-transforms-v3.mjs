@@ -408,9 +408,9 @@ function buildLocalPricingFallbackExpr() {
     var info=m[c]||m.GB;
     var rate=info[3];
     var cfgEl=document.getElementById('pricing-config');
-    var base=cfgEl?JSON.parse(cfgEl.textContent):{version:'UK-draft-v4',checked:'2026-12-07',payg:45,lowPriceThreshold:500,lowFee:20,seat:20,markupBps:20,vatBps:2000,tax:{platform:true,provider:false,markup:true,services:true},tiers:[[1,200,40],[201,500,35],[501,1000,30],[1001,2500,28],[2501,5000,25],[5001,9999,22],[10000,null,20]],services:[{id:'subscription',name:'Monthly subscription',pence:0},{id:'white',name:'White labelling',pence:0},{id:'domain',name:'Custom domain connection',pence:0}],estimateTicketsPerOrder:2,estimateMonths:1,printedTicketFee:10,estimateIncludesVat:false};
+    var base=cfgEl?JSON.parse(cfgEl.textContent):{version:'UK-draft-v5-combined-processing',checked:'2026-12-28',payg:50,lowPriceThreshold:0,lowFee:0,seat:50,markupBps:50,vatBps:2000,tax:{platform:true,provider:false,markup:true,services:true},tiers:[],services:[{id:'subscription',name:'Monthly subscription',pence:0},{id:'white',name:'White labelling',pence:0},{id:'domain',name:'Custom domain connection',pence:0}],estimateTicketsPerOrder:2,estimateMonths:1,printedTicketFee:10,estimateIncludesVat:false};
     var scale=function(pence){return info[2]===0?Math.round((pence/100)*rate):Math.round(pence*rate);};
-    try{var ps=window.parent&&window.parent!==window&&window.parent.RoxselStore;var sc=ps&&ps.getPricingConfig&&ps.getPricingConfig();if(sc){if(typeof sc.paygTicketFee==='number')base.payg=Math.round(sc.paygTicketFee*100);if(typeof sc.paygSeatFee==='number')base.seat=Math.max(0,Math.round((sc.paygSeatFee-sc.paygTicketFee)*100));if(typeof sc.lowValueFee==='number')base.lowFee=Math.round(sc.lowValueFee*100);if(typeof sc.lowValueThreshold==='number')base.lowPriceThreshold=Math.round(sc.lowValueThreshold*100);if(typeof sc.printedFee==='number')base.printedTicketFee=Math.round(sc.printedFee*100);if(typeof sc.processingMarkupBps==='number')base.markupBps=Math.round(sc.processingMarkupBps);}}catch(e){}
+    try{var ps=window.parent&&window.parent!==window&&window.parent.RoxselStore;var sc=ps&&ps.getPricingConfig&&ps.getPricingConfig();if(sc){if(typeof sc.paygTicketFee==='number')base.payg=Math.round(sc.paygTicketFee*100);if(typeof sc.paygSeatFee==='number')base.seat=Math.max(0,Math.round((sc.paygSeatFee-sc.paygTicketFee)*100));if(typeof sc.printedFee==='number')base.printedTicketFee=Math.round(sc.printedFee*100);if(typeof sc.processingMarkupBps==='number')base.markupBps=Math.round(sc.processingMarkupBps);}}catch(e){}
     var out=Object.assign({},base,{country:c,currency:info[0],locale:info[1],minorUnit:info[2],payg:scale(base.payg),lowPriceThreshold:scale(base.lowPriceThreshold),lowFee:scale(base.lowFee),seat:scale(base.seat),printedTicketFee:scale(base.printedTicketFee),tiers:base.tiers.map(function(t){return[t[0],t[1],scale(t[2])];}),services:base.services.map(function(s){return Object.assign({},s,{pence:scale(s.pence)});}),providers:[{id:info[4],name:info[5],bps:info[6],fixed:info[7],source:info[8]}]});
     return Promise.resolve(new Response(JSON.stringify(out),{status:200,headers:{'Content-Type':'application/json'}}));
   })()`;
@@ -460,7 +460,7 @@ export function buildEmbedHookScript() {
     )
     .replace(
       'if(/btn|button|badge|tag|dot|swatch|qr|preview|ticket-card|pass-card|ticket-main|ticket-end|ticketprint|wallet-pass/.test(cls))continue;',
-      'if(/btn|button|badge|tag|dot|swatch|qr|preview|ticket-card|pass-card|ticket-main|ticket-end|ticketprint|wallet-pass|step-top|step-head|step-body|step-foot|buyersteps|wizardsteps|featuretop|featurefoot|featuregrid|paneltop|panel-head|panel-body|card-head|card-body|card-foot|choicebox|loginfeatures|value-grid|metrics-grid|capgrid|portal-list|wallet-card-action|\\bsteps\\b|\\bcards\\b/.test(cls))continue;'
+      'if(/btn|button|badge|tag|dot|swatch|qr|preview|ticket-card|pass-card|ticket-main|ticket-end|ticketprint|wallet-pass|td-ticket|td-band|td-body|td-stub|td-art|td-foot|td-brand|td-bar|step-top|step-head|step-body|step-foot|buyersteps|wizardsteps|featuretop|featurefoot|featuregrid|paneltop|panel-head|panel-body|card-head|card-body|card-foot|choicebox|loginfeatures|value-grid|metrics-grid|capgrid|portal-list|wallet-card-action|\\bsteps\\b|\\bcards\\b/.test(cls))continue;'
     )
     // Preserve secondary .ghost button styling across all embeds (prevents forcing ghost buttons solid accent)
     .replace(
@@ -533,6 +533,14 @@ export function transformPricingV4Html(rawHtml) {
   html.rx-pr-embed nav, html.rx-pr-embed footer { display: none !important; }
   html.rx-pr-embed body { background: transparent !important; }
   main, nav, footer { max-width: none !important; width: 100% !important; padding-inline: clamp(16px, 2.2vw, 36px) !important; }
+  html.rx-pr-embed main { padding: 10px 0 28px !important; }
+  /* Frame FAQ consistently inside the exact same card surface as Calculator & Features (fixes wide unboxed FAQ strip) */
+  #faq { background: #25211e; border: 1px solid #4b3b33; border-radius: 14px; padding: 24px; }
+  #faq h2 { margin-bottom: 10px; }
+  #faq details:last-of-type { border-bottom: 0; }
+  html[data-surface="light"] #faq { background: #ffffff !important; border-color: #dce4df !important; color: #142b30 !important; }
+  html[data-surface="light"] #faq summary { color: #142b30 !important; }
+  html[data-surface="light"] #faq details { border-bottom-color: #dce4df !important; }
   /* Light mode support matching Petrol/Ignite/9 Themes */
   html[data-surface="light"] body { background: transparent !important; color: #142b30 !important; }
   html[data-surface="light"] .hero { background: transparent !important; }
@@ -1194,12 +1202,23 @@ export function transformPromotionsV7Html(html) {
     `if(act==='ticket-ref'){dialog('Ticket configuration reference','<p>This standalone prototype uses a sample catalogue modelled on Version 6. Open your existing ticket configuration HTML separately.</p>','OK',()=>{});return}`,
     `if(act==='ticket-ref'){try{if(window.parent&&window.parent!==window){var sl=event().roxselSlug;window.parent.location.href='./ticket-config.html'+(sl?'?event='+encodeURIComponent(sl):'');return;}}catch(err){}dialog('Ticket configuration reference','<p>Open Ticket Config from the Organiser Studio navbar to configure ticket types for this event.</p>','OK',()=>{});return}`
   );
-  const parityCss = `<style id="rx-promo-settings-parity">
+  const parityCss = `<script id="rx-promo-embed-boot">(function(){try{if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('rx-pv7-embed');}catch(e){}})();</script>
+  <style id="rx-promo-settings-parity">
     html,body{background:transparent!important;max-width:100%!important;overflow-x:clip!important;}
     #content .tablewrap{width:100%!important;max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important;}
     @media(max-width:640px){#content .filters>*{max-width:100%!important;flex:1 1 160px!important;}.eventbar{padding:14px!important;}#content section.panel{padding:16px 14px!important;}}
     .org,.sidefoot,.footnote,.side .foot,.demo-note{display:none!important;}
     .app{display:grid!important;grid-template-columns:248px minmax(0,1fr)!important;gap:22px!important;align-items:start!important;min-height:0!important;background:transparent!important;}
+    html.rx-pv7-embed .app{display:block!important;}
+    html.rx-pv7-embed aside.side{width:100%!important;margin-bottom:16px!important;padding:10px 12px!important;background:transparent!important;border:0!important;border-bottom:1px solid #dce4df!important;border-radius:0!important;}
+    html.rx-pv7-embed[data-surface="dark"] aside.side{background:transparent!important;border-right:0!important;border-bottom-color:#253647!important;}
+    html.rx-pv7-embed .sectionlabel{display:none!important;}
+    html.rx-pv7-embed #sidebar{display:flex!important;flex-wrap:wrap!important;gap:6px!important;}
+    html.rx-pv7-embed #sidebar button.navitem{width:auto!important;margin:0!important;padding:7px 12px!important;border-radius:7px!important;border:1px solid #dce4df!important;color:var(--ink,#142b30)!important;background:#ffffff!important;white-space:nowrap!important;}
+    html.rx-pv7-embed[data-surface="dark"] #sidebar button.navitem{color:#cbd8e3!important;background:#141f2b!important;border-color:#253647!important;}
+    html.rx-pv7-embed #sidebar button.navitem.active,
+    html.rx-pv7-embed[data-surface="dark"] #sidebar button.navitem.active{background:var(--rx-embed-accent,#176b65)!important;color:#ffffff!important;border-color:var(--rx-embed-accent,#176b65)!important;}
+    html.rx-pv7-embed .stats{display:none!important;}
     .app>*{min-width:0!important;}
     @media(min-width:1520px){.app{grid-template-columns:268px minmax(0,1fr)!important;gap:26px!important;}}
     @media(max-width:920px){.app{grid-template-columns:1fr!important;gap:14px!important;}}
@@ -1237,8 +1256,9 @@ export function transformPromotionsV7Html(html) {
     #content .tablewrap table{width:100%!important;border-collapse:collapse!important;white-space:normal!important;font-size:13px!important;margin:0!important;}
     #content .tablewrap th{white-space:nowrap!important;padding:11px 12px!important;text-align:left!important;}
     #content .tablewrap td{padding:12px!important;vertical-align:middle!important;text-align:left!important;}
-    #content .tablewrap td .actions{display:inline-flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important;}
-    #content .tablewrap td .actions button{height:30px!important;padding:0 10px!important;font-size:12px!important;line-height:1!important;border-radius:6px!important;display:inline-flex!important;align-items:center!important;}
+    #content .tablewrap td .actions{display:inline-flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:6px!important;white-space:nowrap!important;}
+    #content .tablewrap td:last-child{white-space:nowrap!important;width:1%!important;}
+    #content .tablewrap td .actions button{height:30px!important;padding:0 10px!important;font-size:12px!important;line-height:1!important;border-radius:6px!important;display:inline-flex!important;align-items:center!important;white-space:nowrap!important;}
     #content .metric{border-color:#dce4df!important;border-radius:9px!important;box-shadow:none!important;}
     #content .headline{margin-bottom:16px!important;}
     #content .headline h1{font-size:22px!important;letter-spacing:-0.03em!important;}
@@ -1283,5 +1303,110 @@ export function transformEmbeddedModuleHtml(html) {
   let out = britishClean(html);
   // Dec 25 meeting: replace Code 128 barcode option inside Event Studio v4 with Standards-aligned EAN-13 (Prefix 04, controlled by Roxsel Super Admin)
   out = out.replace(/Code 128 barcode/g, 'EAN-13 barcode (Prefix 04 · Super Admin Policy)');
+
+  const esBoot = `<script id="rx-es-embed-boot">(function(){try{var q=new URLSearchParams(location.search);if(q.get('embed')==='1')document.documentElement.classList.add('rx-es-embed');if(q.get('step')==='3')document.documentElement.classList.add('rx-es-design-only');}catch(e){}})();</script>
+  <style id="rx-es-embed-polish">
+    /* Prevent .asidebottom from ever floating/overlapping table rows regardless of scroll or viewport height */
+    aside { height: auto !important; position: static !important; }
+    .asidebottom { position: static !important; left: auto !important; right: auto !important; bottom: auto !important; margin-top: 22px !important; }
+    /* Clean embed mode inside Event Create/Edit: remove nested header, nested left sidebar, AI banner, and My Events table */
+    html.rx-es-embed body { background: transparent !important; }
+    html.rx-es-embed header.top,
+    html.rx-es-embed aside,
+    html.rx-es-embed .asidebottom,
+    html.rx-es-embed .crumb,
+    html.rx-es-embed .head,
+    html.rx-es-embed .agent,
+    html.rx-es-embed #manager,
+    html.rx-es-embed #listings { display: none !important; }
+    html.rx-es-embed .layout { display: block !important; min-height: 0 !important; }
+    html.rx-es-embed .main { padding: 6px 0 12px !important; max-width: none !important; margin: 0 !important; }
+    html.rx-es-embed.rx-es-design-only .steps { display: none !important; }
+    html.rx-es-embed .right { position: static !important; }
+    html.rx-es-embed .workspace { grid-template-columns: minmax(0, 1fr) 310px !important; gap: 18px !important; }
+    @media (max-width: 860px) { html.rx-es-embed .workspace { grid-template-columns: 1fr !important; } }
+    /* Light/Dark + 9-Theme parity inside Event Studio v4 */
+    html[data-surface="dark"] body { background: transparent !important; color: #eef4f8 !important; }
+    html[data-surface="dark"] .panel,
+    html[data-surface="dark"] .modal { background: #141f2b !important; border-color: #253647 !important; color: #eef4f8 !important; box-shadow: none !important; }
+    html[data-surface="dark"] .td-preview-panel { background: #141f2b !important; }
+    html[data-surface="dark"] .choice,
+    html[data-surface="dark"] .td-rule,
+    html[data-surface="dark"] .upload,
+    html[data-surface="dark"] input:not([type=checkbox]):not([type=radio]):not([type=color]),
+    html[data-surface="dark"] select,
+    html[data-surface="dark"] textarea { background: #0f1924 !important; border-color: #2a3d50 !important; color: #eef4f8 !important; }
+    html[data-surface="dark"] input:disabled,
+    html[data-surface="dark"] select:disabled { background: #182534 !important; color: #9db0bd !important; }
+    html[data-surface="dark"] label.field,
+    html[data-surface="dark"] h2,
+    html[data-surface="dark"] h3 { color: #eef4f8 !important; }
+    html[data-surface="dark"] p,
+    html[data-surface="dark"] .muted,
+    html[data-surface="dark"] .tip,
+    html[data-surface="dark"] .check,
+    html[data-surface="dark"] .task { color: #9db0bd !important; }
+    html[data-surface="dark"] .separator,
+    html[data-surface="dark"] .footer,
+    html[data-surface="dark"] .previewhead { border-color: #253647 !important; }
+    html[data-surface="dark"] button:not(.primary):not(.ghost):not(.text):not(.step) { background: #182534 !important; border-color: #31465c !important; color: #eef4f8 !important; }
+    html[data-surface="dark"] .readonly-note { background: #0f1924 !important; border-color: #253647 !important; color: #b8cbd7 !important; }
+    html[data-surface="dark"] .step.active { color: var(--rx-embed-mint, #ff8250) !important; border-color: var(--rx-embed-accent, #e86d29) !important; }
+    /* Keep Light/Dark Ticket Stub Preview sharp and high-contrast inside dark Studio */
+    html[data-surface="dark"] #tdTicket:not(.dark),
+    html[data-surface="dark"] #tdTicket:not(.dark) .td-body,
+    html[data-surface="dark"] #tdTicket:not(.dark) .td-stub { background: #ffffff !important; color: #211d1b !important; border-color: #e6ddd4 !important; }
+    html[data-surface="dark"] #tdTicket:not(.dark) h3,
+    html[data-surface="dark"] #tdTicket:not(.dark) b,
+    html[data-surface="dark"] #tdTicket:not(.dark) strong { color: #211d1b !important; }
+    html[data-surface="dark"] #tdTicket:not(.dark) .td-brand,
+    html[data-surface="dark"] #tdTicket:not(.dark) .td-tagline,
+    html[data-surface="dark"] #tdTicket:not(.dark) small,
+    html[data-surface="dark"] #tdTicket:not(.dark) .td-message,
+    html[data-surface="dark"] #tdTicket:not(.dark) .td-foot { color: #655b54 !important; background: #ffffff !important; }
+    html[data-surface="dark"] #tdTicket.dark,
+    html[data-surface="dark"] #tdTicket.dark .td-body,
+    html[data-surface="dark"] #tdTicket.dark .td-stub { background: #242124 !important; color: #fff6ee !important; border-color: #494047 !important; }
+    html[data-surface="dark"] #tdTicket.dark h3,
+    html[data-surface="dark"] #tdTicket.dark b,
+    html[data-surface="dark"] #tdTicket.dark strong { color: #fff6ee !important; }
+    html[data-surface="dark"] #tdTicket.dark .td-brand,
+    html[data-surface="dark"] #tdTicket.dark .td-tagline,
+    html[data-surface="dark"] #tdTicket.dark small,
+    html[data-surface="dark"] #tdTicket.dark .td-message,
+    html[data-surface="dark"] #tdTicket.dark .td-foot { color: #d8ccc1 !important; background: #242124 !important; }
+  </style>`;
+  out = out.includes('</head>') ? out.replace('</head>', () => esBoot + '</head>') : out + esBoot;
+
+  const esStepHook = `<script id="rx-es-embed-route">(function(){
+    try{
+      var q=new URLSearchParams(location.search);
+      if(q.get('embed')==='1'){
+        var run=function(){
+          if(typeof newEvent==='function'){newEvent();}
+          var targetStep=q.get('step');
+          if(targetStep!==null){
+            var btn=document.querySelector('.steps .step[data-step="'+targetStep+'"]');
+            if(btn)btn.click();
+          }
+          try{
+            var ps=window.parent&&window.parent!==window&&window.parent.RoxselStore;
+            var es=new URLSearchParams(window.parent.location.search||'').get('edit');
+            if(ps&&es&&ps.getEvent){
+              var ev=ps.getEvent(es);
+              if(ev&&typeof eventData==='object'&&eventData){
+                eventData.name=ev.title||eventData.name;
+                eventData.price=ev.isFree?'0':String(ev.priceFrom||eventData.price||0);
+                if(typeof update==='function')update();
+              }
+            }
+          }catch(e){}
+        };
+        if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,30);});
+        else setTimeout(run,30);
+      }
+    }catch(e){}
+  })();</script>`;
+  out = out.includes('</body>') ? out.replace('</body>', () => esStepHook + '</body>') : out + esStepHook;
   return out;
 }

@@ -81,11 +81,11 @@
     var ctrl = window.rxRenderSeatStageV3(hostEl, stageData, opts);
 
     if (!isHttp) {
-      onStatus('offline', 'Instant 2D/3D Floorplan · Start node serve.mjs for Live Cloud holds');
+      onStatus('offline', 'Instant 2D Floorplan · Start node serve.mjs for Live Cloud holds');
       return ctrl;
     }
     if (!isLocal && !(isNonLocalOrigin && publicKey)) {
-      onStatus('offline', 'Instant 2D/3D Floorplan Ready');
+      onStatus('offline', 'Instant 2D Floorplan Ready');
       return ctrl;
     }
 
@@ -129,7 +129,7 @@
         var pickerCfg = {
           container: cloudBox,
           event: eventKey,
-          enable3D: true,
+          enable3D: false,
           hideEventDetails: true,
           host: { testChip: false },
           theme: {

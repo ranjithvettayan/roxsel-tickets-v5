@@ -49,7 +49,7 @@
       charityNo: '',
       customDomain: 'tickets.harbourlightlive.co.uk',
       about: 'Independent UK live promoter curating fusion festivals, indie showcases, and arena tours with interactive 2D/3D seat selection.',
-      rateNote: 'Standard PAYG rate or prepaid credit packs for high-volume festival releases.'
+      rateNote: 'Flat event-type rates (£0.50 GA · £1.00 Seated). Free events £0; no prepaid credits.'
     },
     {
       id: 'colombo-cultural',
@@ -631,7 +631,7 @@
     var cfg = loadPlat();
     var active = getActiveOrganiser();
     var pc = (window.RoxselStore && window.RoxselStore.getPricingConfig && window.RoxselStore.getPricingConfig()) || {
-      paygTicketFee: 0.45, paygSeatFee: 0.65, prepaidFrom: 0.20, printedFee: 0.10, charityDiscountPct: 30
+      paygTicketFee: 0.50, paygSeatFee: 1.00, customDesignFee: 0.10, printedFee: 0.10, charityDiscountPct: 30
     };
 
     var sw = document.createElement('div');
@@ -750,7 +750,7 @@
         '<div class="grid-3">' +
           '<div class="field"><label for="rxRatePayg">Paid GA Fee (£)</label><input id="rxRatePayg" type="number" step="0.01" min="0" class="input tabular" value="' + esc(pc.paygTicketFee) + '"></div>' +
           '<div class="field"><label for="rxRateSeat">Reserved Seat Fee (£)</label><input id="rxRateSeat" type="number" step="0.01" min="0" class="input tabular" value="' + esc(pc.paygSeatFee) + '"></div>' +
-          '<div class="field"><label for="rxRatePrepaid">Prepaid Credit From (£)</label><input id="rxRatePrepaid" type="number" step="0.01" min="0" class="input tabular" value="' + esc(pc.prepaidFrom) + '"></div>' +
+          '<div class="field"><label for="rxRateDesign">Own Ticket Design Fee (£)</label><input id="rxRateDesign" type="number" step="0.01" min="0" class="input tabular" value="' + esc(pc.customDesignFee != null ? pc.customDesignFee : 0.10) + '"></div>' +
         '</div>' +
         '<div class="grid-3">' +
           '<div class="field"><label for="rxRatePrinted">Printed Fee (£)</label><input id="rxRatePrinted" type="number" step="0.01" min="0" class="input tabular" value="' + esc(pc.printedFee) + '"></div>' +
@@ -825,9 +825,9 @@
 
     document.getElementById('rxSaveRatesBtn').addEventListener('click', function () {
       var cur = getActiveOrganiser();
-      var payg = parseFloat(document.getElementById('rxRatePayg').value || '0.45');
-      var seat = parseFloat(document.getElementById('rxRateSeat').value || '0.65');
-      var pre = parseFloat(document.getElementById('rxRatePrepaid').value || '0.20');
+      var payg = parseFloat(document.getElementById('rxRatePayg').value || '0.50');
+      var seat = parseFloat(document.getElementById('rxRateSeat').value || '1.00');
+      var des = parseFloat(document.getElementById('rxRateDesign').value || '0.10');
       var prn = parseFloat(document.getElementById('rxRatePrinted').value || '0.10');
       var pct = Math.min(100, Math.max(0, parseInt(document.getElementById('rxOrgCharPct').value || '0', 10)));
       var isCh = !!document.getElementById('rxOrgCharityChk').checked;
@@ -843,7 +843,7 @@
         window.RoxselStore.savePricingConfig({
           paygTicketFee: payg,
           paygSeatFee: seat,
-          prepaidFrom: pre,
+          customDesignFee: des,
           printedFee: prn
         }, cur.name);
       }
@@ -927,10 +927,9 @@
           '<td class="tabular">' + Number(ev.sold || 0) + ' / ' + Number(ev.capacity || 0) + '</td>' +
           '<td><span class="badge ' + (isInc ? 'badge-slate' : 'badge-green') + '">' + (isInc ? 'Incomplete Draft' : 'Published') + '</span></td>' +
           '<td style="display:flex;gap:6px;flex-wrap:wrap;">' +
-            '<button type="button" class="btn btn-sm btn-gold" data-edit-ev="' + esc(ev.slug) + '">Edit</button>' +
+            '<a href="./event-create.html?edit=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-gold">Edit</a>' +
+            '<button type="button" class="btn btn-sm btn-outline" data-edit-ev="' + esc(ev.slug) + '">Map &amp; Quick Edit</button>' +
             '<a href="../01_public_web/event.html?event=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-outline">Preview</a>' +
-            '<a href="./ticket-config.html?event=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-outline">Tickets</a>' +
-            '<a href="./settings-seating.html?event=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-outline">Seating</a>' +
           '</td></tr>';
       }).join('');
       if (window.rxSyncTimezoneUi && window.RoxselTZ) window.rxSyncTimezoneUi(window.RoxselTZ);
@@ -1088,12 +1087,13 @@
         var orgId = document.getElementById('ecOrganiser').value || active.id;
         var cur = document.getElementById('ecCurrency').value || 'GBP';
         var tplObj = SEATLAYER_TEMPLATES.find(function (t) { return t.key === tpl; });
+        var isEditQs = !!new URLSearchParams(window.location.search).get('edit');
         updateEventDetails(created.slug, {
           organiserId: orgId,
           currency: cur,
           seatMapTemplate: tpl,
           hasSeatMap: tpl !== 'ga-only',
-          capacity: tplObj && tplObj.seats ? tplObj.seats : (created.capacity || 500)
+          capacity: isEditQs ? Number(created.capacity || 500) : (tplObj && tplObj.seats ? tplObj.seats : (created.capacity || 500))
         });
         assignSeatMapToEvent(created.slug, tpl, created.title).finally(function () {
           window.location.href = './events.html';

@@ -376,81 +376,113 @@ export function buildAuthOnboardingScreens() {
     `,
   });
 
-  // 14. MY ACCOUNT (/01_public_web/account.html)
+  // 14. MY ACCOUNT (/01_public_web/account.html — unified seamlessly inside publicShell + Buyer Portal sidebar!)
   out['01_public_web/account.html'] = renderHtmlDocument({
-    title: 'My Account',
-    bodyHtml: `
-    <header class="rx-studio-top">
-      <div class="rx-studio-top-inner">
-        <a class="rx-studio-brand" href="./index.html"><span style="background:#ffffff;border-radius:4px;padding:3px 7px;display:inline-flex;align-items:center;">${roxselWordmarkImg(true, 24)}</span><span style="color:#b8f2da;font-weight:700;font-size:13.5px;margin-left:4px;">My Account</span></a>
-        <div class="rx-studio-right">
-          ${workspaceSwitcherDropdown('personal', true)}
-          <a href="./events.html" class="btn btn-sm btn-mint">Discover Events</a>
-        </div>
-      </div>
-    </header>
-    <main id="mainContent" tabindex="-1" class="rx-studio-wrap">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:24px;">
-        <div>
-          <div id="accUserTypesBadges" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;"></div>
-          <h1 id="accGreeting" class="rx-h2">Welcome back</h1>
-          <p class="rx-muted" style="margin-top:4px;"><span id="accUserEmail" class="mono"></span> · View tickets, Priority Access, privacy settings, or manage your box office.</p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a href="./privacy-prefs.html" class="btn btn-sm btn-outline">Contact Preferences</a>
-          <button type="button" class="btn btn-sm btn-danger" onclick="window.rxLogout&&window.rxLogout()">Log out</button>
-        </div>
-      </div>
-
-      <div class="grid-4" style="margin-bottom:26px;">
-        <div class="card"><span class="badge badge-gold">Buyer Portal</span><h2 class="rx-h3" style="margin-top:10px;">My Tickets (<span id="accOrdCnt">0</span>)</h2><p class="rx-muted" style="margin:6px 0 14px;">Confirmed bookings, QR &amp; EAN-13 passes.</p><a id="accTicketsBtn" href="./find-tickets.html" class="btn btn-sm btn-gold">Open My Tickets</a></div>
-        <div class="card"><span class="badge badge-blue">Priority Access</span><h2 class="rx-h3" style="margin-top:10px;">Waitlist &amp; Offers</h2><p class="rx-muted" style="margin:6px 0 14px;">Register interest and manage category preferences.</p><a href="./priority-access.html" class="btn btn-sm btn-outline">My Priority Access &rarr;</a></div>
-        <div class="card"><span id="accStudioBadge" class="badge badge-dark">Organiser Portal</span><h2 id="accStudioTitle" class="rx-h3" style="margin-top:10px;">Start selling free</h2><p id="accStudioDesc" class="rx-muted" style="margin:6px 0 14px;">Launch your Box Office — £0 fees on free events.</p><a id="accStudioLink" href="./onboarding.html" class="btn btn-sm btn-dark">Create Box Office &rarr;</a></div>
-        <div class="card"><span class="badge badge-green">Mobile Wallet</span><h2 class="rx-h3" style="margin-top:10px;">Buyer Mobile App</h2><p class="rx-muted" style="margin:6px 0 14px;">Offline-ready QR &amp; EAN-13 pass wallet.</p><a href="../04_buyer_mobile_app/index.html" class="btn btn-sm btn-outline">Open Buyer App &rarr;</a></div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3 class="rx-h3" style="margin-bottom:14px;">Security, Passkeys &amp; Devices</h3>
-          <div class="rx-table-wrap">
-            <table class="rx-table">
-              <thead><tr><th>Device</th><th>Status</th><th>Last Active</th><th>Action</th></tr></thead>
-              <tbody>
-                <tr>
-                  <td><strong id="devName1">MacBook / TouchID Passkey</strong>
-                    <div id="devEditBox" style="display:none;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap;">
-                      <input id="devNameInput" class="input" style="height:32px;font-size:12px;max-width:210px;" value="MacBook / TouchID Passkey">
-                      <button type="button" class="btn btn-sm btn-gold" onclick="saveDeviceRename()">Save</button>
-                      <button type="button" class="btn btn-sm btn-outline" onclick="cancelDeviceRename()">Cancel</button>
-                    </div>
-                  </td>
-                  <td><span class="badge badge-green">Preferred Passkey</span></td>
-                  <td class="tabular">Active now</td>
-                  <td><button type="button" id="devRenameBtn" class="btn btn-sm btn-outline" onclick="openDeviceRename()">Rename</button></td>
-                </tr>
-              </tbody>
-            </table>
+    title: 'My Account — Security & Profile',
+    bodyHtml: publicShell({
+      active: 'find',
+      content: `
+      <div class="rx-buyer-portal">
+        <aside class="rx-buyer-side" aria-label="My Tickets navigation">
+          <div class="rx-buyer-side-lbl">MY TICKETS</div>
+          <div class="rx-buyer-side-links">
+            <a href="./find-tickets.html">My orders</a>
+            <a href="./priority-access.html">Priority access</a>
           </div>
-        </div>
-
-        <div class="card">
-          <h3 class="rx-h3" style="margin-bottom:14px;">Recent Bookings</h3>
-          <div class="rx-table-wrap">
-            <table class="rx-table">
-              <thead><tr><th>Order #</th><th>Event</th><th>Amount</th><th>Pass</th></tr></thead>
-              <tbody id="accOrdersBody"></tbody>
-            </table>
+          <div class="rx-buyer-side-div" aria-hidden="true"></div>
+          <div class="rx-buyer-side-lbl">ACCOUNT &amp; SUPPORT</div>
+          <div class="rx-buyer-side-links">
+            <a href="./find-tickets.html?page=requests">Requests &amp; refunds</a>
+            <a href="./account.html" class="is-active" aria-current="page">Security &amp; profile</a>
+            <a href="./find-tickets.html?page=help">Help &amp; support</a>
           </div>
-        </div>
-      </div>
-    </main>`,
+          <div class="rx-buyer-side-id">
+            <span class="rx-buyer-verified-dot" aria-hidden="true">✓</span>
+            <span id="accSideEmail">Signed in</span>
+          </div>
+        </aside>
+
+        <section class="rx-buyer-shell">
+          <div class="rx-buyer-intro">
+            <div>
+              <div class="rx-buyer-eyebrow">SECURITY &amp; PROFILE</div>
+              <h1 id="accGreeting" class="rx-buyer-title">Welcome back</h1>
+              <p class="rx-buyer-sub"><span id="accUserEmail" class="mono"></span> · Manage your profile, passkeys, bookings, and box office access.</p>
+              <div id="accUserTypesBadges" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;"></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="./privacy-prefs.html" class="btn btn-sm btn-outline">Contact Preferences</a>
+              <button type="button" class="btn btn-sm btn-danger" onclick="window.rxLogout&&window.rxLogout()">Sign out</button>
+            </div>
+          </div>
+
+          <div class="grid-4" style="margin-bottom:20px;">
+            <div class="card"><span class="badge badge-gold">Buyer Portal</span><h2 class="rx-h3" style="margin-top:8px;">My Tickets (<span id="accOrdCnt">0</span>)</h2><p class="rx-muted" style="margin:6px 0 12px;">QR &amp; EAN-13 passes.</p><a id="accTicketsBtn" href="./find-tickets.html" class="btn btn-sm btn-gold">Open My Tickets</a></div>
+            <div class="card"><span class="badge badge-blue">Priority Access</span><h2 class="rx-h3" style="margin-top:8px;">Waitlist &amp; Offers</h2><p class="rx-muted" style="margin:6px 0 12px;">Event releases &amp; invites.</p><a href="./priority-access.html" class="btn btn-sm btn-outline">Priority Access &rarr;</a></div>
+            <div class="card"><span id="accStudioBadge" class="badge badge-dark">Organiser Portal</span><h2 id="accStudioTitle" class="rx-h3" style="margin-top:8px;">Start selling free</h2><p id="accStudioDesc" class="rx-muted" style="margin:6px 0 12px;">£0 fees on free events.</p><a id="accStudioLink" href="./onboarding.html" class="btn btn-sm btn-dark">Create Box Office &rarr;</a></div>
+            <div class="card"><span class="badge badge-green">Mobile Wallet</span><h2 class="rx-h3" style="margin-top:8px;">Buyer Mobile App</h2><p class="rx-muted" style="margin:6px 0 12px;">Offline QR &amp; EAN-13 wallet.</p><a href="../04_buyer_mobile_app/index.html" class="btn btn-sm btn-outline">Open Buyer App &rarr;</a></div>
+          </div>
+
+          <div class="grid-2" style="align-items:start;margin-bottom:20px;">
+            <form class="card" style="display:flex;flex-direction:column;gap:12px;" onsubmit="event.preventDefault();saveProfileForm();">
+              <h2 class="rx-h3">Personal Profile</h2>
+              <div class="field"><label for="profName">Full name *</label><input id="profName" class="input" required placeholder="Your full name"></div>
+              <div class="field"><label for="profEmail">Account email</label><input id="profEmail" type="email" maxlength="254" class="input" readonly></div>
+              <div class="field"><label for="profPhone">Telephone (E.164)</label><input id="profPhone" type="tel" class="input" placeholder="+447700900123"></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:4px;">
+                <a href="./privacy-prefs.html" class="rx-inline-link" style="font-size:12.5px;font-weight:700;color:var(--jade);text-decoration:none;">Communication preferences ↗</a>
+                <button type="submit" class="btn btn-sm btn-primary">Save Profile</button>
+              </div>
+            </form>
+
+            <div class="card">
+              <h2 class="rx-h3" style="margin-bottom:14px;">Security, Passkeys &amp; Devices</h2>
+              <div class="rx-table-wrap">
+                <table class="rx-table">
+                  <thead><tr><th>Device</th><th>Status</th><th>Last Active</th><th>Action</th></tr></thead>
+                  <tbody>
+                    <tr>
+                      <td><strong id="devName1">MacBook / TouchID Passkey</strong>
+                        <div id="devEditBox" style="display:none;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap;">
+                          <input id="devNameInput" class="input" style="height:32px;font-size:12px;max-width:210px;" value="MacBook / TouchID Passkey">
+                          <button type="button" class="btn btn-sm btn-gold" onclick="saveDeviceRename()">Save</button>
+                          <button type="button" class="btn btn-sm btn-outline" onclick="cancelDeviceRename()">Cancel</button>
+                        </div>
+                      </td>
+                      <td><span class="badge badge-green">Preferred Passkey</span></td>
+                      <td class="tabular">Active now</td>
+                      <td><button type="button" id="devRenameBtn" class="btn btn-sm btn-outline" onclick="openDeviceRename()">Rename</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="rx-h3" style="margin-bottom:14px;">Recent Bookings</h2>
+            <div class="rx-table-wrap">
+              <table class="rx-table">
+                <thead><tr><th>Order #</th><th>Event</th><th>Amount</th><th>Pass</th></tr></thead>
+                <tbody id="accOrdersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>`,
+    }),
     scriptExtra: `
       (function(){
         var st = (window.RoxselStore && window.RoxselStore.getState()) || {};
         var sess = (window.RoxselStore && window.RoxselStore.getSession('buyer')) || {};
         var email = sess.email || st.activeRoleEmail || '';
-        document.getElementById('accGreeting').textContent = 'Welcome back, ' + (sess.name || (email ? email.split('@')[0] : 'Guest'));
+        var dispName = sess.name || (email ? email.split('@')[0] : 'Guest');
+        document.getElementById('accGreeting').textContent = 'Welcome back, ' + dispName;
         document.getElementById('accUserEmail').textContent = email || 'Not signed in';
+        var se = document.getElementById('accSideEmail'); if (se) se.textContent = email || 'Not signed in';
+        var pn = document.getElementById('profName'); if (pn) pn.value = dispName;
+        var pe = document.getElementById('profEmail'); if (pe) pe.value = email;
+        var pp = document.getElementById('profPhone'); if (pp) pp.value = sess.phone || '';
         var userTypes = (window.RoxselStore && window.RoxselStore.getUserTypes()) || [];
         if (!userTypes.length) userTypes.push('visitor');
         var roleLabels = { visitor: 'Visitor', subscriber: 'Subscriber', buyer: 'Buyer', organiser: 'Organiser' };
@@ -462,9 +494,9 @@ export function buildAuthOnboardingScreens() {
           document.getElementById('accStudioBadge').className = 'badge badge-green';
           document.getElementById('accStudioBadge').textContent = 'Organiser Studio Active';
           document.getElementById('accStudioTitle').textContent = bo.name || 'Organiser Studio';
-          document.getElementById('accStudioDesc').textContent = 'Track Journey Readiness, create events, confirm BACS & reports.';
-          document.getElementById('accStudioLink').textContent = 'Open Studio & Journey →';
-          document.getElementById('accStudioLink').href = '../02_organiser_studio/journey.html';
+          document.getElementById('accStudioDesc').textContent = 'Journey Readiness, events, POS & reports.';
+          document.getElementById('accStudioLink').textContent = 'Open Studio →';
+          document.getElementById('accStudioLink').href = '../02_organiser_studio/index.html';
         }
         var orders = (email && window.RoxselStore) ? window.RoxselStore.findOrdersByEmail(email) : [];
         document.getElementById('accOrdCnt').textContent = String(orders.length);
@@ -473,29 +505,55 @@ export function buildAuthOnboardingScreens() {
           ? orders.slice(0, 4).map(function(o) { return '<tr><td class="mono">#' + window.rxEsc(o.id) + '</td><td>' + window.rxEsc(o.eventName) + '</td><td class="tabular">' + window.rxEsc(o.totalText) + '</td><td><a href="./find-tickets.html?portal=1&email=' + encodeURIComponent(o.email) + '" class="btn btn-sm btn-outline">Manage</a></td></tr>'; }).join('')
           : '<tr><td colspan="4" class="rx-muted">No bookings yet. <a href="./events.html" class="rx-inline-link" style="color:var(--jade);font-weight:700;">Discover Events ↗</a></td></tr>';
       })();
+      window.saveProfileForm = function() {
+        var name = (document.getElementById('profName').value || '').trim();
+        var phone = (document.getElementById('profPhone').value || '').trim();
+        var email = (document.getElementById('profEmail').value || '').trim();
+        if (window.RoxselStore && email) {
+          var s = window.RoxselStore.getSession('buyer') || {};
+          window.RoxselStore.loginUnified({ email: email, name: name || email.split('@')[0], phone: phone, role: s.role || 'buyer', hasBoxOffice: !!s.hasBoxOffice, provider: s.provider || 'Profile Update' });
+          if (window.rxSyncHeaderAuth) window.rxSyncHeaderAuth();
+          document.getElementById('accGreeting').textContent = 'Welcome back, ' + (name || email.split('@')[0]);
+        }
+        window.rxToast('Profile details saved.', 'success');
+      };
       window.openDeviceRename = function() { document.getElementById('devName1').style.display='none'; document.getElementById('devRenameBtn').style.display='none'; document.getElementById('devEditBox').style.display='flex'; };
       window.saveDeviceRename = function() { var v=document.getElementById('devNameInput').value.trim(); if(v)document.getElementById('devName1').textContent=v; document.getElementById('devEditBox').style.display='none'; document.getElementById('devName1').style.display=''; document.getElementById('devRenameBtn').style.display=''; window.rxToast('Passkey device renamed.','success'); };
       window.cancelDeviceRename = function() { document.getElementById('devEditBox').style.display='none'; document.getElementById('devName1').style.display=''; document.getElementById('devRenameBtn').style.display=''; };
     `,
   });
 
-  // 15. COMMUNICATION PREFERENCES
+  // 15. COMMUNICATION PREFERENCES (unified inside publicShell + Buyer Portal sidebar!)
   out['01_public_web/privacy-prefs.html'] = renderHtmlDocument({
     title: 'Communication Preferences',
-    bodyHtml: `
-    <header class="rx-studio-top">
-      <div class="rx-studio-top-inner">
-        <a class="rx-studio-brand" href="./account.html"><span style="background:#ffffff;border-radius:4px;padding:3px 7px;display:inline-flex;align-items:center;">${roxselWordmarkImg(true, 24)}</span><span style="color:#b8f2da;font-weight:700;font-size:13.5px;margin-left:4px;">Privacy Centre</span></a>
-        <div class="rx-studio-right">
-          ${workspaceSwitcherDropdown('personal', true)}
-          <a href="./account.html" class="btn btn-sm btn-ghost-dark">Back to Account</a>
-        </div>
-      </div>
-    </header>
-    <main id="mainContent" tabindex="-1" class="rx-studio-wrap" style="max-width:920px;">
-      <h1 class="rx-h2" style="margin-bottom:6px;">Communication Preferences</h1>
-      <p class="rx-muted" style="margin-bottom:24px;">Choose how event hosts and Roxsel contact you. Saved changes apply across web and mobile.</p>
-      <div class="card" style="display:flex;flex-direction:column;gap:16px;">
+    bodyHtml: publicShell({
+      active: 'find',
+      content: `
+      <div class="rx-buyer-portal">
+        <aside class="rx-buyer-side" aria-label="My Tickets navigation">
+          <div class="rx-buyer-side-lbl">MY TICKETS</div>
+          <div class="rx-buyer-side-links">
+            <a href="./find-tickets.html">My orders</a>
+            <a href="./priority-access.html">Priority access</a>
+          </div>
+          <div class="rx-buyer-side-div" aria-hidden="true"></div>
+          <div class="rx-buyer-side-lbl">ACCOUNT &amp; SUPPORT</div>
+          <div class="rx-buyer-side-links">
+            <a href="./find-tickets.html?page=requests">Requests &amp; refunds</a>
+            <a href="./account.html" class="is-active" aria-current="page">Security &amp; profile</a>
+            <a href="./find-tickets.html?page=help">Help &amp; support</a>
+          </div>
+        </aside>
+        <section class="rx-buyer-shell">
+          <div class="rx-buyer-intro">
+            <div>
+              <div class="rx-buyer-eyebrow">PRIVACY &amp; COMMUNICATION</div>
+              <h1 class="rx-buyer-title">Communication Preferences</h1>
+              <p class="rx-buyer-sub">Choose how event hosts and Roxsel contact you. Saved changes apply across web and mobile.</p>
+            </div>
+            <a href="./account.html" class="btn btn-sm btn-outline">&larr; Back to Security &amp; Profile</a>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:16px;">
         <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line);gap:10px;">
           <div><strong>Ticket Delivery &amp; Event Alerts</strong><div class="rx-subtle">Required for QR &amp; EAN-13 passes and schedule updates</div></div>
           <span class="badge badge-blue">Always Active</span>
@@ -513,7 +571,9 @@ export function buildAuthOnboardingScreens() {
           <label class="rx-switch"><input id="prWaSw" type="checkbox" onchange="savePref('whatsappMarketing', this.checked)"><span class="rx-switch-track"></span></label>
         </div>
       </div>
-    </main>`,
+        </section>
+      </div>`,
+    }),
     scriptExtra: `
       var pr = (window.RoxselStore && window.RoxselStore.getState().privacy) || {};
       document.getElementById('prEmailSw').checked = !!pr.emailMarketing;

@@ -1890,7 +1890,8 @@ html[data-layout="boxed"] .sig-footer-bottom {
   margin-inline: auto !important;
 }
 html[data-layout="boxed"] main > section.wrap,
-html[data-layout="boxed"] main > .rx-container {
+html[data-layout="boxed"] main > .rx-container,
+html[data-layout="boxed"] .wrap:has(iframe[data-rx-autoheight]) {
   padding-inline: clamp(16px, 2vw, 28px) !important;
 }
 @media (min-width: 1520px) {
@@ -2033,21 +2034,21 @@ html[data-theme="petrol"] .rx-studio-nav a.is-active #studioJourneyNavBadge {
 }
 .rx-studio-right [data-rx-user] {
   height: 32px !important;
-  max-width: 170px;
+  max-width: 185px;
   padding: 0 11px !important;
   border-radius: 6px !important;
   font-size: 12px !important;
   font-weight: 500 !important;
-  line-height: 1 !important;
+  line-height: 30px !important;
   background: rgba(255, 255, 255, 0.08) !important;
   color: rgba(255, 255, 255, 0.88) !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
+  display: inline-block !important;
+  text-align: left !important;
+  vertical-align: middle;
   box-sizing: border-box;
 }
 [data-theme="orange"] .btn-amber { background: #d9481f; color: #ffffff; border-color: #d9481f; }
@@ -2058,6 +2059,33 @@ html[data-theme="petrol"] .rx-studio-nav a.is-active #studioJourneyNavBadge {
 [data-theme="gold"] .btn-amber { background: #b45309; color: #ffffff; border-color: #b45309; }
 [data-theme="ignite"] .btn-amber { background: #F45119; color: #ffffff; border-color: #F45119; }
 [data-theme="imperial"] .btn-amber { background: #087B77; color: #ffffff; border-color: #087B77; }
+.rx-studio-brand,
+.rx-studio-brand > a,
+.rx-studio-brand > span {
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+}
+html[data-layout="boxed"] .rx-studio-top-inner {
+  gap: 10px;
+}
+html[data-layout="boxed"] .rx-studio-top-inner > div:first-child {
+  gap: 10px !important;
+}
+html[data-layout="boxed"] .rx-studio-nav {
+  gap: 2px;
+}
+html[data-layout="boxed"] .rx-studio-nav a {
+  padding: 0 8.5px;
+  font-size: 12.5px;
+}
+html[data-layout="boxed"] .rx-studio-right {
+  gap: 6px;
+}
+html[data-layout="boxed"] .rx-studio-right [data-rx-user] {
+  max-width: 132px;
+  font-size: 11px !important;
+  padding: 0 8px !important;
+}
 @media (min-width: 1121px) {
   .rx-studio-top-inner { flex-wrap: nowrap !important; }
 }
