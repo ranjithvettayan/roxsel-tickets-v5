@@ -2591,7 +2591,7 @@
               + '<td class="tabular">' + (ev.iso ? '<span data-iso="' + window.rxEsc(ev.iso) + '" data-venue-tz="' + window.rxEsc(ev.vtz) + '"></span>' : 'Date TBC') + '<div class="rx-subtle">' + window.rxEsc(ev.vtz) + '</div></td>'
               + '<td class="tabular">' + ev.sold + ' / ' + ev.capacity + '</td>'
               + '<td>' + stBadge + '</td>'
-              + '<td style="display:flex;gap:6px;flex-wrap:wrap;"><a href="./event-create.html?edit=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-dark">Edit</a><a href="../01_public_web/event.html?event=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-outline">Preview</a></td></tr>';
+              + '<td><div class="rx-td-actions"><a href="./event-create.html?edit=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-dark">Edit</a><a href="../01_public_web/event.html?event=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-outline">Preview</a></div></td></tr>';
           }).join('');
           if (window.rxSyncTimezoneUi && window.RoxselTZ) window.rxSyncTimezoneUi(window.RoxselTZ);
         }

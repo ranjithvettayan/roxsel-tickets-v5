@@ -2477,7 +2477,7 @@
           + '<td><span class="badge ' + ev.tagCls + '">' + window.rxEsc(ev.priceText) + '</span></td>'
           + '<td class="tabular">' + ev.sold + ' / ' + ev.capacity + '</td>'
           + '<td><span class="badge ' + (isInc ? 'badge-slate' : 'badge-green') + '">' + (isInc ? 'Incomplete Draft' : 'Published') + '</span></td>'
-          + '<td style="display:flex;gap:6px;flex-wrap:wrap;"><a href="./event-create.html?edit=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-dark">Edit</a><a href="../01_public_web/event.html?event=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-outline">Preview</a></td></tr>';
+          + '<td><div class="rx-td-actions"><a href="./event-create.html?edit=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-dark">Edit</a><a href="../01_public_web/event.html?event=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-outline">Preview</a></div></td></tr>';
       }).join('');
       function renderDynamicCalendar() {
         var curList = ((window.RoxselStore && window.RoxselStore.getEvents()) || []).slice().sort(function(a, b){

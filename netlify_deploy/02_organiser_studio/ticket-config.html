@@ -77,7 +77,7 @@
     </div>
   </header>
   <main id="mainContent" tabindex="-1" class="rx-studio-wrap">
-    <div style="display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:14px;"><a id="tcFullLink" href="../assets/ticket-config-v6.html" target="_blank" class="btn btn-sm btn-outline">Open Full Screen ↗</a></div>
+    <div style="display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:14px;"><a href="./event-create.html" class="btn btn-sm btn-outline">&larr; Event Setup</a></div>
     
       <iframe id="tcWorkbenchFrame" data-rx-autoheight="1" src="../assets/ticket-config-v6.html?embed=1" title="Roxsel Ticket Configuration Library" style="width:100%;height:900px;border:0;display:block;background:transparent;"></iframe>
 
@@ -2472,10 +2472,8 @@
 
       (function(){
         var fr = document.getElementById('tcWorkbenchFrame');
-        var fl = document.getElementById('tcFullLink');
         var want = new URLSearchParams(window.location.search).get('event') || '';
         if (fr && want) fr.src = '../assets/ticket-config-v6.html?embed=1&event=' + encodeURIComponent(want);
-        if (fl && want) fl.href = '../assets/ticket-config-v6.html?event=' + encodeURIComponent(want);
       })();
       window.runAiTicketRec = function() {
         var q = (document.getElementById('aiTcPrompt').value || '').trim();

@@ -287,7 +287,7 @@ export function buildOrganiserStudioScreens(slManifest) {
               + '<td class="tabular">' + (ev.iso ? '<span data-iso="' + window.rxEsc(ev.iso) + '" data-venue-tz="' + window.rxEsc(ev.vtz) + '"></span>' : 'Date TBC') + '<div class="rx-subtle">' + window.rxEsc(ev.vtz) + '</div></td>'
               + '<td class="tabular">' + ev.sold + ' / ' + ev.capacity + '</td>'
               + '<td>' + stBadge + '</td>'
-              + '<td style="display:flex;gap:6px;flex-wrap:wrap;"><a href="./event-create.html?edit=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-dark">Edit</a><a href="../01_public_web/event.html?event=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-outline">Preview</a></td></tr>';
+              + '<td><div class="rx-td-actions"><a href="./event-create.html?edit=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-dark">Edit</a><a href="../01_public_web/event.html?event=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-outline">Preview</a></div></td></tr>';
           }).join('');
           if (window.rxSyncTimezoneUi && window.RoxselTZ) window.rxSyncTimezoneUi(window.RoxselTZ);
         }
@@ -842,7 +842,7 @@ export function buildOrganiserStudioScreens(slManifest) {
           + '<td><span class="badge ' + ev.tagCls + '">' + window.rxEsc(ev.priceText) + '</span></td>'
           + '<td class="tabular">' + ev.sold + ' / ' + ev.capacity + '</td>'
           + '<td><span class="badge ' + (isInc ? 'badge-slate' : 'badge-green') + '">' + (isInc ? 'Incomplete Draft' : 'Published') + '</span></td>'
-          + '<td style="display:flex;gap:6px;flex-wrap:wrap;"><a href="./event-create.html?edit=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-dark">Edit</a><a href="../01_public_web/event.html?event=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-outline">Preview</a></td></tr>';
+          + '<td><div class="rx-td-actions"><a href="./event-create.html?edit=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-dark">Edit</a><a href="../01_public_web/event.html?event=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-outline">Preview</a></div></td></tr>';
       }).join('');
       function renderDynamicCalendar() {
         var curList = ((window.RoxselStore && window.RoxselStore.getEvents()) || []).slice().sort(function(a, b){
@@ -974,10 +974,10 @@ export function buildOrganiserStudioScreens(slManifest) {
         <summary>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             <span class="badge badge-blue">Optional E-Ticket Designer</span>
-            <strong>Light Ticket Designer (Step 04 Preview · Admin EAN-13 Policy Synced)</strong>
+            <strong>Light Ticket Designer (Step 04 · Admin EAN-13 Policy Synced)</strong>
             <span class="rx-subtle">Customise e-ticket artwork, colours &amp; meal options</span>
           </div>
-          <a href="../assets/event-studio-v4.html" target="_blank" class="btn btn-sm btn-outline" onclick="event.stopPropagation()">Open Full Screen ↗</a>
+          <span class="btn btn-sm btn-outline">Expand / Collapse</span>
         </summary>
         <iframe data-rx-autoheight="1" src="../assets/event-studio-v4.html?embed=1&step=3" title="Roxsel Light Ticket Designer" loading="lazy" style="width:100%;height:780px;border:0;display:block;"></iframe>
       </details>`,
@@ -1308,7 +1308,7 @@ export function buildOrganiserStudioScreens(slManifest) {
       activeTop: 'promote',
       pageTitle: 'Promotions & Campaigns',
       subtitle: 'Create discount codes usable live at buyer checkout and manage SMS reminder campaigns.',
-      actionsHtml: '<a href="../assets/promotions-v7.html" target="_blank" class="btn btn-sm btn-outline">Open Full Screen ↗</a><button type="button" class="btn btn-sm btn-mint" onclick="document.getElementById(\'promoDrawer\').classList.add(\'is-open\')">+ Create Discount Code</button>',
+      actionsHtml: '<button type="button" class="btn btn-sm btn-mint" onclick="document.getElementById(\'promoDrawer\').classList.add(\'is-open\')">+ Create Discount Code</button>',
       content: `
       <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;padding:14px 18px;">
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
@@ -1674,7 +1674,7 @@ export function buildOrganiserStudioScreens(slManifest) {
       activeSettings: 'design',
       pageTitle: 'Box office design',
       subtitle: 'Customise your Box office, Listings page, and Event pages with live Desktop, Mobile & Full-screen previews.',
-      actionsHtml: '<div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn btn-sm btn-dark" onclick="setDesignDevice(\'desktop\',this)">Desktop</button><button type="button" class="btn btn-sm btn-outline" onclick="setDesignDevice(\'mobile\',this)">Mobile</button><a href="../01_public_web/organiser-profile.html" class="btn btn-sm btn-outline">Full screen ↗</a></div>',
+      actionsHtml: '<div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn btn-sm btn-dark" onclick="setDesignDevice(\'desktop\',this)">Desktop</button><button type="button" class="btn btn-sm btn-outline" onclick="setDesignDevice(\'mobile\',this)">Mobile</button><a href="../01_public_web/organiser-profile.html" class="btn btn-sm btn-outline">Public Storefront ↗</a></div>',
       content: `
       <div class="rx-design-grid">
         <div class="card" style="display:flex;flex-direction:column;gap:16px;">
@@ -2322,7 +2322,7 @@ export function buildOrganiserStudioScreens(slManifest) {
       activeTop: 'config',
       pageTitle: '',
       subtitle: '',
-      actionsHtml: `<a id="tcFullLink" href="../assets/ticket-config-v6.html" target="_blank" class="btn btn-sm btn-outline">Open Full Screen ↗</a>`,
+      actionsHtml: `<a href="./event-create.html" class="btn btn-sm btn-outline">&larr; Event Setup</a>`,
       content: `
       <iframe id="tcWorkbenchFrame" data-rx-autoheight="1" src="../assets/ticket-config-v6.html?embed=1" title="Roxsel Ticket Configuration Library" style="width:100%;height:900px;border:0;display:block;background:transparent;"></iframe>
 
@@ -2346,10 +2346,8 @@ export function buildOrganiserStudioScreens(slManifest) {
     scriptExtra: `
       (function(){
         var fr = document.getElementById('tcWorkbenchFrame');
-        var fl = document.getElementById('tcFullLink');
         var want = new URLSearchParams(window.location.search).get('event') || '';
         if (fr && want) fr.src = '../assets/ticket-config-v6.html?embed=1&event=' + encodeURIComponent(want);
-        if (fl && want) fl.href = '../assets/ticket-config-v6.html?event=' + encodeURIComponent(want);
       })();
       window.runAiTicketRec = function() {
         var q = (document.getElementById('aiTcPrompt').value || '').trim();

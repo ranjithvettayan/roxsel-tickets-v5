@@ -476,6 +476,7 @@ export function buildEmbedHookScript() {
   const astryxEmbedCss = `<style id="rx-astryx-embed-motion">:root{--rx-tempo:1;--duration-fast-min:calc(120ms * var(--rx-tempo));--duration-fast:calc(170ms * var(--rx-tempo));--duration-fast-max:calc(220ms * var(--rx-tempo));--ease-standard:cubic-bezier(0.24,1,0.4,1);--ease-entry:cubic-bezier(0.23,1,0.32,1);--radius-inner:8px;--radius-element:12px;--radius-container:16px;}button,.btn,.nav,.navitem,.tab,.chip{transition:background-color var(--duration-fast-min) ease,border-color var(--duration-fast-min) ease,color var(--duration-fast-min) ease;}button:active:not(:disabled),.btn:active:not(:disabled){transform:scale(0.985);}dialog,.modal{animation:rxEmbIn var(--duration-fast-max) var(--ease-entry) both;}@keyframes rxEmbIn{from{opacity:0;transform:translate3d(0,6px,0) scale(0.985);}to{opacity:1;transform:none;}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0.06s!important;animation-duration:0.06s!important;}}</style>`;
   const astryxEmbedJs = `<script id="rx-astryx-embed-sync">(function(){function apply(c,t){try{if(c)document.documentElement.setAttribute('data-motion',c);var n=parseFloat(t||'');if(!isNaN(n)&&n>=0.7&&n<=1.5)document.documentElement.style.setProperty('--rx-tempo',String(n));}catch(e){}}try{apply(localStorage.getItem('roxsel_motion_character'),localStorage.getItem('roxsel_motion_tempo'));}catch(e){}window.addEventListener('message',function(ev){if(ev&&ev.data&&ev.data.type==='rx-motion-sync')apply(ev.data.character,ev.data.tempo);});})();</script>`;
   return base
+    + `<script id="rx-embed-top-guard">(function(){try{if(window.self===window.top&&!/[?&](embed|standalone)=1/i.test(location.search||'')){var fn=(location.pathname.split('/').pop()||'').toLowerCase();var map={'pricing-v4.html':'../01_public_web/pricing.html','pricing-v5.html':'../01_public_web/pricing.html','feature-atlas-v1.html':'../01_public_web/features.html','how-it-works-v1.html':'../01_public_web/how-it-works.html','our-story-v1.html':'../01_public_web/about.html','my-tickets-wallet-v2.html':'../01_public_web/find-tickets.html','event-studio-v4.html':'../02_organiser_studio/event-create.html','promotions-v7.html':'../02_organiser_studio/promote.html','ticket-config-v6.html':'../02_organiser_studio/event-create.html','prepaid-payg-v2.html':'../02_organiser_studio/settings-fees-billing.html'};if(map[fn])window.location.replace(map[fn]);}}catch(e){}})();</script>`
     + `<style id="rx-embed-v4-fix">${EMBED_V4_FIX_CSS}</style>`
     + astryxEmbedCss
     + astryxEmbedJs
@@ -534,6 +535,7 @@ export function transformPricingV4Html(rawHtml) {
   html.rx-pr-embed body { background: transparent !important; }
   main, nav, footer { max-width: none !important; width: 100% !important; padding-inline: clamp(16px, 2.2vw, 36px) !important; }
   html.rx-pr-embed main { padding: 10px 0 28px !important; }
+  .price-basis { margin-top: 14px !important; margin-bottom: 6px !important; }
   /* Frame FAQ consistently inside the exact same card surface as Calculator & Features (fixes wide unboxed FAQ strip) */
   #faq { background: #25211e; border: 1px solid #4b3b33; border-radius: 14px; padding: 24px; }
   #faq h2 { margin-bottom: 10px; }
@@ -1200,8 +1202,9 @@ export function transformPromotionsV7Html(html) {
   out = out.replace(`+'<div class="footnote">Roxsel Tickets · Promotions prototype V2 · Fee promotions · Local data only · No live payment or inventory integration</div>'`, '');
   out = out.replace(
     `if(act==='ticket-ref'){dialog('Ticket configuration reference','<p>This standalone prototype uses a sample catalogue modelled on Version 6. Open your existing ticket configuration HTML separately.</p>','OK',()=>{});return}`,
-    `if(act==='ticket-ref'){try{if(window.parent&&window.parent!==window){var sl=event().roxselSlug;window.parent.location.href='./ticket-config.html'+(sl?'?event='+encodeURIComponent(sl):'');return;}}catch(err){}dialog('Ticket configuration reference','<p>Open Ticket Config from the Organiser Studio navbar to configure ticket types for this event.</p>','OK',()=>{});return}`
+    `if(act==='ticket-ref'){try{if(window.parent&&window.parent!==window){var sl=event().roxselSlug;window.parent.location.href='./event-create.html'+(sl?'?edit='+encodeURIComponent(sl):'');return;}}catch(err){}window.location.href='../02_organiser_studio/event-create.html';return}`
   );
+  out = out.replace(/<span class="num">↗<\/span>Ticket configuration</g, '<span class="num">↗</span>Event &amp; Tickets<');
   const parityCss = `<script id="rx-promo-embed-boot">(function(){try{if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('rx-pv7-embed');}catch(e){}})();</script>
   <style id="rx-promo-settings-parity">
     html,body{background:transparent!important;max-width:100%!important;overflow-x:clip!important;}
