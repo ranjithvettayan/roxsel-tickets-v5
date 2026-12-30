@@ -45,20 +45,20 @@ const GLOBAL_RUNTIME_JS = `
   window.rxSyncPricingCopy = function() {
     if (!window.RoxselStore || !window.RoxselStore.getPricingConfig) return;
     var pc = window.RoxselStore.getPricingConfig();
-    var payg = Number(pc.paygTicketFee || 0.45);
-    var seat = Number(pc.paygSeatFee || 0.65);
+    var ga = Number(pc.paygTicketFee != null ? pc.paygTicketFee : 0.50);
+    var seat = Number(pc.paygSeatFee != null ? pc.paygSeatFee : 1.00);
     var disc = Number(pc.charityDiscountPct || 30);
-    var charNet = +(payg * (1 - disc / 100)).toFixed(2);
-    var prepaid = Number(pc.prepaidFrom || 0.20);
-    var printed = Number(pc.printedFee || 0.10);
-    document.querySelectorAll('[data-rx-fee-payg]').forEach(function(el) { el.textContent = '£' + payg.toFixed(2); });
+    var charNet = +(ga * (1 - disc / 100)).toFixed(2);
+    var printed = Number(pc.printedFee != null ? pc.printedFee : 0.10);
+    var customDes = Number(pc.customDesignFee != null ? pc.customDesignFee : 0.10);
+    document.querySelectorAll('[data-rx-fee-payg]').forEach(function(el) { el.textContent = '£' + ga.toFixed(2); });
     document.querySelectorAll('[data-rx-fee-seat]').forEach(function(el) { el.textContent = '£' + seat.toFixed(2); });
     document.querySelectorAll('[data-rx-fee-charity]').forEach(function(el) { el.textContent = '£' + charNet.toFixed(2); });
     document.querySelectorAll('[data-rx-fee-disc]').forEach(function(el) { el.textContent = String(disc) + '%'; });
-    document.querySelectorAll('[data-rx-fee-prepaid]').forEach(function(el) { el.textContent = '£' + prepaid.toFixed(2); });
+    document.querySelectorAll('[data-rx-fee-design]').forEach(function(el) { el.textContent = '£' + customDes.toFixed(2); });
     document.querySelectorAll('[data-rx-fee-printed]').forEach(function(el) { el.textContent = '£' + printed.toFixed(2); });
     var boPaidLabel = document.getElementById('rxBoPaidRateTxt');
-    if (boPaidLabel) boPaidLabel.textContent = 'Paid (from £' + payg.toFixed(2) + ')';
+    if (boPaidLabel) boPaidLabel.textContent = 'Paid (£' + ga.toFixed(2) + ' GA / £' + seat.toFixed(2) + ' Seated)';
   };
 
   window.rxSyncTimezoneUi = function(tz) {
@@ -576,12 +576,12 @@ const GLOBAL_RUNTIME_JS = `
     u.textContent = msg;
     box.appendChild(u);
 
-    var pc = (window.RoxselStore && window.RoxselStore.getPricingConfig && window.RoxselStore.getPricingConfig()) || { paygTicketFee: 0.45, paygSeatFee: 0.65, charityDiscountPct: 30, prepaidFrom: 0.20, printedFee: 0.10 };
+    var pc = (window.RoxselStore && window.RoxselStore.getPricingConfig && window.RoxselStore.getPricingConfig()) || { paygTicketFee: 0.50, paygSeatFee: 1.00, charityDiscountPct: 30, customDesignFee: 0.10, printedFee: 0.10 };
     var cNet = (pc.paygTicketFee * (1 - pc.charityDiscountPct / 100)).toFixed(2);
     var lower = msg.toLowerCase();
-    var reply = 'Guided preview only (no live AI service connected). Try asking about pricing, seating, finding tickets, Klarna via Stripe, or organiser readiness.';
+    var reply = 'Guided preview only (no live AI service connected). Try asking about flat event-type pricing, seating, finding tickets, Klarna via Stripe, or organiser readiness.';
     if (lower.indexOf('price') >= 0 || lower.indexOf('fee') >= 0 || lower.indexOf('charity') >= 0) {
-      reply = 'Free events pay £0.00 platform fees. Paid GA tickets are £' + Number(pc.paygTicketFee).toFixed(2) + ' (reserved seating £' + Number(pc.paygSeatFee).toFixed(2) + '), prepaid credits from £' + Number(pc.prepaidFrom).toFixed(2) + ', printed tickets £' + Number(pc.printedFee).toFixed(2) + '. Verified charities receive ' + pc.charityDiscountPct + '% off (£' + cNet + ' net GA).';
+      reply = 'Free events pay £0.00 platform fees. Paid GA tickets are £' + Number(pc.paygTicketFee).toFixed(2) + ' and Reserved Seating £' + Number(pc.paygSeatFee).toFixed(2) + ' (no prepaid credit purchases required). Own ticket design & printed tickets are £' + Number(pc.printedFee).toFixed(2) + '. Charities receive up to 100% discount (default ' + pc.charityDiscountPct + '% off, £' + cNet + ' net GA).';
     } else if (lower.indexOf('klarna') >= 0 || lower.indexOf('bnpl') >= 0 || lower.indexOf('pay') >= 0) {
       reply = 'Roxsel supports card, Apple/Google Pay, Bank Transfer (BACS), and planned Klarna via Stripe acquiring infrastructure (subject to merchant eligibility & activation).';
     } else if (lower.indexOf('ticket') >= 0 || lower.indexOf('find') >= 0 || lower.indexOf('otp') >= 0) {
@@ -673,20 +673,23 @@ const GLOBAL_RUNTIME_JS = `
     if (d) d.classList.toggle('is-open');
   };
   window.rxSyncSideControls = function() {
-    var curTheme = 'petrol', curSurface = 'light', curBanner = 'images', curConcept = '0', curCustomImg = '';
+    var curTheme = 'petrol', curSurface = 'light', curLayout = 'boxed', curBanner = 'images', curConcept = '0', curCustomImg = '';
     try {
       curTheme = localStorage.getItem('roxsel_site_theme') || 'petrol';
       curSurface = localStorage.getItem('roxsel_site_surface') || 'light';
+      curLayout = localStorage.getItem('roxsel_site_layout') || 'boxed';
       curBanner = localStorage.getItem('roxsel_hero_banner_mode') || 'images';
       curConcept = localStorage.getItem('roxsel_hero_concept') || '0';
       curCustomImg = localStorage.getItem('roxsel_hero_custom_img') || '';
     } catch (e) {}
     document.documentElement.setAttribute('data-theme', curTheme);
     document.documentElement.setAttribute('data-surface', curSurface);
+    document.documentElement.setAttribute('data-layout', curLayout);
     document.querySelectorAll('iframe[data-rx-autoheight]').forEach(function(fr) {
       try { if (fr.contentWindow) fr.contentWindow.postMessage({ type: 'rx-theme-sync', theme: curTheme, surface: curSurface }, '*'); } catch (e) {}
     });
     document.querySelectorAll('[data-rx-theme-opt]').forEach(function(btn) { btn.classList.toggle('is-selected', btn.getAttribute('data-rx-theme-opt') === curTheme); });
+    document.querySelectorAll('[data-rx-layout-opt]').forEach(function(btn) { btn.classList.toggle('is-selected', btn.getAttribute('data-rx-layout-opt') === curLayout); });
     document.querySelectorAll('[data-rx-surface-opt]').forEach(function(btn) { btn.classList.toggle('is-selected', btn.getAttribute('data-rx-surface-opt') === curSurface); });
     document.querySelectorAll('[data-rx-surface-toggle]').forEach(function(btn) {
       var isDark = curSurface === 'dark';
@@ -733,6 +736,7 @@ const GLOBAL_RUNTIME_JS = `
     }
   };
   window.rxSetSiteTheme = function(t) { try { localStorage.setItem('roxsel_site_theme', t); } catch (e) {} window.rxSyncSideControls(); window.rxToast('Theme applied across all pages: ' + t, 'success'); };
+  window.rxSetLayoutMode = function(l) { var m = (l === 'full') ? 'full' : 'boxed'; try { localStorage.setItem('roxsel_site_layout', m); } catch (e) {} window.rxSyncSideControls(); window.rxToast('Screen layout: ' + (m === 'boxed' ? 'Boxed (1280px)' : 'Full-Width'), 'success'); };
   window.rxSetSurfaceMode = function(s) { try { localStorage.setItem('roxsel_site_surface', s); } catch (e) {} window.rxSyncSideControls(); window.rxToast('Surface mode: ' + s, 'success'); };
   window.rxToggleSurfaceMode = function() { var cur = 'light'; try { cur = localStorage.getItem('roxsel_site_surface') || 'light'; } catch (e) {} window.rxSetSurfaceMode(cur === 'dark' ? 'light' : 'dark'); };
   window.rxSetBannerMode = function(m) { try { localStorage.setItem('roxsel_hero_banner_mode', m); } catch (e) {} window.rxSyncSideControls(); window.rxToast('Banner mode saved: ' + m, 'info'); };
@@ -764,7 +768,7 @@ export function renderHtmlDocument({
 <link rel="preload" as="font" type="font/ttf" href="${ap}/fonts/Manrope-Variable.ttf" crossorigin>
 <link rel="preload" as="font" type="font/ttf" href="${ap}/fonts/DMSans-Variable.ttf" crossorigin>
 <style>html[data-surface="dark"],html[data-surface="dark"] body{background:#0b1118;color-scheme:dark}</style>
-<script>(function(){try{var t=localStorage.getItem('roxsel_site_theme');if(t)document.documentElement.setAttribute('data-theme',t);var s=localStorage.getItem('roxsel_site_surface');if(s)document.documentElement.setAttribute('data-surface',s);}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem('roxsel_site_theme');if(t)document.documentElement.setAttribute('data-theme',t);var s=localStorage.getItem('roxsel_site_surface');if(s)document.documentElement.setAttribute('data-surface',s);var l=localStorage.getItem('roxsel_site_layout')||'boxed';document.documentElement.setAttribute('data-layout',l);}catch(e){}})();</script>
 <script src="${ap}/astryx-motion-v4.js" defer></script>
 ${includeSeatLayerStages ? `<link rel="preconnect" href="https://api.seatlayer.io" crossorigin>\n<link rel="preconnect" href="https://cdn.seatlayer.io" crossorigin>` : ''}
 ${headExtra}
@@ -893,6 +897,13 @@ function renderChatWidgetHtml() {
       </div>
     </div>
     <div>
+      <div style="font-size:11px;font-weight:700;color:var(--slate);margin-bottom:6px;">SCREEN LAYOUT FORMAT</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="rx-pill-choice" data-rx-layout-opt="boxed" onclick="window.rxSetLayoutMode('boxed')">Boxed (Default)</button>
+        <button type="button" class="rx-pill-choice" data-rx-layout-opt="full" onclick="window.rxSetLayoutMode('full')">Full-Width</button>
+      </div>
+    </div>
+    <div>
       <div style="font-size:11px;font-weight:700;color:var(--slate);margin-bottom:6px;">HERO CONCEPT &amp; HEADLINE</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <button type="button" class="rx-pill-choice" data-rx-concept-opt="0" onclick="window.rxSetHeroConcept(0)">Moment Count</button>
@@ -953,7 +964,7 @@ function renderPublicOverlaysHtml(inSubdir = true) {
           <input id="rxPopupLast" type="text" class="input" placeholder="Last name">
           <input id="rxPopupPhone" type="tel" class="input" style="grid-column:1 / -1;" placeholder="Telephone (+447700900123, optional)">
         </div>
-        <input id="rxPopupEmail" type="email" required class="input" value="ananya.patel@example.co.uk" placeholder="Email address">
+        <input id="rxPopupEmail" type="email" maxlength="254" required class="input" value="ananya.patel@example.co.uk" placeholder="Email address">
         <div id="rxAuthOtpWrap" style="display:none;">
           <input id="rxPopupOtp" type="text" inputmode="numeric" maxlength="6" class="input" placeholder="Enter 6-digit code (sandbox: 123456)">
           <div class="rx-otp-spam-note" style="margin-top:6px;padding:7px 10px;border-radius:6px;background:#fef3c7;color:#92400e;font-size:11px;line-height:1.4;">
@@ -1003,7 +1014,7 @@ function renderPublicOverlaysHtml(inSubdir = true) {
               <input id="rxBoFreeYes" type="radio" name="rxBoMode" checked> <span><strong>Free (£0)</strong> · No Stripe needed</span>
             </label>
             <label class="rx-radio-card" style="flex:1;min-width:190px;display:flex;gap:8px;align-items:center;padding:9px 12px;border-radius:7px;cursor:pointer;font-size:12.5px;" onclick="this.parentElement.querySelectorAll('.rx-radio-card').forEach(function(c){c.classList.remove('is-active')});this.classList.add('is-active');">
-              <input type="radio" name="rxBoMode"> <span><strong id="rxBoPaidRateTxt">Paid (from £0.45)</strong> · <span data-rx-fee-disc>30%</span> charity off</span>
+              <input type="radio" name="rxBoMode"> <span><strong id="rxBoPaidRateTxt">Paid (£0.50 GA / £1.00 Seated)</strong> · <span data-rx-fee-disc>30%</span> charity off</span>
             </label>
           </div>
         </div>
@@ -1111,7 +1122,7 @@ function renderPublicOverlaysHtml(inSubdir = true) {
   ${renderChatWidgetHtml()}`;
 }
 
-export function publicShell({ active = 'home', inSubdir = true, content, announcementNote = 'Free events pay £0 Roxsel fees · Auto local currency & timezone' }) {
+export function publicShell({ active = 'home', inSubdir = true, content, announcementNote = 'Free events £0 · GA £0.50 · Seated £1.00 · Auto local currency & timezone' }) {
   const pub = inSubdir ? '../01_public_web' : './01_public_web';
   return `
   <header id="top" class="sig-header">
@@ -1143,6 +1154,7 @@ export function publicShell({ active = 'home', inSubdir = true, content, announc
       <nav id="sigNavLinks" class="sig-nav-links" aria-label="Main navigation">
         <a href="${pub}/events.html" class="${active === 'events' ? 'is-active' : ''}">Discover Events</a>
         <a href="${pub}/pricing.html" class="${active === 'pricing' ? 'is-active' : ''}">Pricing</a>
+        <a href="${pub}/resale.html" class="${active === 'resale' ? 'is-active' : ''}">Resale</a>
         <a href="${pub}/features.html" class="${active === 'features' ? 'is-active' : ''}">Features</a>
         <a href="${pub}/how-it-works.html" class="${active === 'how-it-works' ? 'is-active' : ''}">How it Works</a>
         <a href="${pub}/find-tickets.html" class="${active === 'find' ? 'is-active' : ''}">My Tickets</a>
@@ -1194,6 +1206,7 @@ export function publicShell({ active = 'home', inSubdir = true, content, announc
           <a href="${pub}/faq.html">Help centre &amp; FAQs</a>
           <a href="${pub}/about.html">About Roxsel Limited</a>
           <a href="${pub}/find-tickets.html">Find my tickets</a>
+          <a href="${pub}/resale.html">Tickets for resale</a>
           <a href="${pub}/priority-access.html">Priority Access</a>
           <a href="${pub}/login.html" onclick="if(window.rxOpenAuthModal){event.preventDefault();window.rxOpenAuthModal('login');}">My account</a>
         </div>
@@ -1285,7 +1298,6 @@ export function studioShell({
     ['journey', 'Journey', 'journey.html'],
     ['events', 'Events', 'events.html'],
     ['seller', 'Seller Connect', 'seller-connect.html'],
-    ['config', 'Ticket Config', 'ticket-config.html'],
     ['orders', 'Orders', 'orders.html'],
     ['promote', 'Promote', 'promote.html'],
     ['reports', 'Reports', 'reports.html'],

@@ -130,6 +130,12 @@ function checkPage(filePath) {
   if (/checkout\.html\?free=1["']/.test(html)) {
     ERRORS.push(`QA regression (C-4): checkout.html?free=1 missing &event=<slug> in ${rel}`);
   }
+  if (/type="email"[^>]*maxlength="180"/i.test(html)) {
+    ERRORS.push(`QA regression (D01): stale email maxlength="180" (must be 254) in ${rel}`);
+  }
+  if (/\/01_public_web\/resale\.html/i.test(html) === false && rel === '01_public_web/index.html' && !/resale\.html/.test(html)) {
+    ERRORS.push(`Missing link to guest Resale Portal (resale.html) in ${rel}`);
+  }
   if (rel === '01_public_web/contact.html' && /value="Ranjith Silva"/.test(html)) {
     ERRORS.push(`QA regression (M-13): contact.html still pre-fills Ranjith Silva`);
   }

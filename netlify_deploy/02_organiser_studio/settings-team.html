@@ -9,7 +9,7 @@
 <link rel="preload" as="font" type="font/ttf" href="../assets/fonts/Manrope-Variable.ttf" crossorigin>
 <link rel="preload" as="font" type="font/ttf" href="../assets/fonts/DMSans-Variable.ttf" crossorigin>
 <style>html[data-surface="dark"],html[data-surface="dark"] body{background:#0b1118;color-scheme:dark}</style>
-<script>(function(){try{var t=localStorage.getItem('roxsel_site_theme');if(t)document.documentElement.setAttribute('data-theme',t);var s=localStorage.getItem('roxsel_site_surface');if(s)document.documentElement.setAttribute('data-surface',s);}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem('roxsel_site_theme');if(t)document.documentElement.setAttribute('data-theme',t);var s=localStorage.getItem('roxsel_site_surface');if(s)document.documentElement.setAttribute('data-surface',s);var l=localStorage.getItem('roxsel_site_layout')||'boxed';document.documentElement.setAttribute('data-layout',l);}catch(e){}})();</script>
 <script src="../assets/astryx-motion-v4.js" defer></script>
 
 <style>
@@ -62,7 +62,7 @@
           <span>Studio</span>
         </a>
         <nav class="rx-studio-nav" aria-label="Organiser studio primary">
-          <a href="index.html" class="">Overview</a><a href="journey.html" class="">Journey <span id="studioJourneyNavBadge" class="badge">7/7</span></a><a href="events.html" class="">Events</a><a href="seller-connect.html" class="">Seller Connect</a><a href="ticket-config.html" class="">Ticket Config</a><a href="orders.html" class="">Orders</a><a href="promote.html" class="">Promote</a><a href="reports.html" class="">Reports</a>
+          <a href="index.html" class="">Overview</a><a href="journey.html" class="">Journey <span id="studioJourneyNavBadge" class="badge">7/7</span></a><a href="events.html" class="">Events</a><a href="seller-connect.html" class="">Seller Connect</a><a href="orders.html" class="">Orders</a><a href="promote.html" class="">Promote</a><a href="reports.html" class="">Reports</a>
           <a href="./settings-basics.html" class="is-active">Settings</a>
         </nav>
       </div>
@@ -162,6 +162,13 @@
         <button type="button" class="rx-pill-choice" data-rx-theme-opt="gold" onclick="window.rxSetSiteTheme('gold')"><span class="rx-swatch" style="background:#b45309;"></span>Champagne</button>
         <button type="button" class="rx-pill-choice" data-rx-theme-opt="ignite" onclick="window.rxSetSiteTheme('ignite')"><span class="rx-swatch" style="background:#F45119;"></span>Ignite Orange</button>
         <button type="button" class="rx-pill-choice" data-rx-theme-opt="imperial" onclick="window.rxSetSiteTheme('imperial')"><span class="rx-swatch" style="background:#14263E;"></span>Signature Imperial</button>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:700;color:var(--slate);margin-bottom:6px;">SCREEN LAYOUT FORMAT</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="rx-pill-choice" data-rx-layout-opt="boxed" onclick="window.rxSetLayoutMode('boxed')">Boxed (Default)</button>
+        <button type="button" class="rx-pill-choice" data-rx-layout-opt="full" onclick="window.rxSetLayoutMode('full')">Full-Width</button>
       </div>
     </div>
     <div>
@@ -379,12 +386,35 @@
       + '<rect width="' + vb + '" height="' + vb + '" fill="#ffffff"/>' + rects + '</svg>';
   };
 
+  function slugifyEventUrl(title, seqId) {
+    var clean = String(title || 'event')
+      .normalize('NFKD')
+      .replace(/[\u0000-\u001F\u007F]/g, '')
+      .replace(/[^A-Za-z0-9\s-]/g, ' ')
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, '-')
+      .replace(/-+/g, '-')
+      .replace(/^-|-$/g, '')
+      .slice(0, 34)
+      .replace(/-$/g, '');
+    if (!clean) clean = 'roxsel-event';
+    var suffix = seqId ? ('e' + String(seqId)) : ('e' + String(Date.now()).slice(-4));
+    return (clean + '-' + suffix).slice(0, 48);
+  }
+
+  function relOrderDate(daysAgo, hhmm) {
+    var d = new Date(Date.now() - (daysAgo * 86400000));
+    return d.toISOString().slice(0, 10) + ' ' + (hhmm || '14:15');
+  }
+
   function defaultState() {
     return {
-      schemaVersion: 3,
+      schemaVersion: 4,
       _savedAt: 0,
       charityApproved: true,
       vipTierOnSale: true,
+      nextEventSeq: 106,
       nextTicketSeq: 128,
       nextOrderSeq: 126,
       activeRoleEmail: '',
@@ -425,20 +455,25 @@
         }
       },
       pricingConfig: {
-        version: 'UK-draft-v4',
-        effectiveDate: '2026-12-07',
+        version: 'UK-draft-v5-combined-processing',
+        effectiveDate: '2026-12-28',
+        pricingModel: 'event-type',
         freeFee: 0,
-        paygTicketFee: 0.45,
-        paygSeatFee: 0.65,
-        lowValueThreshold: 5.00,
-        lowValueFee: 0.20,
-        prepaidFrom: 0.20,
+        paygTicketFee: 0.50,
+        paygSeatFee: 1.00,
+        customDesignFee: 0.10,
         printedFee: 0.10,
+        eventProAnnualThreshold: 3000,
+        roxselProcessingBps: 200,
+        roxselProcessingFixed: 20,
+        lowValueThreshold: 0,
+        lowValueFee: 0,
+        prepaidFrom: 0,
         charityDiscountPct: 30,
         domainFee: 0,
-        processingMarkupBps: 20,
+        processingMarkupBps: 0,
         vatPct: 20,
-        fixedOrderFee: 1.50
+        fixedOrderFee: 0
       },
       sessions: {
         buyer: { email: 'ananya.patel@example.co.uk', name: 'Ananya Patel', active: false },
@@ -593,7 +628,7 @@
           paymentMethod: 'Stripe Card',
           inventoryCounted: true,
           status: 'Paid',
-          createdAt: '2026-11-29 14:12',
+          createdAt: relOrderDate(0, '10:22'),
           tickets: [
             { ticketNumber: '0000125', barcode: '0400000000015', code: 'RXT1:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8', label: 'B7', category: 'Royal VIP Box', attendee: 'Ananya Patel', admitted: false, gateTime: '' },
             { ticketNumber: '0000126', barcode: '0400000000022', code: 'RXT1:BBECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh9', label: 'B8', category: 'Royal VIP Box', attendee: 'Rohan Patel', admitted: true, gateTime: '19:02:14' }
@@ -616,7 +651,7 @@
           paymentMethod: 'Offline BACS',
           inventoryCounted: false,
           status: 'Awaiting Bank Transfer',
-          createdAt: '2026-11-30 09:40',
+          createdAt: relOrderDate(12, '09:40'),
           tickets: [
             { ticketNumber: '0000124', barcode: '0400000000039', code: 'RXT1:CCECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHiA', label: 'Family Pack #1', category: 'Family 4-Pack', attendee: 'David Mensah', admitted: false, gateTime: '' }
           ]
@@ -638,7 +673,7 @@
           paymentMethod: 'Free Order',
           inventoryCounted: true,
           status: 'Paid (£0 Fee)',
-          createdAt: '2026-11-25 18:05',
+          createdAt: relOrderDate(42, '18:05'),
           tickets: [
             { ticketNumber: '0000123', barcode: '0400000000046', code: 'RXT1:DDECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHiB', label: 'General #1', category: 'Free Admission', attendee: 'Ananya Patel', admitted: false, gateTime: '' }
           ]
@@ -699,8 +734,43 @@
         orderFee: 1.50,
         taxLabel: 'VAT (20%)',
         taxMode: 'Inclusive',
-        emailTemplate: 'Default confirmation email with QR + EAN-13 credentials'
-      }
+        emailTemplate: 'Default confirmation email with QR + EAN-13 credentials',
+        tplEventConfirm: 'Event "{{event_name}}" published on {{date_uk}} ({{timezone}}). Live storefront link: {{event_url}}.',
+        tplOrderConfirm: 'Your tickets for {{event_name}} are ready — Order #{{order_number}}. Show your QR or EAN-13 pass at the gate.',
+        tplPrivateInvite: 'You are invited to {{event_name}} with Priority Access code {{invite_code}}. Claim seats before {{release_end}}.',
+        tplInviteReminder: 'Reminder: Your Priority Access window for {{event_name}} closes soon ({{release_end}}).'
+      },
+      barcodeConfig: {
+        defaultCountryFormats: { GB: 'ean13', US: 'upca', IE: 'ean13', EU: 'ean13', AU: 'ean13', LK: 'ean13', IN: 'ean13' },
+        qrModel: 2,
+        orgOverrides: {}
+      },
+      moduleControls: {
+        global: { priorityAccess: false, resale: true, support: true },
+        orgGrants: { 'ops@smokearts.org': { priorityAccess: true, resale: true, support: true } },
+        orgSwitches: { 'ops@smokearts.org': { priorityAccess: true, resale: true, support: true } },
+        waitlistQuotaPerOrg: 5000
+      },
+      promoTemplates: [
+        { id: 'TPL-EARLY-PCT', name: 'Early Bird Percentage Off', type: 'pct', defaultValue: 15, minVal: 5, maxVal: 50, scope: 'All Paid Tiers', approved: true },
+        { id: 'TPL-PATRON-PCT', name: 'Patron / Member Discount', type: 'pct', defaultValue: 10, minVal: 5, maxVal: 40, scope: 'Category Specific', approved: true },
+        { id: 'TPL-FIXED-GBP', name: 'Fixed Ticket Reduction (£)', type: 'fixed', defaultValue: 5, minVal: 1, maxVal: 50, scope: 'Standard & VIP', approved: true },
+        { id: 'TPL-GROUP-BOGO', name: 'Group Offer (Buy X Get Y Free)', type: 'bogo', defaultValue: 1, minVal: 1, maxVal: 3, scope: 'GA / Family Packs', approved: true }
+      ],
+      globalDocuments: [
+        { id: 'DOC-TERMS', purpose: 'Platform Terms of Service', version: 'v4.2', updated: '2026-12-24', mandatory: true, summary: 'Mandatory contractual terms governing ticket sales and buyer obligations.' },
+        { id: 'DOC-PRIVACY', purpose: 'Global Privacy & Cookie Notice', version: 'v4.0', updated: '2026-12-24', mandatory: true, summary: 'ICO / UK GDPR / EU / US / AU privacy statement separating platform and organiser processing.' },
+        { id: 'DOC-SVC-AGR', purpose: 'Organiser Service Agreement', version: 'v5.0', updated: '2026-12-28', mandatory: true, summary: 'Reflects 28 Dec Flat Event-Type Fee Schedule (£0 Free · £0.50 GA · £1.00 Seated).' }
+      ],
+      resaleListings: [
+        { id: 'RSL-401', eventKey: 'autumn-gala-2026', eventName: 'Autumn Gala & Symphonic Sessions', venue: 'Royal Albert Hall, London', iso: '2026-11-20T19:30:00Z', vtz: 'Europe/London', currency: 'GBP', category: 'Stalls Orchestra', seatLabel: 'Row G Seat 14', faceValue: 55.00, askPrice: 52.00, sellerMask: 'M***w@example.co.uk', status: 'Available' },
+        { id: 'RSL-402', eventKey: 'autumn-gala-2026', eventName: 'Autumn Gala & Symphonic Sessions', venue: 'Royal Albert Hall, London', iso: '2026-11-20T19:30:00Z', vtz: 'Europe/London', currency: 'GBP', category: 'Royal VIP Box', seatLabel: 'Box C Seat 03', faceValue: 110.00, askPrice: 110.00, sellerMask: 'P***a@example.co.uk', status: 'Available' },
+        { id: 'RSL-403', eventKey: 'london-festival-2026', eventName: 'London Bollywood & Folk Fusion Night', venue: 'Troxy Hall, London', iso: '2026-12-12T18:30:00Z', vtz: 'Europe/London', currency: 'GBP', category: 'Grand Circle', seatLabel: 'Circle Row D Seat 08', faceValue: 34.00, askPrice: 30.00, sellerMask: 'S***n@example.co.uk', status: 'Available' }
+      ],
+      helpCases: [
+        { id: 'HLP-901', actor: 'ananya.patel@example.co.uk', topic: 'Seat transfer query', summary: 'Buyer asked how to transfer Row G seat via My Tickets.', status: 'Open', updated: '2026-12-27T11:20:00Z' },
+        { id: 'HLP-902', actor: 'ops@smokearts.org', topic: 'Enable Priority Access request', summary: 'Smoke Arts requested Priority Access & Resale access for Spring 2027 Gala.', status: 'In Review', updated: '2026-12-28T09:10:00Z' }
+      ]
     };
   }
 
@@ -723,6 +793,16 @@
       }
     } catch (e) {}
     if (best) {
+      if (Number(best.schemaVersion || 0) < 4 || String((best.pricingConfig && best.pricingConfig.version) || '').indexOf('v4') >= 0) {
+        best.schemaVersion = 4;
+        best.pricingConfig = Object.assign({}, def.pricingConfig);
+        best.orders = best.orders || def.orders;
+        if (Array.isArray(best.orders)) {
+          var byId = {};
+          def.orders.forEach(function(o) { byId[o.id] = o.createdAt; });
+          best.orders.forEach(function(o) { if (byId[o.id]) o.createdAt = byId[o.id]; });
+        }
+      }
       best.sessions = Object.assign({}, def.sessions, best.sessions || {});
       best.pricingConfig = Object.assign({}, def.pricingConfig, best.pricingConfig || {});
       best.organiserJourneys = (best.organiserJourneys && typeof best.organiserJourneys === 'object') ? best.organiserJourneys : def.organiserJourneys;
@@ -735,6 +815,12 @@
       best.userTypes = Array.isArray(best.userTypes) ? best.userTypes : [];
       best.boxOffice = Object.assign({}, def.boxOffice, best.boxOffice || {});
       best.locale = Object.assign({}, def.locale, best.locale || {});
+      best.barcodeConfig = Object.assign({}, def.barcodeConfig, best.barcodeConfig || {});
+      best.moduleControls = Object.assign({}, def.moduleControls, best.moduleControls || {});
+      best.promoTemplates = Array.isArray(best.promoTemplates) ? best.promoTemplates : def.promoTemplates;
+      best.globalDocuments = Array.isArray(best.globalDocuments) ? best.globalDocuments : def.globalDocuments;
+      best.resaleListings = Array.isArray(best.resaleListings) ? best.resaleListings : def.resaleListings;
+      best.helpCases = Array.isArray(best.helpCases) ? best.helpCases : def.helpCases;
       return best;
     }
     return def;
@@ -801,13 +887,13 @@
     savePricingConfig: function(patch, actor) {
       var st = load();
       var next = Object.assign({}, defaultState().pricingConfig, st.pricingConfig || {}, patch || {});
-      ['freeFee', 'paygTicketFee', 'paygSeatFee', 'lowValueFee', 'prepaidFrom', 'printedFee', 'fixedOrderFee', 'charityDiscountPct', 'vatPct'].forEach(function(k) {
+      ['freeFee', 'paygTicketFee', 'paygSeatFee', 'customDesignFee', 'printedFee', 'eventProAnnualThreshold', 'roxselProcessingBps', 'roxselProcessingFixed', 'charityDiscountPct', 'vatPct', 'domainFee'].forEach(function(k) {
         var n = Number(next[k]);
         if (!isFinite(n) || n < 0) next[k] = defaultState().pricingConfig[k];
       });
       next.effectiveDate = new Date().toISOString().slice(0, 10);
       st.pricingConfig = next;
-      logAudit(st, actor || 'Platform Super Admin', 'Updated pricing configuration (' + (st.pricingConfig.version || 'UK-draft-v4') + '): GA £' + Number(st.pricingConfig.paygTicketFee).toFixed(2) + ', Seat £' + Number(st.pricingConfig.paygSeatFee).toFixed(2), 'Published');
+      logAudit(st, actor || 'Platform Super Admin', 'Updated pricing configuration (' + (st.pricingConfig.version || 'UK-draft-v5-combined-processing') + '): GA £' + Number(st.pricingConfig.paygTicketFee).toFixed(2) + ', Seated £' + Number(st.pricingConfig.paygSeatFee).toFixed(2), 'Published');
       save(st);
       try { document.dispatchEvent(new CustomEvent('roxsel:pricingchange', { detail: st.pricingConfig })); } catch (e) {}
       return st.pricingConfig;
@@ -863,6 +949,7 @@
       return !!(reg && reg.hasBoxOffice);
     },
 
+    slugifyEventUrl: slugifyEventUrl,
     getEvents: function() { return load().events; },
     getEvent: function(slug) {
       var evs = load().events;
@@ -875,12 +962,16 @@
       var sym = CUR_SYM[cur] || '£';
       var isFree = priceNum <= 0;
       var status = (ev.status === 'Draft' || ev.status === 'incomplete') ? 'incomplete' : (ev.status || 'published');
+      var seq = Number(st.nextEventSeq || 106);
+      st.nextEventSeq = seq + 1;
+      var safeSlug = ev.slug ? slugifyEventUrl(ev.slug, '') : slugifyEventUrl(ev.title, seq);
       var newEv = {
-        slug: ev.slug || ('ev-' + Date.now()),
+        slug: safeSlug,
         title: ev.title || 'Untitled Event',
         venue: ev.venue || 'TBC',
         cat: isFree ? 'free' : 'music',
         iso: ev.iso || null,
+        endIso: ev.endIso || null,
         vtz: ev.vtz || 'Europe/London',
         currency: cur,
         priceFrom: priceNum,
@@ -896,12 +987,49 @@
         sold: 0,
         status: status,
         description: ev.description || '',
-        hasSeatMap: ev.hasSeatMap !== false
+        hasSeatMap: ev.hasSeatMap !== false,
+        customDesign: !!ev.customDesign,
+        ticketTiers: Array.isArray(ev.ticketTiers) ? ev.ticketTiers : [
+          { id: 't1', name: isFree ? 'Free Admission' : (ev.hasSeatMap !== false ? 'Reserved Seating' : 'General Admission'), kind: ev.hasSeatMap !== false ? 'seat' : 'ga', price: priceNum, cap: Math.max(1, Number(ev.capacity || 500)), sold: 0, mealOption: 'None' }
+        ]
       };
       st.events.unshift(newEv);
-      logAudit(st, (st.sessions.organiser && st.sessions.organiser.email) || 'Organiser Studio', (status === 'incomplete' ? 'Saved draft event: ' : 'Published event: ') + newEv.title + ' (' + newEv.priceText + ')', status);
+      logAudit(st, (st.sessions.organiser && st.sessions.organiser.email) || 'Organiser Studio', (status === 'incomplete' ? 'Saved draft event: ' : 'Published event: ') + newEv.title + ' (' + newEv.priceText + ', slug /' + safeSlug + ')', status);
       save(st);
       return newEv;
+    },
+    updateEvent: function(slug, patch) {
+      var st = load();
+      var ev = st.events.find(function(e) { return e.slug === slug; });
+      if (!ev) return { error: 'Event not found' };
+      var hasSales = Number(ev.sold || 0) > 0;
+      if (patch.title) ev.title = String(patch.title).trim();
+      if (patch.venue) ev.venue = String(patch.venue).trim();
+      if (patch.vtz) ev.vtz = String(patch.vtz).trim();
+      if (patch.iso !== undefined) ev.iso = patch.iso;
+      if (patch.endIso !== undefined) ev.endIso = patch.endIso;
+      if (patch.description !== undefined) ev.description = String(patch.description || '');
+      if (patch.passcode !== undefined) { ev.passcode = String(patch.passcode || ''); ev.isPrivate = !!ev.passcode; }
+      if (patch.status) ev.status = (patch.status === 'incomplete' || patch.status === 'Draft') ? 'incomplete' : 'published';
+      if (patch.customDesign !== undefined) ev.customDesign = !!patch.customDesign;
+      if (Array.isArray(patch.ticketTiers) && patch.ticketTiers.length) ev.ticketTiers = patch.ticketTiers;
+      if (patch.capacity !== undefined) {
+        var reqCap = Math.max(Number(ev.sold || 0), Number(patch.capacity || 1));
+        ev.capacity = reqCap;
+      }
+      if (!hasSales && patch.price !== undefined) {
+        var p = Number(patch.price || 0);
+        var cur = ev.currency || 'GBP';
+        var sym = CUR_SYM[cur] || '£';
+        ev.priceFrom = p;
+        ev.isFree = p <= 0;
+        ev.cat = ev.isFree ? 'free' : 'music';
+        ev.priceText = ev.isFree ? 'FREE (' + sym + '0.00)' : ('From ' + sym + p.toFixed(cur === 'LKR' || cur === 'INR' ? 0 : 2));
+      }
+      if (!hasSales && patch.hasSeatMap !== undefined) ev.hasSeatMap = !!patch.hasSeatMap;
+      logAudit(st, (st.sessions.organiser && st.sessions.organiser.email) || 'Organiser Studio', 'Updated event: ' + ev.title + (hasSales ? ' (core commercial pricing locked after sales)' : ''), ev.status);
+      save(st);
+      return ev;
     },
 
     // Promos (H-9 fix: enforces usage cap)
@@ -1548,6 +1676,100 @@
     getJourneyLog: function() {
       var st = load();
       return Object.assign({}, defaultState().journeyLog, st.journeyLog || {});
+    },
+    getBarcodePolicy: function(orgEmail) {
+      var st = load();
+      var bc = Object.assign({}, defaultState().barcodeConfig, st.barcodeConfig || {});
+      var country = String((st.boxOffice && st.boxOffice.country) || 'GB').toUpperCase();
+      var countryDefault = (bc.defaultCountryFormats && bc.defaultCountryFormats[country]) || 'ean13';
+      var em = String(orgEmail || (st.sessions && st.sessions.organiser && st.sessions.organiser.email) || 'ops@smokearts.org').toLowerCase();
+      var orgOverride = (bc.orgOverrides && bc.orgOverrides[em]) || '';
+      return {
+        country: country,
+        countryDefault: countryDefault,
+        orgOverride: orgOverride,
+        effectiveFormat: orgOverride || countryDefault,
+        qrModel: Number(bc.qrModel || 2),
+        lockedToOrganiser: true,
+        allCountryDefaults: bc.defaultCountryFormats
+      };
+    },
+    setBarcodePolicy: function(patch, actor) {
+      var st = load();
+      st.barcodeConfig = Object.assign({}, defaultState().barcodeConfig, st.barcodeConfig || {});
+      if (patch.country && patch.format) {
+        st.barcodeConfig.defaultCountryFormats = Object.assign({}, st.barcodeConfig.defaultCountryFormats || {}, {});
+        st.barcodeConfig.defaultCountryFormats[String(patch.country).toUpperCase()] = patch.format;
+      }
+      if (patch.qrModel) st.barcodeConfig.qrModel = Number(patch.qrModel) === 1 ? 1 : 2;
+      if (patch.orgEmail !== undefined) {
+        st.barcodeConfig.orgOverrides = Object.assign({}, st.barcodeConfig.orgOverrides || {});
+        var em = String(patch.orgEmail).toLowerCase();
+        if (patch.orgOverride) st.barcodeConfig.orgOverrides[em] = patch.orgOverride;
+        else delete st.barcodeConfig.orgOverrides[em];
+      }
+      logAudit(st, actor || 'Roxsel Super Admin', 'Updated Barcode/QR standard policy (' + (patch.orgEmail ? ('override ' + patch.orgEmail + ': ' + (patch.orgOverride || 'Inherited')) : ('Country ' + (patch.country || 'GB') + ' / QR Model ' + st.barcodeConfig.qrModel)) + ')', 'Published');
+      save(st);
+      return this.getBarcodePolicy(patch.orgEmail);
+    },
+    getModuleControls: function() {
+      var st = load();
+      return Object.assign({}, defaultState().moduleControls, st.moduleControls || {});
+    },
+    updateModuleControls: function(patch, reason, actor) {
+      var r = String(reason || '').trim();
+      if (r.length < 3 || r.length > 180) return { ok: false, error: 'Audit reason must be between 3 and 180 characters.' };
+      var st = load();
+      st.moduleControls = Object.assign({}, defaultState().moduleControls, st.moduleControls || {});
+      if (patch.global) st.moduleControls.global = Object.assign({}, st.moduleControls.global || {}, patch.global);
+      if (patch.orgEmail && patch.grants) {
+        st.moduleControls.orgGrants = Object.assign({}, st.moduleControls.orgGrants || {});
+        st.moduleControls.orgGrants[patch.orgEmail.toLowerCase()] = Object.assign({}, st.moduleControls.orgGrants[patch.orgEmail.toLowerCase()] || {}, patch.grants);
+      }
+      if (patch.orgEmail && patch.switches) {
+        st.moduleControls.orgSwitches = Object.assign({}, st.moduleControls.orgSwitches || {});
+        st.moduleControls.orgSwitches[patch.orgEmail.toLowerCase()] = Object.assign({}, st.moduleControls.orgSwitches[patch.orgEmail.toLowerCase()] || {}, patch.switches);
+      }
+      logAudit(st, actor || 'Roxsel Super Admin', 'Module control update: ' + r, 'Applied');
+      save(st);
+      return { ok: true, controls: st.moduleControls };
+    },
+    getPromoTemplates: function() { return load().promoTemplates || []; },
+    getGlobalDocuments: function() { return load().globalDocuments || []; },
+    getResaleListings: function() { return load().resaleListings || []; },
+    purchaseResaleListing: function(listingId, buyerInfo) {
+      var st = load();
+      var item = (st.resaleListings || []).find(function(x) { return x.id === listingId && x.status === 'Available'; });
+      if (!item) return { ok: false, error: 'Listing is no longer available.' };
+      item.status = 'Sold';
+      var ord = this.placeOrder({
+        buyer: (buyerInfo && buyerInfo.name) || 'Resale Buyer',
+        email: (buyerInfo && buyerInfo.email) || 'ananya.patel@example.co.uk',
+        eventKey: item.eventKey,
+        eventName: item.eventName + ' (Verified Resale)',
+        venue: item.venue,
+        iso: item.iso,
+        venueTz: item.vtz,
+        currency: item.currency || 'GBP',
+        totalNum: item.askPrice,
+        paymentMethod: 'Stripe Card (Resale)',
+        channel: 'Resale Portal',
+        seats: [{ label: item.seatLabel, category: item.category }]
+      });
+      if (ord && ord.error) return { ok: false, error: ord.error };
+      logAudit(st, (buyerInfo && buyerInfo.email) || 'Buyer', 'Purchased verified resale listing #' + item.id + ' (' + item.seatLabel + ')', 'Sold');
+      save(st);
+      return { ok: true, listing: item, order: ord };
+    },
+    getHelpCases: function() { return load().helpCases || []; },
+    addHelpCase: function(topic, summary, actor) {
+      var st = load();
+      st.helpCases = Array.isArray(st.helpCases) ? st.helpCases : [];
+      var rec = { id: 'HLP-' + Math.floor(900 + Math.random() * 99), actor: actor || 'visitor', topic: topic || 'Support enquiry', summary: summary || '', status: 'Open', updated: new Date().toISOString() };
+      st.helpCases.unshift(rec);
+      logAudit(st, actor || 'visitor', 'Opened Roxsel Help case ' + rec.id + ': ' + rec.topic, 'Open');
+      save(st);
+      return rec;
     }
   };
 })();
@@ -1568,20 +1790,20 @@
   window.rxSyncPricingCopy = function() {
     if (!window.RoxselStore || !window.RoxselStore.getPricingConfig) return;
     var pc = window.RoxselStore.getPricingConfig();
-    var payg = Number(pc.paygTicketFee || 0.45);
-    var seat = Number(pc.paygSeatFee || 0.65);
+    var ga = Number(pc.paygTicketFee != null ? pc.paygTicketFee : 0.50);
+    var seat = Number(pc.paygSeatFee != null ? pc.paygSeatFee : 1.00);
     var disc = Number(pc.charityDiscountPct || 30);
-    var charNet = +(payg * (1 - disc / 100)).toFixed(2);
-    var prepaid = Number(pc.prepaidFrom || 0.20);
-    var printed = Number(pc.printedFee || 0.10);
-    document.querySelectorAll('[data-rx-fee-payg]').forEach(function(el) { el.textContent = '£' + payg.toFixed(2); });
+    var charNet = +(ga * (1 - disc / 100)).toFixed(2);
+    var printed = Number(pc.printedFee != null ? pc.printedFee : 0.10);
+    var customDes = Number(pc.customDesignFee != null ? pc.customDesignFee : 0.10);
+    document.querySelectorAll('[data-rx-fee-payg]').forEach(function(el) { el.textContent = '£' + ga.toFixed(2); });
     document.querySelectorAll('[data-rx-fee-seat]').forEach(function(el) { el.textContent = '£' + seat.toFixed(2); });
     document.querySelectorAll('[data-rx-fee-charity]').forEach(function(el) { el.textContent = '£' + charNet.toFixed(2); });
     document.querySelectorAll('[data-rx-fee-disc]').forEach(function(el) { el.textContent = String(disc) + '%'; });
-    document.querySelectorAll('[data-rx-fee-prepaid]').forEach(function(el) { el.textContent = '£' + prepaid.toFixed(2); });
+    document.querySelectorAll('[data-rx-fee-design]').forEach(function(el) { el.textContent = '£' + customDes.toFixed(2); });
     document.querySelectorAll('[data-rx-fee-printed]').forEach(function(el) { el.textContent = '£' + printed.toFixed(2); });
     var boPaidLabel = document.getElementById('rxBoPaidRateTxt');
-    if (boPaidLabel) boPaidLabel.textContent = 'Paid (from £' + payg.toFixed(2) + ')';
+    if (boPaidLabel) boPaidLabel.textContent = 'Paid (£' + ga.toFixed(2) + ' GA / £' + seat.toFixed(2) + ' Seated)';
   };
 
   window.rxSyncTimezoneUi = function(tz) {
@@ -2099,12 +2321,12 @@
     u.textContent = msg;
     box.appendChild(u);
 
-    var pc = (window.RoxselStore && window.RoxselStore.getPricingConfig && window.RoxselStore.getPricingConfig()) || { paygTicketFee: 0.45, paygSeatFee: 0.65, charityDiscountPct: 30, prepaidFrom: 0.20, printedFee: 0.10 };
+    var pc = (window.RoxselStore && window.RoxselStore.getPricingConfig && window.RoxselStore.getPricingConfig()) || { paygTicketFee: 0.50, paygSeatFee: 1.00, charityDiscountPct: 30, customDesignFee: 0.10, printedFee: 0.10 };
     var cNet = (pc.paygTicketFee * (1 - pc.charityDiscountPct / 100)).toFixed(2);
     var lower = msg.toLowerCase();
-    var reply = 'Guided preview only (no live AI service connected). Try asking about pricing, seating, finding tickets, Klarna via Stripe, or organiser readiness.';
+    var reply = 'Guided preview only (no live AI service connected). Try asking about flat event-type pricing, seating, finding tickets, Klarna via Stripe, or organiser readiness.';
     if (lower.indexOf('price') >= 0 || lower.indexOf('fee') >= 0 || lower.indexOf('charity') >= 0) {
-      reply = 'Free events pay £0.00 platform fees. Paid GA tickets are £' + Number(pc.paygTicketFee).toFixed(2) + ' (reserved seating £' + Number(pc.paygSeatFee).toFixed(2) + '), prepaid credits from £' + Number(pc.prepaidFrom).toFixed(2) + ', printed tickets £' + Number(pc.printedFee).toFixed(2) + '. Verified charities receive ' + pc.charityDiscountPct + '% off (£' + cNet + ' net GA).';
+      reply = 'Free events pay £0.00 platform fees. Paid GA tickets are £' + Number(pc.paygTicketFee).toFixed(2) + ' and Reserved Seating £' + Number(pc.paygSeatFee).toFixed(2) + ' (no prepaid credit purchases required). Own ticket design & printed tickets are £' + Number(pc.printedFee).toFixed(2) + '. Charities receive up to 100% discount (default ' + pc.charityDiscountPct + '% off, £' + cNet + ' net GA).';
     } else if (lower.indexOf('klarna') >= 0 || lower.indexOf('bnpl') >= 0 || lower.indexOf('pay') >= 0) {
       reply = 'Roxsel supports card, Apple/Google Pay, Bank Transfer (BACS), and planned Klarna via Stripe acquiring infrastructure (subject to merchant eligibility & activation).';
     } else if (lower.indexOf('ticket') >= 0 || lower.indexOf('find') >= 0 || lower.indexOf('otp') >= 0) {
@@ -2196,20 +2418,23 @@
     if (d) d.classList.toggle('is-open');
   };
   window.rxSyncSideControls = function() {
-    var curTheme = 'petrol', curSurface = 'light', curBanner = 'images', curConcept = '0', curCustomImg = '';
+    var curTheme = 'petrol', curSurface = 'light', curLayout = 'boxed', curBanner = 'images', curConcept = '0', curCustomImg = '';
     try {
       curTheme = localStorage.getItem('roxsel_site_theme') || 'petrol';
       curSurface = localStorage.getItem('roxsel_site_surface') || 'light';
+      curLayout = localStorage.getItem('roxsel_site_layout') || 'boxed';
       curBanner = localStorage.getItem('roxsel_hero_banner_mode') || 'images';
       curConcept = localStorage.getItem('roxsel_hero_concept') || '0';
       curCustomImg = localStorage.getItem('roxsel_hero_custom_img') || '';
     } catch (e) {}
     document.documentElement.setAttribute('data-theme', curTheme);
     document.documentElement.setAttribute('data-surface', curSurface);
+    document.documentElement.setAttribute('data-layout', curLayout);
     document.querySelectorAll('iframe[data-rx-autoheight]').forEach(function(fr) {
       try { if (fr.contentWindow) fr.contentWindow.postMessage({ type: 'rx-theme-sync', theme: curTheme, surface: curSurface }, '*'); } catch (e) {}
     });
     document.querySelectorAll('[data-rx-theme-opt]').forEach(function(btn) { btn.classList.toggle('is-selected', btn.getAttribute('data-rx-theme-opt') === curTheme); });
+    document.querySelectorAll('[data-rx-layout-opt]').forEach(function(btn) { btn.classList.toggle('is-selected', btn.getAttribute('data-rx-layout-opt') === curLayout); });
     document.querySelectorAll('[data-rx-surface-opt]').forEach(function(btn) { btn.classList.toggle('is-selected', btn.getAttribute('data-rx-surface-opt') === curSurface); });
     document.querySelectorAll('[data-rx-surface-toggle]').forEach(function(btn) {
       var isDark = curSurface === 'dark';
@@ -2256,6 +2481,7 @@
     }
   };
   window.rxSetSiteTheme = function(t) { try { localStorage.setItem('roxsel_site_theme', t); } catch (e) {} window.rxSyncSideControls(); window.rxToast('Theme applied across all pages: ' + t, 'success'); };
+  window.rxSetLayoutMode = function(l) { var m = (l === 'full') ? 'full' : 'boxed'; try { localStorage.setItem('roxsel_site_layout', m); } catch (e) {} window.rxSyncSideControls(); window.rxToast('Screen layout: ' + (m === 'boxed' ? 'Boxed (1280px)' : 'Full-Width'), 'success'); };
   window.rxSetSurfaceMode = function(s) { try { localStorage.setItem('roxsel_site_surface', s); } catch (e) {} window.rxSyncSideControls(); window.rxToast('Surface mode: ' + s, 'success'); };
   window.rxToggleSurfaceMode = function() { var cur = 'light'; try { cur = localStorage.getItem('roxsel_site_surface') || 'light'; } catch (e) {} window.rxSetSurfaceMode(cur === 'dark' ? 'light' : 'dark'); };
   window.rxSetBannerMode = function(m) { try { localStorage.setItem('roxsel_hero_banner_mode', m); } catch (e) {} window.rxSyncSideControls(); window.rxToast('Banner mode saved: ' + m, 'info'); };

@@ -46,8 +46,13 @@ const EMBED_SOURCES = [
     transform: transformPromotionsV7Html,
   },
   {
-    src: path.join(SUN6_ROOT, 'handover_pricing_v4', 'roxsel-pricing-v4.html'),
+    src: path.join(__dirname, 'sources', 'roxsel-pricing-v5.html'),
     dest: 'pricing-v4.html',
+    transform: transformPricingV4Html,
+  },
+  {
+    src: path.join(__dirname, 'sources', 'roxsel-pricing-v5.html'),
+    dest: 'pricing-v5.html',
     transform: transformPricingV4Html,
   },
   {

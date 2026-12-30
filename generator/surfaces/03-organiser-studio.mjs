@@ -150,7 +150,7 @@ export function buildOrganiserStudioScreens(slManifest) {
       activeTop: 'overview',
       pageTitle: 'Smoke Arts Charitable Trust',
       subtitle: 'Organiser Portal',
-      actionsHtml: '<a href="./journey.html" class="btn btn-sm btn-outline">Organiser Journey</a><a href="../01_public_web/organiser-profile.html" class="btn btn-sm btn-outline">Public Storefront ↗</a><select id="kpiTimeframe" class="select" aria-label="KPI timeframe" style="width:auto;height:36px;" onchange="renderOverviewKpis()"><option value="30">Last 30 days</option><option value="1">Today</option><option value="all">All time</option></select>',
+      actionsHtml: '<a href="./journey.html" class="btn btn-sm btn-outline">Organiser Journey</a><a href="../01_public_web/organiser-profile.html" class="btn btn-sm btn-outline">Public Storefront ↗</a><select id="kpiEventFilter" class="select" aria-label="Filter KPIs by event" style="width:auto;height:36px;max-width:200px;" onchange="renderOverviewKpis()"><option value="all">All events</option></select><select id="kpiTimeframe" class="select" aria-label="KPI timeframe" style="width:auto;height:36px;" onchange="renderOverviewKpis()"><option value="30">Last 30 days</option><option value="1">Today</option><option value="all">All time</option></select>',
       content: `
       <div class="grid-4" style="margin-bottom:26px;">
         <div class="card"><div class="rx-muted">Events in Studio</div><div id="kpiEvCnt" class="rx-h2 tabular" style="margin-top:6px;">5</div><div id="kpiDraftHint" class="rx-subtle" style="margin-top:4px;">0 incomplete drafts</div></div>
@@ -182,13 +182,13 @@ export function buildOrganiserStudioScreens(slManifest) {
             <a href="../05_organiser_mobile_app/index.html" class="btn btn-sm btn-outline">Organiser Mobile App ↗</a>
           </div>
           <div class="grid-2" style="gap:12px;">
-            <a href="./event-create.html" class="card rx-studio-tile" style="text-decoration:none;padding:16px;background:#f7f8f4;"><strong>Create Event</strong><div class="rx-subtle" style="margin-top:4px;">Free £0 or paid from <span data-rx-fee-payg>£0.45</span></div></a>
+            <a href="./event-create.html" class="card rx-studio-tile" style="text-decoration:none;padding:16px;background:#f7f8f4;"><strong>Create Event</strong><div class="rx-subtle" style="margin-top:4px;">Free £0 · GA <span data-rx-fee-payg>£0.50</span> · Seated <span data-rx-fee-seat>£1.00</span></div></a>
             <a href="./seller-connect.html" class="card rx-studio-tile" style="text-decoration:none;padding:16px;background:#f7f8f4;"><strong>Seller Connect POS</strong><div class="rx-subtle" style="margin-top:4px;">Cash, comp &amp; printed sales</div></a>
             <a href="./orders.html" class="card rx-studio-tile" style="text-decoration:none;padding:16px;background:#f7f8f4;"><strong>Orders &amp; BACS</strong><div id="kpiBacsHint" class="rx-subtle" style="margin-top:4px;">1 pending transfer</div></a>
             <a href="./reports.html" class="card rx-studio-tile" style="text-decoration:none;padding:16px;background:#f7f8f4;"><strong>Reports</strong><div class="rx-subtle" style="margin-top:4px;">Fee ledger &amp; CSV exports</div></a>
           </div>
           <div class="rx-sandbox-notice" style="margin-top:14px;padding:11px 13px;border-radius:8px;background:#f7f8f4;border:1px solid #dce4df;font-size:12px;color:#536568;">
-            <strong>Preview note:</strong> KPIs reflect local browser storage orders and illustrative UK-draft-v4 pricing (<span data-rx-fee-payg>£0.45</span> GA · <span data-rx-fee-seat>£0.65</span> seated).
+            <strong>Preview note:</strong> KPIs reflect local browser orders &amp; simplified UK-draft-v5 event pricing (£0 Free · <span data-rx-fee-payg>£0.50</span> GA · <span data-rx-fee-seat>£1.00</span> Seated · zero prepaid credits).
           </div>
         </div>
       </div>
@@ -217,15 +217,19 @@ export function buildOrganiserStudioScreens(slManifest) {
         if (!window.RoxselStore) return;
         var st = window.RoxselStore.getState();
         var tf = (document.getElementById('kpiTimeframe') && document.getElementById('kpiTimeframe').value) || '30';
+        var evF = (document.getElementById('kpiEventFilter') && document.getElementById('kpiEventFilter').value) || 'all';
         var allOrders = st.orders || [];
         var now = Date.now();
-        var orders = tf === 'all' ? allOrders : allOrders.filter(function(o){
+        var orders = allOrders.filter(function(o){
+          if (evF !== 'all' && o.eventKey !== evF) return false;
+          if (tf === 'all') return true;
           var dt = o.createdAt ? new Date(o.createdAt.replace(' ', 'T')) : null;
           if (!dt || isNaN(dt.getTime())) return tf !== '1';
           var diffDays = (now - dt.getTime()) / 86400000;
           return tf === '1' ? diffDays <= 1.5 : diffDays <= 30;
         });
-        var evs = window.RoxselStore.getEvents() || [];
+        var evsAll = window.RoxselStore.getEvents() || [];
+        var evs = evF === 'all' ? evsAll : evsAll.filter(function(e){ return e.slug === evF; });
         var drafts = evs.filter(function(e){ return e.status === 'incomplete'; }).length;
         var tixTotal = orders.reduce(function(s, o){ return s + (o.qty || 0); }, 0);
         var revGross = orders.reduce(function(s, o){ return s + Math.max(0, Number(o.total || 0) - Number(o.refundedTotal || 0)); }, 0);
@@ -240,6 +244,13 @@ export function buildOrganiserStudioScreens(slManifest) {
         document.getElementById('kpiBacsHint').textContent = pendingBacs ? (pendingBacs + ' pending transfer') : 'All transfers settled';
       };
       if (window.RoxselStore) {
+        var ovEvList = window.RoxselStore.getEvents() || [];
+        var evFEl = document.getElementById('kpiEventFilter');
+        if (evFEl && ovEvList.length) {
+          evFEl.innerHTML = '<option value="all">All events (' + ovEvList.length + ')</option>' + ovEvList.map(function(e){
+            return '<option value="' + window.rxEsc(e.slug) + '">' + window.rxEsc(e.title) + '</option>';
+          }).join('');
+        }
         renderOverviewKpis();
         var st = window.RoxselStore.getState();
         var evs = window.RoxselStore.getEvents() || [];
@@ -276,7 +287,7 @@ export function buildOrganiserStudioScreens(slManifest) {
               + '<td class="tabular">' + (ev.iso ? '<span data-iso="' + window.rxEsc(ev.iso) + '" data-venue-tz="' + window.rxEsc(ev.vtz) + '"></span>' : 'Date TBC') + '<div class="rx-subtle">' + window.rxEsc(ev.vtz) + '</div></td>'
               + '<td class="tabular">' + ev.sold + ' / ' + ev.capacity + '</td>'
               + '<td>' + stBadge + '</td>'
-              + '<td style="display:flex;gap:6px;flex-wrap:wrap;"><a href="../01_public_web/event.html?event=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-outline">Preview</a><a href="./ticket-config.html?event=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-outline">Ticket Config</a><a href="./settings-seating.html?event=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-outline">Seating</a></td></tr>';
+              + '<td style="display:flex;gap:6px;flex-wrap:wrap;"><a href="./event-create.html?edit=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-dark">Edit</a><a href="../01_public_web/event.html?event=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-outline">Preview</a></td></tr>';
           }).join('');
           if (window.rxSyncTimezoneUi && window.RoxselTZ) window.rxSyncTimezoneUi(window.RoxselTZ);
         }
@@ -453,7 +464,6 @@ export function buildOrganiserStudioScreens(slManifest) {
         var gateRules = [
           ['Save Incomplete Draft', []],
           ['Publish Free Event (£0)', ['organisation', 'contact', 'identity', 'settings']],
-          ['Buy Prepaid Credits', ['organisation', 'billing']],
           ['Publish Paid Event', ['organisation', 'contact', 'identity', 'settings', 'billing', 'gateway', 'bank']],
           ['Receive Bank Payouts', ['identity', 'gateway', 'bank']]
         ];
@@ -527,40 +537,84 @@ export function buildOrganiserStudioScreens(slManifest) {
     `,
   });
 
-  // 17C. SELLER CONNECT POS (M-1 currency-aware + C-2 capacity error guard!)
+  // 17C. SELLER CONNECT POS (Dec 25 Service Desk V5 Flow: Event -> Tiers -> Email Lookup -> Discount/Payment/Print)
   out['02_organiser_studio/seller-connect.html'] = renderHtmlDocument({
     title: 'Seller Connect — Box Office POS',
     headExtra: STUDIO_SHARED_HEAD,
     bodyHtml: studioShell({
       activeTop: 'seller',
-      pageTitle: 'Seller Connect · Assisted Selling & POS',
-      subtitle: 'Interface #5 — Issue box office, cash, complimentary, or printed allocations with Standards v1.0 EAN-13 & RXT1 QR credentials.',
-      actionsHtml: '<a href="./orders.html" class="btn btn-sm btn-outline">View Issued Orders</a>',
+      pageTitle: 'Seller Connect · Service Desk & Box Office POS',
+      subtitle: 'Phase 2 Assisted Selling & Desk POS — Search customers by email first, pick available tickets, apply %/£/comp discounts, and issue QR + EAN-13 passes.',
+      actionsHtml: '<span class="badge badge-gold">Optional Phase 2 Desk Preview</span><a href="./orders.html" class="btn btn-sm btn-outline">View Issued Orders</a>',
       content: `
       <div class="rx-seller-layout">
         <section class="card" style="display:flex;flex-direction:column;gap:18px;">
           <div>
-            <span class="micro jade">1. SALE PURPOSE</span>
+            <span class="micro jade">1. ISSUANCE PURPOSE &amp; DELIVERY</span>
             <div class="rx-seller-purpose" style="margin-top:8px;">
-              <button type="button" class="rx-purpose-btn is-selected" data-purpose="Standard Sale" onclick="setScPurpose(this)"><strong>Standard Sale</strong><small>Card / Contactless</small></button>
-              <button type="button" class="rx-purpose-btn" data-purpose="Cash Sale" onclick="setScPurpose(this)"><strong>Cash Sale</strong><small>Recorded at desk</small></button>
-              <button type="button" class="rx-purpose-btn" data-purpose="Complimentary" onclick="setScPurpose(this)"><strong>Complimentary</strong><small>£0 guest allocation</small></button>
+              <button type="button" class="rx-purpose-btn is-selected" data-purpose="Direct Sale" onclick="setScPurpose(this)"><strong>Direct Sale</strong><small>Counter / Card</small></button>
+              <button type="button" class="rx-purpose-btn" data-purpose="Cash Sale" onclick="setScPurpose(this)"><strong>Cash Sale</strong><small>Desk drawer</small></button>
+              <button type="button" class="rx-purpose-btn" data-purpose="Sponsor / Guest" onclick="setScPurpose(this)"><strong>Complimentary</strong><small>£0 Sponsor / Guest</small></button>
               <button type="button" class="rx-purpose-btn" data-purpose="Printed Allocation" onclick="setScPurpose(this)"><strong>Printed Ticket</strong><small>Thermal EAN-13</small></button>
             </div>
           </div>
 
           <div class="grid-2">
-            <div class="field"><label for="scEvent">2. Select Event</label><select id="scEvent" class="select" onchange="updateScSummary()"></select></div>
-            <div class="field"><label for="scQty">Quantity (1–12)</label><input id="scQty" type="number" min="1" max="12" value="2" class="input tabular" oninput="updateScSummary()"></div>
+            <div class="field"><label for="scEvent">2. Select Event</label><select id="scEvent" class="select" onchange="onScEventChange()"></select></div>
+            <div class="field"><label for="scDelivery">Delivery Override</label><select id="scDelivery" class="select" onchange="updateScSummary()"><option value="eticket">Digital eTicket (Email QR + EAN-13)</option><option value="printed">Printed Ticket (+£0.10 Cash Desk)</option><option value="collection">Box Office Collection</option></select></div>
           </div>
 
-          <div class="grid-2">
-            <div class="field"><label for="scBuyer">Buyer / Guest Name *</label><input id="scBuyer" class="input" value="Priya Sharma" placeholder="Full name"></div>
-            <div class="field"><label for="scEmail">Buyer Email *</label><input id="scEmail" type="email" class="input" value="priya.sharma@example.co.uk" placeholder="name@example.co.uk"></div>
+          <div class="rx-inline-row" style="padding:14px;border-radius:9px;background:var(--paper);border:1px solid var(--line);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <strong style="font-size:12.5px;">Live Ticket Tiers &amp; Capacity</strong>
+              <span id="scStockBadge" class="badge badge-green">Loading...</span>
+            </div>
+            <div id="scTierList" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;"></div>
+            <div class="grid-2">
+              <div class="field"><label for="scQty">Quantity (1–12)</label><input id="scQty" type="number" min="1" max="12" value="2" class="input tabular" oninput="updateScSummary()"></div>
+              <div class="field"><label for="scSeatPick">Seat Label / Section</label><input id="scSeatPick" class="input" value="Stalls Row D" placeholder="e.g. B9, B10 or GA"></div>
+            </div>
+          </div>
+
+          <div class="rx-inline-row" style="padding:14px;border-radius:9px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;">
+            <strong style="font-size:12.5px;">3. Buyer / Recipient — Email Lookup First</strong>
+            <div class="field">
+              <label for="scEmail">Search Customer Email * (auto-fills existing buyer profile)</label>
+              <input id="scEmail" type="email" maxlength="254" class="input" list="scCustomerList" value="ananya.patel@example.co.uk" placeholder="Type email to look up customer..." oninput="lookupScCustomer(this.value)">
+              <datalist id="scCustomerList"></datalist>
+              <span id="scLookupHint" class="field-hint">Type an email to search past buyers &amp; accounts.</span>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label for="scBuyer">Buyer / Guest Name *</label><input id="scBuyer" class="input" value="Ananya Patel" placeholder="Full name"></div>
+              <div class="field"><label for="scPhone">Mobile (Optional)</label><input id="scPhone" type="tel" class="input" value="+447700900412" placeholder="+447700900123"></div>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="scDiscMode">4. Desk Discount</label>
+              <select id="scDiscMode" class="select" onchange="updateScSummary()">
+                <option value="none">No discount</option>
+                <option value="pct">Percentage off (%)</option>
+                <option value="fixed">Fixed amount off (£)</option>
+                <option value="comp">Complimentary (100% Comp)</option>
+              </select>
+            </div>
+            <div class="field"><label for="scDiscVal">Discount Value</label><input id="scDiscVal" type="number" min="0" step="0.01" value="0" class="input tabular" oninput="updateScSummary()"></div>
+            <div class="field">
+              <label for="scTender">Tender / Settlement</label>
+              <select id="scTender" class="select" onchange="updateScSummary()">
+                <option value="Card (Desk)">External Card / MOTO</option>
+                <option value="Cash (Seller Connect)">Cash at Box Office</option>
+                <option value="Offline BACS">Bank Transfer (BACS · 48h hold)</option>
+                <option value="Payment Link">Create &amp; Send Payment Link</option>
+                <option value="No Payment (Comp)">No Payment (Comp / Internal)</option>
+              </select>
+            </div>
           </div>
 
           <div class="field">
-            <label for="scFeeMode">3. Platform Fee Handling</label>
+            <label for="scFeeMode">Platform Fee Handling</label>
             <select id="scFeeMode" class="select" onchange="updateScSummary()">
               <option value="absorb">Organiser absorbs Roxsel fee</option>
               <option value="pass">Add Roxsel fee to buyer total</option>
@@ -576,33 +630,65 @@ export function buildOrganiserStudioScreens(slManifest) {
 
         <aside style="display:flex;flex-direction:column;gap:18px;">
           <div class="card-dark" style="padding:22px;">
-            <span class="micro" style="color:var(--mint);">ORDER SUMMARY</span>
+            <span class="micro" style="color:var(--mint);">SERVICE DESK SUMMARY</span>
             <h2 id="scSumEvent" class="rx-h3" style="color:#ffffff;margin:6px 0 12px;">Autumn Gala &amp; Symphonic Sessions</h2>
             <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#d6e4e0;border-bottom:1px solid #285b5e;padding-bottom:12px;margin-bottom:12px;">
-              <div style="display:flex;justify-content:space-between;"><span>Purpose</span><strong id="scSumPurpose" style="color:#ffffff;">Standard Sale</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span>Purpose · Tender</span><strong id="scSumPurpose" style="color:#ffffff;">Direct Sale</strong></div>
               <div style="display:flex;justify-content:space-between;"><span>Ticket subtotal</span><strong id="scSumSub" class="tabular" style="color:#ffffff;">£70.00</strong></div>
-              <div style="display:flex;justify-content:space-between;"><span id="scSumFeeLbl">Roxsel fee (printed/GA)</span><strong id="scSumFee" class="tabular" style="color:#b8f2da;">£0.90</strong></div>
+              <div id="scDiscRow" style="display:none;justify-content:space-between;color:#b8f2da;"><span>Desk discount</span><strong id="scSumDisc" class="tabular">-£0.00</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span id="scSumFeeLbl">Roxsel flat fee</span><strong id="scSumFee" class="tabular" style="color:#b8f2da;">£1.00</strong></div>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:baseline;">
-              <span style="color:#d6e4e0;font-size:13px;">Buyer pays</span>
+              <span style="color:#d6e4e0;font-size:13px;">Buyer / Customer pays</span>
               <strong id="scSumTotal" class="tabular" style="font-size:24px;color:var(--mint);">£70.00</strong>
             </div>
           </div>
 
           <div id="scIssuedBox" class="card" style="display:none;background:#f7f8f4;">
-            <span class="badge badge-green">Issued · Preview Only</span>
+            <span class="badge badge-green">Issued · Service Desk</span>
             <div id="scIssuedContent" style="margin-top:10px;"></div>
           </div>
         </aside>
       </div>`,
     }),
     scriptExtra: `
-      var scPurpose = 'Standard Sale';
+      var scPurpose = 'Direct Sale';
+      var scSelectedTierIdx = 0;
       var scEvs = (window.RoxselStore && window.RoxselStore.getEvents()) || [];
       var scSel = document.getElementById('scEvent');
       scSel.innerHTML = scEvs.filter(function(e){ return e.status !== 'incomplete'; }).map(function(e) {
         return '<option value="' + window.rxEsc(e.slug) + '">' + window.rxEsc(e.title) + ' (' + window.rxEsc(e.priceText) + ')</option>';
       }).join('');
+
+      (function buildCustomerDirectory() {
+        var dl = document.getElementById('scCustomerList');
+        if (!dl || !window.RoxselStore) return;
+        var st = window.RoxselStore.getState();
+        var seen = {};
+        (st.orders || []).forEach(function(o) {
+          if (o.email && !seen[o.email.toLowerCase()]) seen[o.email.toLowerCase()] = o.buyer || 'Customer';
+        });
+        seen['priya.sharma@example.co.uk'] = seen['priya.sharma@example.co.uk'] || 'Priya Sharma';
+        dl.innerHTML = Object.keys(seen).map(function(em) {
+          return '<option value="' + window.rxEsc(em) + '">' + window.rxEsc(seen[em]) + '</option>';
+        }).join('');
+      })();
+
+      window.lookupScCustomer = function(rawEmail) {
+        var em = String(rawEmail || '').trim().toLowerCase();
+        var hint = document.getElementById('scLookupHint');
+        if (!em || !window.RoxselStore) return;
+        var orders = window.RoxselStore.findOrdersByEmail(em);
+        if (orders && orders.length) {
+          document.getElementById('scBuyer').value = orders[0].buyer || '';
+          if (hint) { hint.textContent = '✓ Found existing account (' + orders[0].buyer + ' · ' + orders.length + ' prior order' + (orders.length > 1 ? 's' : '') + ')'; hint.style.color = '#087448'; }
+        } else if (em === 'priya.sharma@example.co.uk') {
+          document.getElementById('scBuyer').value = 'Priya Sharma';
+          if (hint) { hint.textContent = '✓ Profile matched from guest directory'; hint.style.color = '#087448'; }
+        } else {
+          if (hint) { hint.textContent = 'New customer record will be created on issue.'; hint.style.color = 'var(--slate)'; }
+        }
+      };
 
       function fmtCur(amt, cur) {
         return window.RoxselStore && window.RoxselStore.formatCurrencyAmount
@@ -613,25 +699,61 @@ export function buildOrganiserStudioScreens(slManifest) {
       window.setScPurpose = function(btn) {
         document.querySelectorAll('.rx-purpose-btn').forEach(function(b){ b.classList.remove('is-selected'); });
         btn.classList.add('is-selected');
-        scPurpose = btn.getAttribute('data-purpose') || 'Standard Sale';
-        if (scPurpose === 'Complimentary') document.getElementById('scFeeMode').value = 'waive';
+        scPurpose = btn.getAttribute('data-purpose') || 'Direct Sale';
+        if (scPurpose === 'Sponsor / Guest') {
+          document.getElementById('scDiscMode').value = 'comp';
+          document.getElementById('scTender').value = 'No Payment (Comp)';
+          document.getElementById('scFeeMode').value = 'waive';
+        } else if (scPurpose === 'Cash Sale') {
+          document.getElementById('scTender').value = 'Cash (Seller Connect)';
+        } else if (scPurpose === 'Printed Allocation') {
+          document.getElementById('scDelivery').value = 'printed';
+        }
         updateScSummary();
       };
 
       function getSelectedScEv() { return scEvs.find(function(e){ return e.slug === scSel.value; }) || scEvs[0]; }
+
+      window.onScEventChange = function() {
+        scSelectedTierIdx = 0;
+        var ev = getSelectedScEv();
+        if (!ev) return;
+        var rem = Math.max(0, Number(ev.capacity || 0) - Number(ev.sold || 0));
+        var sb = document.getElementById('scStockBadge');
+        if (sb) {
+          sb.className = 'badge ' + (rem === 0 ? 'badge-red' : 'badge-green');
+          sb.textContent = rem === 0 ? 'Sold out' : (rem + ' available of ' + ev.capacity);
+        }
+        var tiers = (Array.isArray(ev.ticketTiers) && ev.ticketTiers.length) ? ev.ticketTiers : [
+          { name: ev.isFree ? 'Free Admission' : (ev.hasSeatMap ? 'Reserved Seating' : 'General Admission'), kind: ev.hasSeatMap ? 'seat' : 'ga', price: Number(ev.priceFrom || 0) }
+        ];
+        document.getElementById('scTierList').innerHTML = tiers.map(function(t, idx) {
+          var lbl = fmtCur(t.price || 0, ev.currency);
+          return '<button type="button" class="rx-pill-choice ' + (idx === 0 ? 'is-selected' : '') + '" onclick="scSelectedTierIdx=' + idx + ';this.parentElement.querySelectorAll(\\'button\\').forEach(function(b){b.classList.remove(\\'is-selected\\')});this.classList.add(\\'is-selected\\');updateScSummary()">' + window.rxEsc(t.name) + ' · ' + window.rxEsc(lbl) + '</button>';
+        }).join('');
+        updateScSummary();
+      };
 
       window.updateScSummary = function() {
         var ev = getSelectedScEv();
         if (!ev) return;
         var cur = ev.currency || 'GBP';
         var pc = window.RoxselStore.getPricingConfig();
+        var tiers = (Array.isArray(ev.ticketTiers) && ev.ticketTiers.length) ? ev.ticketTiers : [{ name: 'Standard', kind: ev.hasSeatMap ? 'seat' : 'ga', price: Number(ev.priceFrom || 0) }];
+        var tier = tiers[scSelectedTierIdx] || tiers[0];
         var qty = Math.min(12, Math.max(1, parseInt(document.getElementById('scQty').value || '1', 10)));
-        var isFree = ev.isFree || scPurpose === 'Complimentary';
-        // M-1 fix: respect event's real priceFrom and currency instead of hardcoded £25 fallback
-        var unit = isFree ? 0 : Number(ev.priceFrom || 0);
+        var rawUnit = (ev.isFree || scPurpose === 'Sponsor / Guest') ? 0 : Number(tier.price != null ? tier.price : ev.priceFrom || 0);
         var dp = (cur === 'LKR' || cur === 'INR') ? 0 : 2;
-        var sub = +(unit * qty).toFixed(dp);
-        var feePerGbp = isFree ? 0 : (scPurpose === 'Printed Allocation' ? Number(pc.printedFee || 0.10) : Number(pc.paygTicketFee || 0.45));
+        var rawSub = +(rawUnit * qty).toFixed(dp);
+
+        var dMode = document.getElementById('scDiscMode').value;
+        var dVal = Math.max(0, Number(document.getElementById('scDiscVal').value || 0));
+        var discAmt = dMode === 'comp' ? rawSub : (dMode === 'pct' ? +(rawSub * Math.min(100, dVal) / 100).toFixed(dp) : (dMode === 'fixed' ? Math.min(rawSub, dVal) : 0));
+        var sub = Math.max(0, +(rawSub - discAmt).toFixed(dp));
+        var isFree = ev.isFree || sub === 0;
+
+        var isPrinted = scPurpose === 'Printed Allocation' || document.getElementById('scDelivery').value === 'printed';
+        var feePerGbp = isFree ? 0 : (isPrinted ? Number(pc.printedFee || 0.10) : (tier.kind === 'seat' || ev.hasSeatMap ? Number(pc.paygSeatFee || 1.00) : Number(pc.paygTicketFee || 0.50)));
         var fxRate = (window.RoxselStore.FX && window.RoxselStore.FX[cur]) || 1;
         var feePer = +(feePerGbp * fxRate).toFixed(dp);
         var feeMode = document.getElementById('scFeeMode').value;
@@ -639,38 +761,43 @@ export function buildOrganiserStudioScreens(slManifest) {
         var total = feeMode === 'pass' ? +(sub + feeTotal).toFixed(dp) : sub;
 
         document.getElementById('scSumEvent').textContent = ev.title;
-        document.getElementById('scSumPurpose').textContent = scPurpose;
-        document.getElementById('scSumSub').textContent = fmtCur(sub, cur);
-        document.getElementById('scSumFeeLbl').textContent = scPurpose === 'Printed Allocation' ? ('Printed fee (' + fmtCur(feePer, cur) + ' × ' + qty + ')') : ('Roxsel GA fee (' + fmtCur(feePer, cur) + ' × ' + qty + ')');
+        document.getElementById('scSumPurpose').textContent = scPurpose + ' · ' + document.getElementById('scTender').value;
+        document.getElementById('scSumSub').textContent = fmtCur(rawSub, cur);
+        var dr = document.getElementById('scDiscRow');
+        if (dr) { dr.style.display = discAmt > 0 ? 'flex' : 'none'; document.getElementById('scSumDisc').textContent = '-' + fmtCur(discAmt, cur); }
+        document.getElementById('scSumFeeLbl').textContent = isPrinted ? ('Printed fee (' + fmtCur(feePer, cur) + ' × ' + qty + ')') : ('Roxsel ' + (tier.kind === 'seat' || ev.hasSeatMap ? 'Seated' : 'GA') + ' (' + fmtCur(feePer, cur) + ' × ' + qty + ')');
         document.getElementById('scSumFee').textContent = feeMode === 'absorb' ? (fmtCur(feeTotal, cur) + ' (absorbed)') : fmtCur(feeTotal, cur);
         document.getElementById('scSumTotal').textContent = fmtCur(total, cur);
-        return { ev: ev, cur: cur, qty: qty, total: total, feeTotal: feeTotal, isFree: isFree };
+        return { ev: ev, tier: tier, cur: cur, qty: qty, total: total, feeTotal: feeTotal, isFree: isFree };
       };
-      updateScSummary();
+      onScEventChange();
 
       window.issueScOrder = function() {
         var calc = updateScSummary();
         if (!calc) return;
         var buyer = (document.getElementById('scBuyer').value || '').trim();
         var email = (document.getElementById('scEmail').value || '').trim();
+        var tender = document.getElementById('scTender').value || 'Card (Desk)';
+        var seatLabelBase = (document.getElementById('scSeatPick').value || '').trim() || 'POS Seat';
         if (!buyer || !email || email.indexOf('@') < 1) { window.rxToast('Enter buyer name and valid email.', 'danger'); return; }
         var seats = [];
-        for (var i = 0; i < calc.qty; i++) seats.push({ label: 'POS #' + (i + 1), category: scPurpose });
+        for (var i = 0; i < calc.qty; i++) seats.push({ label: seatLabelBase + ' #' + (i + 1), category: calc.tier ? calc.tier.name : scPurpose });
         var ord = window.RoxselStore.placeOrder({
           buyer: buyer, email: email,
           eventKey: calc.ev.slug, eventName: calc.ev.title, venue: calc.ev.venue,
           iso: calc.ev.iso, venueTz: calc.ev.vtz,
           seats: seats, currency: calc.cur, totalNum: calc.total,
           totalText: calc.total === 0 ? ('FREE (' + fmtCur(0, calc.cur) + ')') : fmtCur(calc.total, calc.cur),
-          paymentMethod: scPurpose === 'Cash Sale' ? 'Cash (Seller Connect)' : (scPurpose === 'Complimentary' ? 'Complimentary' : 'Seller Connect POS'),
-          channel: 'Seller Connect'
+          paymentMethod: tender,
+          status: tender === 'Payment Link' ? 'Awaiting Payment Link' : undefined,
+          channel: 'Seller Connect (' + scPurpose + ')'
         });
         if (ord && ord.error) { window.rxToast(ord.error, 'danger'); return; }
         var t0 = ord.tickets[0];
         var box = document.getElementById('scIssuedBox');
         box.style.display = 'block';
         document.getElementById('scIssuedContent').innerHTML =
-          '<div style="font-size:13px;margin-bottom:10px;"><strong>Order #' + window.rxEsc(ord.id) + '</strong> · ' + ord.qty + ' ticket' + (ord.qty === 1 ? '' : 's') + ' issued<br>'
+          '<div style="font-size:13px;margin-bottom:10px;"><strong>Order #' + window.rxEsc(ord.id) + '</strong> · ' + ord.qty + ' ticket' + (ord.qty === 1 ? '' : 's') + ' (' + window.rxEsc(ord.status) + ')<br>'
           + '<span class="rx-subtle">First Ticket #: <code class="mono">' + window.rxEsc(t0.ticketNumber) + '</code></span></div>'
           + '<div class="rx-credential-strip">'
           + window.rxRenderCleanQrSvg(t0.code, 92)
@@ -678,6 +805,7 @@ export function buildOrganiserStudioScreens(slManifest) {
           + '<span style="font-size:10px;color:#536568;word-break:break-all;text-align:center;">' + window.rxEsc(t0.code.slice(0, 26)) + '…</span>'
           + '</div>'
           + '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;"><a href="../06_gatekeeper_app/index.html" class="btn btn-sm btn-outline">Test at Roxsel Scan ↗</a><a href="./orders.html" class="btn btn-sm btn-dark">View in Orders</a></div>';
+        onScEventChange();
         window.rxToast('Issued #' + ord.id + ' via Seller Connect!', 'success');
       };
     `,
@@ -714,7 +842,7 @@ export function buildOrganiserStudioScreens(slManifest) {
           + '<td><span class="badge ' + ev.tagCls + '">' + window.rxEsc(ev.priceText) + '</span></td>'
           + '<td class="tabular">' + ev.sold + ' / ' + ev.capacity + '</td>'
           + '<td><span class="badge ' + (isInc ? 'badge-slate' : 'badge-green') + '">' + (isInc ? 'Incomplete Draft' : 'Published') + '</span></td>'
-          + '<td style="display:flex;gap:6px;flex-wrap:wrap;"><a href="../01_public_web/event.html?event=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-outline">Preview</a><a href="./ticket-config.html?event=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-outline">Ticket Config</a><a href="./settings-seating.html?event=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-outline">Seating</a></td></tr>';
+          + '<td style="display:flex;gap:6px;flex-wrap:wrap;"><a href="./event-create.html?edit=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-dark">Edit</a><a href="../01_public_web/event.html?event=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-outline">Preview</a></td></tr>';
       }).join('');
       function renderDynamicCalendar() {
         var curList = ((window.RoxselStore && window.RoxselStore.getEvents()) || []).slice().sort(function(a, b){
@@ -740,16 +868,21 @@ export function buildOrganiserStudioScreens(slManifest) {
     `,
   });
 
-  // 19. CREATE EVENT BUILDER (H-4 fix: deferRedirect support + currency/hasSeatMap pass-through!)
+  // 19. CREATE & EDIT EVENT BUILDER (Dec 25: Edit existing event + Ticket Types integrated + Clean ASCII URL Slug + Event Studio v4!)
   out['02_organiser_studio/event-create.html'] = renderHtmlDocument({
-    title: 'Create Event',
+    title: 'Create or Edit Event',
     headExtra: STUDIO_SHARED_HEAD,
     bodyHtml: studioShell({
       activeTop: 'events',
-      pageTitle: 'Create Event',
-      subtitle: 'Set your venue, timezone, ticket price (£0 free or paid), and visibility. Drafts save with status "incomplete".',
+      pageTitle: 'Create or Edit Event',
+      subtitle: 'Configure event details, ticket types, seating map & light ticket design. Clean ASCII event URLs strip non-English/control characters.',
       actionsHtml: '<a href="./journey.html" class="btn btn-sm btn-outline">Organiser Journey</a><a href="./events.html" class="btn btn-sm btn-outline">&larr; Back to Events</a>',
       content: `
+      <div id="ecEditLockBanner" class="card-warm" style="display:none;margin-bottom:16px;padding:14px 18px;border-left:4px solid #d97706;">
+        <strong id="ecEditLockTitle" style="font-size:13.5px;">Editing Published Event</strong>
+        <div id="ecEditLockDesc" class="rx-muted" style="font-size:12.5px;margin-top:4px;"></div>
+      </div>
+
       <div id="ecReadinessGate" class="card" style="margin-bottom:18px;padding:16px 20px;border-left:4px solid var(--jade);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
         <div>
           <strong style="font-size:13.5px;">Live Readiness Gating (Free vs Paid Publishing)</strong>
@@ -761,24 +894,14 @@ export function buildOrganiserStudioScreens(slManifest) {
         </div>
       </div>
 
-      <div class="card card-warm" style="margin-bottom:20px;border-color:#b8f2da;">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
-          <div>
-            <span class="badge badge-green">Guided Draft Builder · Preview</span>
-            <h2 class="rx-h3" style="margin-top:6px;">Quick Event Draft Pre-Fill</h2>
-          </div>
-          <span class="rx-subtle">Parses title, venue, and price locally in your browser (no live AI API connected).</span>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <input id="aiEvPrompt" class="input" style="flex:1;min-width:240px;" value="Colombo Acoustic Charity Night at Nelum Pokuna on 2027-01-24 19:00, £18 paid ticket, Buy 3 Get 1 Free" placeholder="Describe title, venue, date, ticket price...">
-          <button type="button" class="btn btn-dark" onclick="runAiEventFill()">Pre-fill Draft ↗</button>
-        </div>
-      </div>
-
       <div class="grid-2" style="align-items:start;">
         <div class="card" style="display:flex;flex-direction:column;gap:16px;">
           <h2 class="rx-h3">1. Event Information</h2>
-          <div class="field"><label for="ecTitle">Event title *</label><input id="ecTitle" class="input" value="New Year Chamber Concert 2027"></div>
+          <div class="field">
+            <label for="ecTitle">Event title *</label>
+            <input id="ecTitle" class="input" value="New Year Chamber Concert 2027" oninput="syncEcSlugPreview()">
+            <span class="field-hint">Clean ASCII URL slug: <code id="ecSlugPrev" class="mono">new-year-chamber-concert-2027-e106</code></span>
+          </div>
           <div class="grid-2">
             <div class="field"><label for="ecDate">Start Date &amp; Time (24-hour, optional for draft)</label><input id="ecDate" class="input tabular" value="2027-01-24 19:30" placeholder="YYYY-MM-DD HH:MM"></div>
             <div class="field"><label for="ecEndDate">End Date &amp; Time (24-hour)</label><input id="ecEndDate" class="input tabular" value="2027-01-24 22:30" oninput="checkEcRules()"></div>
@@ -797,11 +920,12 @@ export function buildOrganiserStudioScreens(slManifest) {
               </select>
             </div>
             <div class="field">
-              <label for="ecSeatingMode">Seating Mode</label>
+              <label for="ecSeatingMode">Seating &amp; Map Template</label>
               <select id="ecSeatingMode" class="select">
-                <option>Reserved Seating (SeatLayer 2D/3D)</option>
-                <option>General Admission</option>
-                <option>Mixed Reserved + GA</option>
+                <option value="seat:autumn-gala-2026">Reserved Seating · Royal Albert Hall Map</option>
+                <option value="seat:london-festival-2026">Reserved Seating · Troxy Arena Map</option>
+                <option value="ga-only">General Admission (Standing / Unreserved)</option>
+                <option value="mixed:autumn-gala-2026">Mixed Reserved + General Admission</option>
               </select>
             </div>
           </div>
@@ -815,15 +939,23 @@ export function buildOrganiserStudioScreens(slManifest) {
         </div>
 
         <div class="card" style="display:flex;flex-direction:column;gap:16px;">
-          <h2 class="rx-h3">2. Tickets &amp; Offers</h2>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h2 class="rx-h3" style="margin:0;">2. Ticket Types &amp; Pricing</h2>
+            <button type="button" class="btn btn-sm btn-outline" onclick="addEcTierRow()">+ Add Ticket Type</button>
+          </div>
+          <div id="ecTiersWrap" style="display:flex;flex-direction:column;gap:8px;"></div>
           <div class="grid-2">
-            <div class="field"><label for="ecPrice">Ticket Price (£)</label><input id="ecPrice" type="number" min="0" value="0" class="input tabular" oninput="checkEcRules()"></div>
-            <div class="field"><label for="ecPack">Family Pack Size</label><input id="ecPack" class="input tabular" type="number" value="4"></div>
+            <div class="field"><label for="ecPrice">Lead / Starting Ticket Price (£)</label><input id="ecPrice" type="number" min="0" value="0" class="input tabular" oninput="checkEcRules()"></div>
+            <div class="field"><label for="ecCapacity">Total Event Capacity</label><input id="ecCapacity" class="input tabular" type="number" min="1" value="500"></div>
           </div>
           <div id="ecFreeBanner" class="badge badge-green">Free event (£0) — Zero Roxsel fees; publish without Stripe.</div>
+          <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+            <input type="checkbox" id="ecCustomDesign" onchange="checkEcRules()">
+            <span>Use Own Ticket Design (+<span data-rx-fee-design>£0.10</span> / paid online ticket)</span>
+          </label>
 
           <div style="border-top:1px solid #dce4df;padding-top:14px;">
-            <strong style="font-size:13.5px;">Group Offer (Buy X Get Y Free)</strong>
+            <strong style="font-size:13.5px;">Admin-Approved Group Offer (Buy X Get Y Free)</strong>
             <div class="grid-2" style="margin-top:10px;">
               <div class="field"><label for="bogoBuy">Buy Quantity</label><input id="bogoBuy" type="number" value="3" class="input tabular" oninput="checkEcRules()"></div>
               <div class="field"><label for="bogoFree">Free Quantity</label><input id="bogoFree" type="number" value="1" class="input tabular" oninput="checkEcRules()"></div>
@@ -833,17 +965,17 @@ export function buildOrganiserStudioScreens(slManifest) {
 
           <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px;">
             <button type="button" class="btn btn-outline" onclick="saveEventDraft('incomplete')">Save Incomplete Draft</button>
-            <button type="button" class="btn btn-gold" onclick="saveEventDraft('published')">Publish Event &rarr;</button>
+            <button id="ecPublishBtn" type="button" class="btn btn-gold" onclick="saveEventDraft('published')">Publish Event &rarr;</button>
           </div>
         </div>
       </div>
 
-      <details class="rx-embed-clean">
+      <details class="rx-embed-clean" open>
         <summary>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             <span class="badge badge-blue">Ticket Designer</span>
-            <strong>Event Studio &amp; Light Ticket Designer Preview</strong>
-            <span class="rx-subtle">Expand interactive visual layout editor</span>
+            <strong>Event Studio v4 &amp; Light Ticket Designer (EAN-13 Admin Policy Synced)</strong>
+            <span class="rx-subtle">Visual ticket design &amp; meal options inside event setup</span>
           </div>
           <a href="../assets/event-studio-v4.html" target="_blank" class="btn btn-sm btn-outline" onclick="event.stopPropagation()">Open Full Screen ↗</a>
         </summary>
@@ -851,6 +983,75 @@ export function buildOrganiserStudioScreens(slManifest) {
       </details>`,
     }),
     scriptExtra: `
+      var ecEditSlug = new URLSearchParams(window.location.search).get('edit') || '';
+      var ecEditingEv = ecEditSlug && window.RoxselStore ? window.RoxselStore.getEvent(ecEditSlug) : null;
+      if (ecEditingEv && ecEditingEv.slug !== ecEditSlug) ecEditingEv = null;
+      var ecTiers = (ecEditingEv && Array.isArray(ecEditingEv.ticketTiers) && ecEditingEv.ticketTiers.length)
+        ? JSON.parse(JSON.stringify(ecEditingEv.ticketTiers))
+        : [{ id: 't1', name: 'General Admission', kind: 'ga', price: 0, cap: 300, mealOption: 'None' }];
+
+      function renderEcTiers() {
+        var wrap = document.getElementById('ecTiersWrap');
+        if (!wrap) return;
+        var hasSales = !!(ecEditingEv && Number(ecEditingEv.sold || 0) > 0);
+        wrap.innerHTML = ecTiers.map(function(t, i) {
+          return '<div class="rx-inline-row" style="padding:10px 12px;border-radius:8px;background:var(--paper);border:1px solid var(--line);display:grid;grid-template-columns:1.2fr 0.8fr 0.6fr 0.8fr;gap:8px;align-items:center;">'
+            + '<input class="input" style="height:34px;font-size:12.5px;" value="' + window.rxEsc(t.name) + '" placeholder="Tier name" oninput="ecTiers[' + i + '].name=this.value">'
+            + '<select class="select" style="height:34px;font-size:12px;" ' + (hasSales ? 'disabled' : '') + ' onchange="ecTiers[' + i + '].kind=this.value;syncLeadPriceFromTiers()">'
+            + '<option value="ga" ' + (t.kind === 'ga' ? 'selected' : '') + '>GA (£0.50 fee)</option>'
+            + '<option value="seat" ' + (t.kind === 'seat' ? 'selected' : '') + '>Seated (£1.00 fee)</option>'
+            + '</select>'
+            + '<input type="number" min="0" step="0.50" class="input tabular" style="height:34px;font-size:12.5px;" ' + (hasSales ? 'readonly' : '') + ' value="' + Number(t.price || 0) + '" oninput="ecTiers[' + i + '].price=parseFloat(this.value||0);syncLeadPriceFromTiers()">'
+            + '<select class="select" style="height:34px;font-size:12px;" onchange="ecTiers[' + i + '].mealOption=this.value">'
+            + '<option ' + (t.mealOption === 'None' ? 'selected' : '') + '>No Meal</option>'
+            + '<option ' + (t.mealOption === '3-Course Meal' ? 'selected' : '') + '>3-Course Meal</option>'
+            + '<option ' + (t.mealOption === 'VIP Drinks' ? 'selected' : '') + '>VIP Drinks</option>'
+            + '</select></div>';
+        }).join('');
+      }
+      window.addEcTierRow = function() {
+        ecTiers.push({ id: 't' + (ecTiers.length + 1), name: 'VIP Tier', kind: 'seat', price: 45, cap: 100, mealOption: 'VIP Drinks' });
+        renderEcTiers();
+        syncLeadPriceFromTiers();
+      };
+      window.syncLeadPriceFromTiers = function() {
+        var minP = ecTiers.length ? Math.min.apply(null, ecTiers.map(function(t){ return Number(t.price || 0); })) : 0;
+        document.getElementById('ecPrice').value = String(minP);
+        checkEcRules();
+      };
+
+      window.syncEcSlugPreview = function() {
+        var title = document.getElementById('ecTitle').value || '';
+        var slugEl = document.getElementById('ecSlugPrev');
+        if (!slugEl || !window.RoxselStore) return;
+        slugEl.textContent = ecEditingEv ? ecEditingEv.slug : window.RoxselStore.slugifyEventUrl(title, (window.RoxselStore.getState().nextEventSeq || 106));
+      };
+
+      if (ecEditingEv) {
+        var hasSales = Number(ecEditingEv.sold || 0) > 0;
+        document.getElementById('ecTitle').value = ecEditingEv.title || '';
+        document.getElementById('ecVenue').value = ecEditingEv.venue || '';
+        document.getElementById('ecDesc').value = ecEditingEv.description || '';
+        document.getElementById('ecPrice').value = String(ecEditingEv.priceFrom || 0);
+        document.getElementById('ecCapacity').value = String(ecEditingEv.capacity || 500);
+        document.getElementById('ecCapacity').min = String(Math.max(1, Number(ecEditingEv.sold || 0)));
+        if (ecEditingEv.vtz) document.getElementById('ecTz').value = ecEditingEv.vtz;
+        document.getElementById('ecCustomDesign').checked = !!ecEditingEv.customDesign;
+        if (ecEditingEv.isPrivate) { document.getElementById('ecVis').value = 'priv'; document.getElementById('ecPassWrap').style.display = 'block'; document.getElementById('ecPassCode').value = ecEditingEv.passcode || ''; }
+        if (hasSales) {
+          document.getElementById('ecPrice').readOnly = true;
+          document.getElementById('ecSeatingMode').disabled = true;
+        }
+        document.getElementById('ecEditLockBanner').style.display = 'block';
+        document.getElementById('ecEditLockTitle').textContent = 'Editing: ' + ecEditingEv.title + (hasSales ? (' (' + ecEditingEv.sold + ' tickets sold)') : '');
+        document.getElementById('ecEditLockDesc').textContent = hasSales
+          ? ('To protect existing buyers, starting price and seating mode are locked. Capacity cannot be lowered below ' + ecEditingEv.sold + ' sold.')
+          : 'No tickets sold yet — all fields including price tiers and seating mode remain unlocked.';
+        document.getElementById('ecPublishBtn').textContent = 'Save Event Changes →';
+      }
+      renderEcTiers();
+      syncEcSlugPreview();
+
       function parseLocalIso(raw) {
         var s = String(raw || '').trim();
         if (!s) return null;
@@ -888,39 +1089,26 @@ export function buildOrganiserStudioScreens(slManifest) {
         var first = evs[0];
         if (first.title) document.getElementById('ecTitle').value = first.title + ' (Copy)';
         if (first.venue) document.getElementById('ecVenue').value = first.venue;
+        syncEcSlugPreview();
         window.rxToast('Copied details from "' + (first.title || 'previous event') + '".', 'success');
-      };
-      window.runAiEventFill = function() {
-        var txt = (document.getElementById('aiEvPrompt').value || '').trim();
-        if (!txt) { window.rxToast('Enter a short event description first.', 'danger'); return; }
-        var title = txt.split(' at ')[0].split(' on ')[0].trim() || 'Community Acoustic Night';
-        var venueMatch = txt.match(/at\\s+([^,]+?)(?:\\s+on\\s+|,|$)/i);
-        var priceMatch = txt.match(/(?:£|\\$|€|INR|LKR)\\s*(\\d+(?:\\.\\d+)?)/i);
-        var dtMatch = txt.match(/(\\d{4}-\\d{2}-\\d{2}\\s+\\d{2}:\\d{2})/);
-        document.getElementById('ecTitle').value = title;
-        if (venueMatch && venueMatch[1]) document.getElementById('ecVenue').value = venueMatch[1].trim();
-        if (dtMatch && dtMatch[1]) document.getElementById('ecDate').value = dtMatch[1];
-        if (priceMatch && priceMatch[1]) document.getElementById('ecPrice').value = priceMatch[1];
-        else if (/free/i.test(txt)) document.getElementById('ecPrice').value = '0';
-        checkEcRules();
-        window.rxToast('Pre-filled draft locally from prompt.', 'success');
       };
       window.toggleEcPass = function() {
         document.getElementById('ecPassWrap').style.display = document.getElementById('ecVis').value === 'priv' ? 'block' : 'none';
       };
       window.checkEcRules = function() {
-        var pc = (window.RoxselStore && window.RoxselStore.getPricingConfig()) || { paygTicketFee: 0.45, paygSeatFee: 0.65, charityDiscountPct: 30 };
+        var pc = (window.RoxselStore && window.RoxselStore.getPricingConfig()) || { paygTicketFee: 0.50, paygSeatFee: 1.00, customDesignFee: 0.10, charityDiscountPct: 30 };
         var p = parseFloat(document.getElementById('ecPrice').value || '0');
         var ban = document.getElementById('ecFreeBanner');
+        var ownDes = document.getElementById('ecCustomDesign').checked;
         if (p === 0) {
           ban.className = 'badge badge-green';
           ban.textContent = 'Free event (£0) — Zero Roxsel fees; publish without Stripe.';
         } else {
-          var isSeated = /Reserved|Mixed/.test((document.getElementById('ecSeatingMode').value || ''));
-          var fee = isSeated ? Number(pc.paygSeatFee) : Number(pc.paygTicketFee);
+          var isSeated = (document.getElementById('ecSeatingMode').value || '').indexOf('ga-only') !== 0;
+          var fee = (isSeated ? Number(pc.paygSeatFee) : Number(pc.paygTicketFee)) + (ownDes ? Number(pc.customDesignFee || 0.10) : 0);
           var charNet = (fee * (1 - Number(pc.charityDiscountPct) / 100)).toFixed(2);
           ban.className = 'badge badge-gold';
-          ban.textContent = 'Paid ticket (£' + p.toFixed(2) + '): £' + fee.toFixed(2) + ' PAYG fee (£' + charNet + ' charity net, ex VAT).';
+          ban.textContent = 'Paid (£' + p.toFixed(2) + '): £' + fee.toFixed(2) + ' flat fee (' + (isSeated ? 'Seated' : 'GA') + (ownDes ? ' + Own Design' : '') + ' · £' + charNet + ' charity net).';
         }
         var st = document.getElementById('ecDate').value.trim();
         var en = document.getElementById('ecEndDate').value.trim();
@@ -957,29 +1145,36 @@ export function buildOrganiserStudioScreens(slManifest) {
           }
         }
         var parsedIso = parseLocalIso(document.getElementById('ecDate').value);
+        var parsedEndIso = parseLocalIso(document.getElementById('ecEndDate').value);
         var isPriv = document.getElementById('ecVis').value === 'priv';
-        var curSel = document.getElementById('ecCurrency');
-        var mapSel = document.getElementById('ecSeatMap');
-        var created = null;
+        var seatVal = document.getElementById('ecSeatingMode').value || 'seat:autumn-gala-2026';
+        var hasSeatMap = seatVal !== 'ga-only';
+        var payload = {
+          title: document.getElementById('ecTitle').value || 'Untitled Event',
+          venue: document.getElementById('ecVenue').value || 'Venue TBC',
+          vtz: document.getElementById('ecTz').value || 'Europe/London',
+          iso: parsedIso,
+          endIso: parsedEndIso,
+          price: priceVal,
+          capacity: Number(document.getElementById('ecCapacity').value || 500),
+          hasSeatMap: hasSeatMap,
+          customDesign: !!document.getElementById('ecCustomDesign').checked,
+          ticketTiers: ecTiers,
+          description: document.getElementById('ecDesc').value || '',
+          passcode: isPriv ? (document.getElementById('ecPassCode').value || 'ROX2027') : '',
+          status: status
+        };
+        var savedEv = null;
         if (window.RoxselStore) {
-          created = window.RoxselStore.addEvent({
-            title: document.getElementById('ecTitle').value || 'Untitled Event',
-            venue: document.getElementById('ecVenue').value || 'Venue TBC',
-            vtz: document.getElementById('ecTz').value || 'Europe/London',
-            iso: parsedIso,
-            price: priceVal,
-            currency: (curSel && curSel.value) || 'GBP',
-            hasSeatMap: mapSel ? (mapSel.value !== 'ga-only') : (/Reserved|Mixed/.test(document.getElementById('ecSeatingMode').value || '')),
-            description: document.getElementById('ecDesc').value || '',
-            passcode: isPriv ? (document.getElementById('ecPassCode').value || 'ROX2027') : '',
-            status: status
-          });
+          savedEv = ecEditingEv
+            ? window.RoxselStore.updateEvent(ecEditingEv.slug, payload)
+            : window.RoxselStore.addEvent(payload);
         }
-        window.rxToast(isDraft ? 'Saved as incomplete draft.' : 'Event published!', 'success');
+        window.rxToast(ecEditingEv ? 'Updated event!' : (isDraft ? 'Saved as incomplete draft.' : 'Event published!'), 'success');
         if (!(opts && opts.deferRedirect)) {
           setTimeout(function() { window.location.href = './events.html'; }, 400);
         }
-        return created ? created.slug : null;
+        return savedEv ? savedEv.slug : null;
       };
     `,
   });
@@ -992,7 +1187,7 @@ export function buildOrganiserStudioScreens(slManifest) {
       activeTop: 'orders',
       pageTitle: 'Orders & Bank Transfers',
       subtitle: 'Review online and Seller Connect orders, approve pending BACS transfers, and record persistent partial or full refunds.',
-      actionsHtml: '<input id="ordSearch" type="search" class="input" style="max-width:220px;height:34px;font-size:12.5px;" placeholder="Filter orders / buyer..." aria-label="Filter orders" oninput="filterOrders(this.value)"><button type="button" class="btn btn-sm btn-outline" onclick="exportOrdersCsv()">Export CSV</button>',
+      actionsHtml: '<select id="ordEventFilter" class="select" aria-label="Filter by event" style="width:auto;height:34px;max-width:210px;" onchange="filterOrders()"><option value="all">All events</option></select><input id="ordSearch" type="search" class="input" style="max-width:220px;height:34px;font-size:12.5px;" placeholder="Filter orders / buyer..." aria-label="Filter orders" oninput="filterOrders()"><button type="button" class="btn btn-sm btn-outline" onclick="exportOrdersCsv()">Export CSV</button>',
       content: `
       <div class="rx-table-wrap">
         <table class="rx-table" id="ordersTbl">
@@ -1040,7 +1235,7 @@ export function buildOrganiserStudioScreens(slManifest) {
           var actHtml = isPending
             ? '<button type="button" class="btn btn-sm btn-mint" onclick="approveBacs(\\'' + window.rxEsc(o.id) + '\\')">Confirm Receipt</button>'
             : ((isRefunded || rem <= 0) ? '<span class="rx-subtle">Settled</span>' : '<button type="button" class="btn btn-sm btn-outline" onclick="openRefundDrawer(\\'' + window.rxEsc(o.id) + '\\')">Refund</button>');
-          return '<tr><td class="mono">#' + window.rxEsc(o.id) + '</td>'
+          return '<tr data-ev="' + window.rxEsc(o.eventKey) + '"><td class="mono">#' + window.rxEsc(o.id) + '</td>'
             + '<td><strong>' + window.rxEsc(o.buyer) + '</strong><div class="rx-subtle">' + o.qty + ' × ' + window.rxEsc(o.eventName) + '</div></td>'
             + '<td>' + window.rxEsc(o.paymentMethod) + '<div class="rx-subtle">' + window.rxEsc(o.channel || 'Online') + '</div></td>'
             + '<td class="tabular">' + amtHtml + '</td>'
@@ -1049,6 +1244,13 @@ export function buildOrganiserStudioScreens(slManifest) {
         }).join('');
       }
       renderOrdersTbl();
+      (function populateOrdEvs(){
+        var sel = document.getElementById('ordEventFilter');
+        var evs = (window.RoxselStore && window.RoxselStore.getEvents()) || [];
+        if (sel && evs.length) {
+          sel.innerHTML = '<option value="all">All events</option>' + evs.map(function(e){ return '<option value="' + window.rxEsc(e.slug) + '">' + window.rxEsc(e.title) + '</option>'; }).join('');
+        }
+      })();
 
       window.approveBacs = function(oid) {
         if (window.RoxselStore) window.RoxselStore.confirmBacsOrder(oid, 'Box Office Studio');
@@ -1078,10 +1280,13 @@ export function buildOrganiserStudioScreens(slManifest) {
         renderOrdersTbl();
         window.rxToast('Persisted ' + fmtOrdCur(res.refunded, refCur) + ' refund on #' + refId + ' (' + res.order.status + ').', 'success');
       };
-      window.filterOrders = function(q) {
-        q = (q || '').toLowerCase();
+      window.filterOrders = function() {
+        var q = ((document.getElementById('ordSearch') && document.getElementById('ordSearch').value) || '').toLowerCase();
+        var evK = (document.getElementById('ordEventFilter') && document.getElementById('ordEventFilter').value) || 'all';
         document.querySelectorAll('#ordersTbl tbody tr').forEach(function(r) {
-          r.style.display = r.textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none';
+          var mq = !q || r.textContent.toLowerCase().indexOf(q) >= 0;
+          var me = evK === 'all' || r.getAttribute('data-ev') === evK;
+          r.style.display = (mq && me) ? '' : 'none';
         });
       };
       window.exportOrdersCsv = function() {
@@ -1127,6 +1332,7 @@ export function buildOrganiserStudioScreens(slManifest) {
             <button type="button" class="btn btn-sm btn-outline" onclick="document.getElementById('promoDrawer').classList.remove('is-open')" aria-label="Close">✕</button>
           </div>
           <div class="rx-drawer-body">
+            <div class="field"><label for="prTplSel">Admin-Approved Offer Recipe</label><select id="prTplSel" class="select" onchange="applyPromoTpl(this.value)"></select></div>
             <div class="field"><label for="prCodeIn">Promo Code *</label><input id="prCodeIn" class="input mono" value="AUTUMN20"></div>
             <div class="field"><label for="prValIn">Discount Description *</label><input id="prValIn" class="input" value="20% Off"></div>
             <div class="field"><label for="prMaxIn">Max Uses</label><input id="prMaxIn" class="input tabular" type="number" value="150"></div>
@@ -1148,6 +1354,19 @@ export function buildOrganiserStudioScreens(slManifest) {
         }).join('');
       }
       renderPromos();
+      (function populatePromoRecipes(){
+        var sel = document.getElementById('prTplSel');
+        var tpls = (window.RoxselStore && window.RoxselStore.getPromoTemplates && window.RoxselStore.getPromoTemplates()) || [];
+        if (sel && tpls.length) {
+          sel.innerHTML = tpls.map(function(t){ return '<option value="' + window.rxEsc(t.id) + '">' + window.rxEsc(t.name) + ' (' + window.rxEsc(t.scope) + ')</option>'; }).join('');
+        }
+      })();
+      window.applyPromoTpl = function(id) {
+        var tpls = (window.RoxselStore && window.RoxselStore.getPromoTemplates && window.RoxselStore.getPromoTemplates()) || [];
+        var t = tpls.find(function(x){ return x.id === id; });
+        if (!t) return;
+        document.getElementById('prValIn').value = t.type === 'pct' ? (t.defaultValue + '% Off') : (t.type === 'fixed' ? ('£' + t.defaultValue + ' Off') : 'Buy 3 Get 1 Free');
+      };
       (function(){
         var qEv = new URLSearchParams(window.location.search).get('event');
         var pf = document.getElementById('promoWorkbenchFrame');
@@ -1166,15 +1385,15 @@ export function buildOrganiserStudioScreens(slManifest) {
     `,
   });
 
-  // 22. FINANCIAL REPORTS (M-1 currency-aware + GBP base totals note!)
+  // 22. FINANCIAL & EVENT REPORTS (Dec 25: Event + Platform level reports, Event/Period filters, Print/CSV)
   out['02_organiser_studio/reports.html'] = renderHtmlDocument({
-    title: 'Financial Reports',
+    title: 'Reports & Payout Reconciliation',
     headExtra: STUDIO_SHARED_HEAD,
     bodyHtml: studioShell({
       activeTop: 'reports',
       pageTitle: 'Reports & Payout Reconciliation',
-      subtitle: 'Dynamic order fee ledger, £0 free waivers, charity discounts, and persisted offline scan alert resolution.',
-      actionsHtml: '<button type="button" class="btn btn-sm btn-dark" onclick="exportRepCsv()">Export CSV</button><button type="button" class="btn btn-sm btn-outline" onclick="window.print()">Print PDF</button>',
+      subtitle: 'Filter by Event or Period across Event Statements, Admission Lists, Gate Scans & Platform Fee Reconciliation.',
+      actionsHtml: '<select id="repEventFilter" class="select" aria-label="Filter reports by event" style="width:auto;height:36px;max-width:210px;" onchange="renderReports()"><option value="all">All events (Platform Level)</option></select><select id="repPeriodFilter" class="select" aria-label="Filter reports by period" style="width:auto;height:36px;" onchange="renderReports()"><option value="all">All time</option><option value="30">Last 30 days</option><option value="7">Last 7 days</option></select><button type="button" class="btn btn-sm btn-dark" onclick="exportRepCsv()">Export CSV</button><button type="button" class="btn btn-sm btn-outline" onclick="window.print()">Print PDF</button>',
       content: `
       <div class="grid-4" style="margin-bottom:24px;">
         <div class="card"><div class="rx-muted">Net Sales (GBP eq., ex refunds)</div><div id="repGross" class="rx-h2 tabular" style="margin-top:6px;">£0.00</div></div>
@@ -1184,7 +1403,24 @@ export function buildOrganiserStudioScreens(slManifest) {
       </div>
 
       <div class="card" style="margin-bottom:22px;">
-        <h2 class="rx-h3" style="margin-bottom:14px;">Order Fee &amp; Waiver Ledger (Live UK-draft-v4 Rates)</h2>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <span class="badge badge-blue">Event-Based Report</span>
+            <h2 class="rx-h3" style="margin:6px 0 0;">Event Ticket Inventory, Admission &amp; Scan Summary</h2>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline" onclick="exportAdmissionCsv()">Export Admission List</button>
+        </div>
+        <div class="rx-table-wrap">
+          <table class="rx-table">
+            <thead><tr><th>Event</th><th>Capacity</th><th>Sold</th><th>Remaining</th><th>Admitted at Gate</th><th>Gross Value</th></tr></thead>
+            <tbody id="repEvSummaryBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:22px;">
+        <span class="badge badge-green">Platform-Based Report</span>
+        <h2 class="rx-h3" style="margin:6px 0 14px;">Order Fee &amp; Settlement Ledger (UK-draft-v5 Rates)</h2>
         <div class="rx-table-wrap">
           <table class="rx-table">
             <thead><tr><th>Order #</th><th>Event &amp; Channel</th><th>Gross Total</th><th>Est. Roxsel Fee</th><th>Refunded</th><th>Status</th></tr></thead>
@@ -1214,10 +1450,42 @@ export function buildOrganiserStudioScreens(slManifest) {
           ? window.RoxselStore.formatCurrencyAmount(amt, cur || 'GBP')
           : ('£' + Number(amt || 0).toFixed(2));
       }
+      (function populateRepEv(){
+        var sel = document.getElementById('repEventFilter');
+        var evs = (window.RoxselStore && window.RoxselStore.getEvents()) || [];
+        if (sel && evs.length) {
+          sel.innerHTML = '<option value="all">All events (Platform Level)</option>' + evs.map(function(e){ return '<option value="' + window.rxEsc(e.slug) + '">' + window.rxEsc(e.title) + '</option>'; }).join('');
+        }
+      })();
       function renderReports() {
         if (!window.RoxselStore) return;
         var st = window.RoxselStore.getState();
-        var orders = st.orders || [];
+        var evFilter = (document.getElementById('repEventFilter') && document.getElementById('repEventFilter').value) || 'all';
+        var perFilter = (document.getElementById('repPeriodFilter') && document.getElementById('repPeriodFilter').value) || 'all';
+        var now = Date.now();
+        var orders = (st.orders || []).filter(function(o) {
+          if (evFilter !== 'all' && o.eventKey !== evFilter) return false;
+          if (perFilter !== 'all') {
+            var dt = o.createdAt ? new Date(o.createdAt.replace(' ', 'T')) : null;
+            if (dt && !isNaN(dt.getTime())) {
+              var diff = (now - dt.getTime()) / 86400000;
+              if (diff > Number(perFilter)) return false;
+            }
+          }
+          return true;
+        });
+        var evs = (st.events || []).filter(function(e) { return evFilter === 'all' || e.slug === evFilter; });
+        var tixAll = window.RoxselStore.getAllTickets ? window.RoxselStore.getAllTickets() : [];
+        document.getElementById('repEvSummaryBody').innerHTML = evs.map(function(e) {
+          var rem = Math.max(0, Number(e.capacity || 0) - Number(e.sold || 0));
+          var admitted = tixAll.filter(function(t){ return t.eventKey === e.slug && t.admitted; }).length;
+          var evOrders = orders.filter(function(o){ return o.eventKey === e.slug; });
+          var evGross = evOrders.reduce(function(s, o){ return s + Math.max(0, toGbp(Number(o.total || 0) - Number(o.refundedTotal || 0), o.currency)); }, 0);
+          return '<tr><td><strong>' + window.rxEsc(e.title) + '</strong><div class="rx-subtle">' + window.rxEsc(e.venue) + '</div></td>'
+            + '<td class="tabular">' + e.capacity + '</td><td class="tabular">' + e.sold + '</td><td class="tabular">' + rem + '</td>'
+            + '<td class="tabular">' + admitted + '</td><td class="tabular"><strong>£' + evGross.toFixed(2) + '</strong></td></tr>';
+        }).join('');
+
         var pc = window.RoxselStore.getPricingConfig();
         var netSumGbp = 0, freeWaived = 0, refSumGbp = 0;
         var ledgerRows = orders.map(function(o) {
@@ -1228,8 +1496,8 @@ export function buildOrganiserStudioScreens(slManifest) {
           refSumGbp += toGbp(ref, cur);
           var isFree = gross === 0;
           var isChar = !!st.charityApproved;
-          var feeEachGbp = isFree ? 0 : (Number(pc.paygTicketFee || 0.45) * (isChar ? (1 - Number(pc.charityDiscountPct || 30) / 100) : 1));
-          if (isFree) freeWaived += Number(pc.paygTicketFee || 0.45) * Number(o.qty || 1);
+          var feeEachGbp = isFree ? 0 : (Number(pc.paygTicketFee || 0.50) * (isChar ? (1 - Number(pc.charityDiscountPct || 30) / 100) : 1));
+          if (isFree) freeWaived += Number(pc.paygTicketFee || 0.50) * Number(o.qty || 1);
           var estFeeGbp = isFree ? 0 : +(feeEachGbp * Number(o.qty || 1)).toFixed(2);
           return '<tr><td class="mono">#' + window.rxEsc(o.id) + '</td>'
             + '<td><strong>' + window.rxEsc(o.eventName) + '</strong><div class="rx-subtle">' + window.rxEsc(o.channel || 'Online') + ' · ' + o.qty + ' tix · ' + window.rxEsc(cur) + '</div></td>'
@@ -1241,7 +1509,7 @@ export function buildOrganiserStudioScreens(slManifest) {
         document.getElementById('repGross').textContent = '£' + netSumGbp.toFixed(2);
         document.getElementById('repFreeWaiv').textContent = '£' + freeWaived.toFixed(2) + ' waived';
         document.getElementById('repRefunds').textContent = '£' + refSumGbp.toFixed(2);
-        document.getElementById('repLedgerBody').innerHTML = ledgerRows;
+        document.getElementById('repLedgerBody').innerHTML = ledgerRows || '<tr><td colspan="6" class="rx-muted">No orders in selected filter.</td></tr>';
 
         var alerts = window.RoxselStore.getScanAlerts();
         var pendingCnt = alerts.filter(function(a){ return !a.resolved; }).length;
@@ -1269,6 +1537,15 @@ export function buildOrganiserStudioScreens(slManifest) {
         });
         window.rxDownloadCsv('roxsel-reconciliation-report.csv', rows);
         window.rxToast('Exported roxsel-reconciliation-report.csv.', 'success');
+      };
+      window.exportAdmissionCsv = function() {
+        var evFilter = (document.getElementById('repEventFilter') && document.getElementById('repEventFilter').value) || 'all';
+        var rows = [['Ticket #', 'Barcode', 'Event', 'Category', 'Seat', 'Attendee', 'Admitted', 'Gate Time']];
+        ((window.RoxselStore && window.RoxselStore.getAllTickets()) || []).filter(function(t){ return evFilter === 'all' || t.eventKey === evFilter; }).forEach(function(t){
+          rows.push([t.ticketNumber, t.barcode, t.eventName, t.category, t.label, t.attendee, t.admitted ? 'Yes' : 'No', t.gateTime || '']);
+        });
+        window.rxDownloadCsv('roxsel-admission-list.csv', rows);
+        window.rxToast('Exported roxsel-admission-list.csv.', 'success');
       };
       renderReports();
     `,
@@ -1323,6 +1600,20 @@ export function buildOrganiserStudioScreens(slManifest) {
           <div class="field"><label for="sbDomain">Custom domain redirect (Included · £0 fee)</label><input id="sbDomain" class="input mono" placeholder="tickets.yourdomain.org"></div>
         </div>
 
+        <div class="rx-inline-row" style="padding:14px 16px;border-radius:9px;background:var(--paper);border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div>
+            <strong style="font-size:13px;">Ticket Barcode &amp; QR Format (Managed by Roxsel Admin)</strong>
+            <div class="rx-subtle" id="sbBarcodeDesc" style="margin-top:3px;">Loading platform policy...</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select id="sbBarcodeSel" class="select" disabled style="width:auto;height:36px;" title="Locked — controlled by Roxsel Super Admin">
+              <option value="ean13">EAN-13 (UK Prefix 04)</option>
+              <option value="upca">UPC-A (US Approved)</option>
+            </select>
+            <span class="badge badge-slate">Locked</span>
+          </div>
+        </div>
+
         <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
           <a href="./settings-design.html" class="btn btn-outline">Box office design</a>
           <button type="button" class="btn btn-gold" onclick="saveBasics()">Save Changes</button>
@@ -1341,6 +1632,13 @@ export function buildOrganiserStudioScreens(slManifest) {
             var el = document.getElementById(p[0]);
             if (el && bo[p[1]] && Array.prototype.some.call(el.options, function(o){ return o.value === String(bo[p[1]]); })) el.value = String(bo[p[1]]);
           });
+        }
+        if (window.RoxselStore && window.RoxselStore.getBarcodePolicy) {
+          var bp = window.RoxselStore.getBarcodePolicy();
+          var sel = document.getElementById('sbBarcodeSel');
+          var desc = document.getElementById('sbBarcodeDesc');
+          if (sel) sel.value = bp.effectiveFormat || 'ean13';
+          if (desc) desc.textContent = 'Country (' + bp.country + ') default: ' + bp.effectiveFormat.toUpperCase() + ' + QR Model ' + bp.qrModel + (bp.orgOverride ? ' (Admin override active)' : '') + ' · Contact Roxsel Admin to request changes.';
         }
       })();
       window.saveBasics = function() {
@@ -1660,48 +1958,54 @@ export function buildOrganiserStudioScreens(slManifest) {
     }),
   });
 
-  // 27. SETTINGS -> FEES & TAX (M-4 persisted fee defaults!)
+  // 27. SETTINGS -> FEES & TAX (28 Dec: Simplified Flat Event-Type Pricing, NO Prepaid Credits!)
   out['02_organiser_studio/settings-fees-billing.html'] = renderHtmlDocument({
-    title: 'Settings — Fees & Tax',
+    title: 'Settings — Fees, Tax & Billing',
     headExtra: STUDIO_SHARED_HEAD,
     bodyHtml: studioShell({
       activeTop: 'settings',
       activeSettings: 'fees',
-      pageTitle: 'Fees, Tax & Charity Discount',
-      subtitle: 'UK-draft-v4 transaction fees, VAT rules, prepaid credit wallet, and verified charity pricing.',
-      actionsHtml: '<a href="./journey.html" class="btn btn-sm btn-outline">Organiser Journey</a>',
+      pageTitle: 'Fees, Tax & Settlement Plan',
+      subtitle: 'UK-draft-v5 simple event-type flat fees (28 Dec 2026) — Prepaid credits removed; pay only per sold ticket.',
+      actionsHtml: '<a href="../01_public_web/pricing.html" class="btn btn-sm btn-outline">Open Pricing Calculator ↗</a><a href="./journey.html" class="btn btn-sm btn-outline">Organiser Journey</a>',
       content: `
-      <div class="grid-2" style="align-items:start;">
+      <div class="grid-2" style="align-items:start;margin-bottom:20px;">
         <div class="card" style="display:flex;flex-direction:column;gap:14px;">
           <h2 class="rx-h3">Tax &amp; Handling Defaults</h2>
-          <div class="field"><label for="fbOrdFee">Order Transaction Fee</label><select id="fbOrdFee" class="select"><option>Fixed (£1.50 per order)</option><option>Percentage</option><option>No Fee</option></select></div>
+          <div class="field"><label for="fbOrdFee">Buyer Fee Presentation</label><select id="fbOrdFee" class="select"><option>Included in advertised ticket price</option><option>Itemised at checkout</option><option>Absorbed by organiser</option></select></div>
           <div class="grid-2">
             <div class="field"><label for="fbTaxLbl">Tax Label</label><input id="fbTaxLbl" class="input" value="UK VAT (20%)"></div>
-            <div class="field"><label for="fbTaxMode">Tax Mode</label><select id="fbTaxMode" class="select"><option>Exclusive</option><option>Inclusive</option></select></div>
+            <div class="field"><label for="fbTaxMode">Tax Mode</label><select id="fbTaxMode" class="select"><option>Inclusive</option><option>Exclusive</option></select></div>
           </div>
           <div><button type="button" class="btn btn-gold" onclick="saveFeeDefaults()">Save Changes</button></div>
         </div>
 
         <div class="card" style="display:flex;flex-direction:column;gap:12px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><h2 class="rx-h3">Charity Plan Status</h2><span id="stuCharBadge" class="badge badge-green">Approved (-30%)</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><h2 class="rx-h3">UK-draft-v5 Flat Fee &amp; Charity Status</h2><span id="stuCharBadge" class="badge badge-green">Approved (-30%)</span></div>
           <div style="font-size:13.5px;display:flex;flex-direction:column;gap:8px;">
             <div>Free Tickets: <strong>£0.00 (Always exempt)</strong></div>
-            <div>Paid GA Ticket Fee: <strong><span data-rx-fee-payg>£0.45</span> standard &rarr; <span data-rx-fee-charity>£0.32</span> charity net (ex VAT)</strong></div>
-            <div>Reserved Seat Fee: <strong><span data-rx-fee-seat>£0.65</span> PAYG · Prepaid from <span data-rx-fee-prepaid>£0.20</span></strong></div>
-            <div class="rx-subtle">Stripe card processing remains billed directly by Stripe. Managed live in Roxsel Admin → Pricing &amp; Fees.</div>
+            <div>Paid GA Event Fee: <strong><span data-rx-fee-payg>£0.50</span> flat · Charity net <span data-rx-fee-charity>£0.35</span></strong></div>
+            <div>Reserved Seat Event Fee: <strong><span data-rx-fee-seat>£1.00</span> flat / paid seat</strong></div>
+            <div>Own Ticket Design / Printed Tickets: <strong><span data-rx-fee-printed>£0.10</span> / ticket</strong></div>
+            <div>Combined Processing (optional): <strong>2.00% + £0.20 / paid order</strong></div>
+            <div class="rx-subtle" style="margin-top:4px;">Direct settlements · No monthly fee · No credit wallet purchases required.</div>
           </div>
         </div>
       </div>
 
-      <div class="rx-embed-clean">
-        <div class="rx-embed-strip">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
           <div>
-            <span class="badge badge-green">Prepaid Credits &amp; Automatic PAYG</span>
-            <strong style="margin-left:8px;font-size:14px;">Prepaid Credit Wallet, 7-Day Coverage &amp; PAYG Mandate</strong>
+            <span class="badge badge-green">28 Dec Simplification</span>
+            <h2 class="rx-h3" style="margin-top:6px;">Event-Type PAYG Settlement &amp; Event Pro Eligibility</h2>
           </div>
-          <a href="../assets/prepaid-payg-v2.html?role=organiser" target="_blank" class="btn btn-sm btn-outline">Open Full Screen ↗</a>
+          <span class="badge badge-blue">Billing Mode: Flat PAYG</span>
         </div>
-        <iframe data-rx-autoheight="1" src="../assets/prepaid-payg-v2.html?role=organiser&amp;embed=1" title="Roxsel Prepaid Credits and Automatic PAYG (Organiser)" style="width:100%;height:920px;border:0;display:block;"></iframe>
+        <p class="rx-muted">Prepaid credit lot purchasing has been retired to keep billing simple and transparent. Every paid ticket automatically uses its event-type rate (<strong>£0.50 GA</strong> or <strong>£1.00 Reserved</strong>). Organisers selling 3,000+ tickets/year qualify for custom <strong>Event Pro</strong> agreements.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+          <a href="./settings-payments.html" class="btn btn-sm btn-dark">Manage Stripe &amp; Agreements</a>
+          <a href="../01_public_web/contact.html?topic=partnerships" class="btn btn-sm btn-outline">Request Event Pro Quote ↗</a>
+        </div>
       </div>`,
     }),
     scriptExtra: `
@@ -1752,7 +2056,7 @@ export function buildOrganiserStudioScreens(slManifest) {
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
           <div>
             <h2 class="rx-h3" style="margin:0;">Service Agreement Generator (Roxsel Limited)</h2>
-            <p class="rx-subtle" style="margin:4px 0 0;">Automatically reflects current UK-draft-v4 rates and updates your Organiser Journey gateway step.</p>
+            <p class="rx-subtle" style="margin:4px 0 0;">Automatically reflects current UK-draft-v5 rates and updates your Organiser Journey gateway step.</p>
           </div>
           <span id="saBadge" class="badge badge-green">Mode: Own Stripe Connect</span>
         </div>
@@ -1775,7 +2079,7 @@ export function buildOrganiserStudioScreens(slManifest) {
     }),
     scriptExtra: `
       window.updateServiceAgreement = function() {
-        var pc = (window.RoxselStore && window.RoxselStore.getPricingConfig()) || { paygTicketFee: 0.45, paygSeatFee: 0.65, charityDiscountPct: 30, prepaidFrom: 0.20, printedFee: 0.10 };
+        var pc = (window.RoxselStore && window.RoxselStore.getPricingConfig()) || { paygTicketFee: 0.50, paygSeatFee: 1.00, charityDiscountPct: 30, customDesignFee: 0.10, printedFee: 0.10 };
         var bo = (window.RoxselStore && window.RoxselStore.getBoxOffice && window.RoxselStore.getBoxOffice()) || null;
         var partyName = (bo && bo.name) || 'Smoke Arts Charitable Trust';
         var charNet = (Number(pc.paygTicketFee) * (1 - Number(pc.charityDiscountPct) / 100)).toFixed(2);
@@ -1784,9 +2088,9 @@ export function buildOrganiserStudioScreens(slManifest) {
         var sid = document.getElementById('saStripeId').value.trim() || 'acct_sandbox';
         document.getElementById('saBadge').textContent = isOwn ? 'Mode: Own Stripe Connect' : 'Mode: Roxsel Managed Gateway';
         document.getElementById('saPreview').innerHTML =
-          '<strong>Roxsel Limited — Organiser Payment &amp; Platform Service Agreement (UK-draft-v4)</strong><br>'
+          '<strong>Roxsel Limited — Organiser Payment &amp; Platform Service Agreement (UK-draft-v5)</strong><br>'
           + 'Party: ' + window.rxEsc(partyName) + ' · Gateway: <strong>' + (isOwn ? ('Own Stripe Connect (' + window.rxEsc(sid) + ')') : 'Roxsel Limited Managed Gateway + BACS') + '</strong>.<br>'
-          + 'Platform Fees: £0.00 Free Admission · £' + Number(pc.paygTicketFee).toFixed(2) + ' PAYG GA (£' + charNet + ' verified charity net, -' + pc.charityDiscountPct + '%) · £' + Number(pc.paygSeatFee).toFixed(2) + ' Reserved Seating · Prepaid from £' + Number(pc.prepaidFrom).toFixed(2) + ' · Printed £' + Number(pc.printedFee).toFixed(2) + '.<br>'
+          + 'Platform Fees: £0.00 Free Admission · £' + Number(pc.paygTicketFee).toFixed(2) + ' Flat GA (£' + charNet + ' verified charity net, -' + pc.charityDiscountPct + '%) · £' + Number(pc.paygSeatFee).toFixed(2) + ' Reserved Seating · Own Ticket Design £' + Number(pc.customDesignFee || 0.10).toFixed(2) + ' · Printed £' + Number(pc.printedFee || 0.10).toFixed(2) + '.<br>'
           + 'BNPL: Optional Klarna via Stripe acquiring infrastructure where eligible. '
           + (isOwn ? 'Direct card settlement handled by Stripe Connect under UK FCA rules.' : 'Platform collects funds and remits net settlement per Roxsel payout schedule.');
       };
@@ -1812,7 +2116,7 @@ export function buildOrganiserStudioScreens(slManifest) {
     `,
   });
 
-  // 29. SETTINGS -> EMAILS & CONTACT ROUTING (M-4 full persistence!)
+  // 29. SETTINGS -> EMAILS & CONTACT ROUTING (Ignite Orange v1.1 4-template parity + full persistence!)
   out['02_organiser_studio/settings-emails-contact.html'] = renderHtmlDocument({
     title: 'Settings — Emails & Contact Routing',
     headExtra: STUDIO_SHARED_HEAD,
@@ -1820,43 +2124,68 @@ export function buildOrganiserStudioScreens(slManifest) {
       activeTop: 'settings',
       activeSettings: 'emails',
       pageTitle: 'Emails & Contact Routing',
-      subtitle: 'Configure buyer confirmation copy and departmental enquiry addresses.',
+      subtitle: 'Configure all 4 Box Office email templates (Order, Event, Private Invitation & Reminder) and support routing.',
       content: `
       <div class="grid-2">
         <div class="card" style="display:flex;flex-direction:column;gap:14px;">
-          <h2 class="rx-h3">Transactional Emails (Amazon SES ready)</h2>
-          <div class="field"><label for="emTpl">Template</label><select id="emTpl" class="select"><option>Order Confirmation (Paid)</option><option>Free Ticket Confirmation</option><option>BACS Reminder</option></select></div>
-          <div class="field"><label for="emSubj">Subject</label><input id="emSubj" class="input" value="Your tickets for {{event_name}} — Order {{order_number}}"></div>
-          <div><button type="button" class="btn btn-sm btn-gold" onclick="saveEmailTpl()">Save Template</button></div>
+          <h2 class="rx-h3">4 Box Office Email Templates (Amazon SES ready)</h2>
+          <div class="field">
+            <label for="emTpl">Template Type</label>
+            <select id="emTpl" class="select" onchange="loadSelectedEmailTpl()">
+              <option value="order_confirmation">Order confirmation</option>
+              <option value="event_confirmation">Event confirmation</option>
+              <option value="private_invitation">Private invitation (Priority / Invited)</option>
+              <option value="invitation_reminder">Invitation reminder</option>
+            </select>
+          </div>
+          <div class="field"><label for="emSubj">Subject Line</label><input id="emSubj" class="input" value="Your tickets for {{event_name}} — Order {{order_number}}"></div>
+          <div class="field"><label for="emBody">Message Template <span class="rx-subtle">(allowed vars: {{event_name}}, {{order_number}}, {{invite_code}}, {{release_end}})</span></label><textarea id="emBody" class="textarea" rows="3"></textarea></div>
+          <div><button type="button" class="btn btn-sm btn-gold" onclick="saveEmailTpl()">Save Selected Template</button></div>
         </div>
         <div class="card" style="display:flex;flex-direction:column;gap:14px;">
-          <h2 class="rx-h3">Enquiry Routing</h2>
+          <h2 class="rx-h3">Enquiry Routing &amp; Sign-in Security</h2>
           <div class="field"><label for="emMagic">Magic Link Expiry</label><select id="emMagic" class="select"><option>15 minutes</option><option>1 hour</option><option>24 hours</option></select></div>
-          <div class="field"><label for="emSup">Support Inbox</label><input id="emSup" class="input mono" value="tickets@smokearts.org"></div>
-          <div class="field"><label for="emFin">Finance Inbox</label><input id="emFin" class="input mono" value="finance@smokearts.org"></div>
+          <div class="field"><label for="emSup">Support Inbox</label><input id="emSup" type="email" maxlength="254" class="input mono" value="tickets@smokearts.org"></div>
+          <div class="field"><label for="emFin">Finance Inbox</label><input id="emFin" type="email" maxlength="254" class="input mono" value="finance@smokearts.org"></div>
           <div><button type="button" class="btn btn-sm btn-outline" onclick="saveRouting()">Save Routing &amp; Confirm Contact</button></div>
         </div>
       </div>`,
     }),
     scriptExtra: `
+      var tplDefaults = {
+        order_confirmation: { subj: 'Your tickets for {{event_name}} — Order {{order_number}}', field: 'tplOrderConfirm' },
+        event_confirmation: { subj: 'Event live: {{event_name}} ({{date_uk}})', field: 'tplEventConfirm' },
+        private_invitation: { subj: 'Private invitation: Priority Access for {{event_name}}', field: 'tplPrivateInvite' },
+        invitation_reminder: { subj: 'Reminder: Claim tickets for {{event_name}} before {{release_end}}', field: 'tplInviteReminder' }
+      };
+      window.loadSelectedEmailTpl = function() {
+        var key = document.getElementById('emTpl').value;
+        var bo = (window.RoxselStore && window.RoxselStore.getBoxOffice) ? window.RoxselStore.getBoxOffice() : {};
+        var meta = tplDefaults[key] || tplDefaults.order_confirmation;
+        document.getElementById('emSubj').value = (bo.emailSubjects && bo.emailSubjects[key]) || meta.subj;
+        document.getElementById('emBody').value = bo[meta.field] || '';
+      };
       (function(){
         var bo = window.RoxselStore && window.RoxselStore.getBoxOffice ? window.RoxselStore.getBoxOffice() : null;
         if (bo) {
           if (bo.contactEmail) document.getElementById('emSup').value = bo.contactEmail;
           if (bo.financeEmail) document.getElementById('emFin').value = bo.financeEmail;
-          if (bo.emailTpl) document.getElementById('emTpl').value = bo.emailTpl;
-          if (bo.emailSubject) document.getElementById('emSubj').value = bo.emailSubject;
           if (bo.magicExpiry) document.getElementById('emMagic').value = bo.magicExpiry;
         }
+        loadSelectedEmailTpl();
       })();
       window.saveEmailTpl = function() {
+        var key = document.getElementById('emTpl').value;
+        var meta = tplDefaults[key] || tplDefaults.order_confirmation;
         if (window.RoxselStore) {
-          window.RoxselStore.saveBoxOffice({
-            emailTpl: document.getElementById('emTpl').value,
-            emailSubject: document.getElementById('emSubj').value.trim()
-          });
+          var bo = window.RoxselStore.getBoxOffice();
+          var patch = {};
+          patch[meta.field] = document.getElementById('emBody').value.trim();
+          patch.emailSubjects = Object.assign({}, bo.emailSubjects || {});
+          patch.emailSubjects[key] = document.getElementById('emSubj').value.trim();
+          window.RoxselStore.saveBoxOffice(patch);
         }
-        window.rxToast('Email template saved.', 'success');
+        window.rxToast('Saved "' + key.replace('_', ' ') + '" template.', 'success');
       };
       window.saveRouting = function() {
         var sup = document.getElementById('emSup').value.trim();

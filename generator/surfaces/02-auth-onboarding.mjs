@@ -30,7 +30,7 @@ export function buildAuthOnboardingScreens() {
 
           <div class="field" style="margin-bottom:12px;">
             <label for="logEmail">Email address</label>
-            <input id="logEmail" type="email" class="input" value="ananya.patel@example.co.uk" placeholder="name@example.com">
+            <input id="logEmail" type="email" maxlength="254" class="input" value="ananya.patel@example.co.uk" placeholder="name@example.com">
           </div>
 
           <div class="field" style="margin-bottom:12px;">
@@ -152,7 +152,7 @@ export function buildAuthOnboardingScreens() {
 
           <div class="field" style="margin-top:12px;">
             <label for="regEmailIn">Email address *</label>
-            <input id="regEmailIn" class="input" type="email" value="" placeholder="you@example.com" oninput="var t=document.getElementById('verEmailTxt');if(t)t.textContent=this.value||'your email'">
+            <input id="regEmailIn" class="input" type="email" maxlength="254" value="" placeholder="you@example.com" oninput="var t=document.getElementById('verEmailTxt');if(t)t.textContent=this.value||'your email'">
           </div>
 
           <div class="rx-inline-row" style="margin-top:16px;padding:12px 14px;border-radius:8px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;gap:7px;font-size:12px;">
@@ -324,7 +324,7 @@ export function buildAuthOnboardingScreens() {
                 </label>
                 <label id="onbRadioPaid" class="card" style="cursor:pointer;display:flex;gap:10px;align-items:flex-start;">
                   <input type="radio" name="onbMode" onclick="setOnbMode('paid')">
-                  <div><strong>No — Includes Paid Tickets (<span data-rx-fee-payg>£0.45</span> GA)</strong><div class="rx-muted" style="margin-top:4px;">Draft immediately; complete billing &amp; gateway before publishing paid events.</div></div>
+                  <div><strong>No — Includes Paid Tickets (<span data-rx-fee-payg>£0.50</span> GA · <span data-rx-fee-seat>£1.00</span> Seated)</strong><div class="rx-muted" style="margin-top:4px;">Flat fee per ticket; no prepaid credit purchases. Complete gateway before paid publish.</div></div>
                 </label>
               </div>
             </div>

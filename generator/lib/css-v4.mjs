@@ -55,7 +55,7 @@ html[data-theme][data-surface="dark"],
 }
 
 /* ============================================================================
- * Roxsel v5 QA Fixed — Full-Width Edge-to-Edge Workspace Layout
+ * Roxsel v5 — Boxed Frame (Dec 25 Default) & Full-Width Switchable Layout
  * ============================================================================ */
 .wrap {
   max-width: none;
@@ -81,6 +81,21 @@ html[data-theme][data-surface="dark"],
   max-width: none;
   width: 100%;
   padding-inline: clamp(16px, 2.2vw, 36px);
+}
+html[data-layout="boxed"] .wrap,
+html[data-layout="boxed"] .rx-container,
+html[data-layout="boxed"] .rx-studio-wrap,
+html[data-layout="boxed"] .rx-studio-top-inner,
+html[data-layout="boxed"] .sig-utility-inner,
+html[data-layout="boxed"] .sig-footer-top,
+html[data-layout="boxed"] .sig-footer-contact,
+html[data-layout="boxed"] .sig-footer-bottom {
+  max-width: 1280px !important;
+  margin-inline: auto !important;
+}
+html[data-layout="boxed"] main > section.wrap,
+html[data-layout="boxed"] main > .rx-container {
+  padding-inline: clamp(16px, 2vw, 28px) !important;
 }
 @media (min-width: 1520px) {
   .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
