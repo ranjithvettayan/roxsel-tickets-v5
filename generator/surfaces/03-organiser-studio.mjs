@@ -995,11 +995,11 @@ export function buildOrganiserStudioScreens(slManifest) {
         if (!wrap) return;
         var hasSales = !!(ecEditingEv && Number(ecEditingEv.sold || 0) > 0);
         wrap.innerHTML = ecTiers.map(function(t, i) {
-          return '<div class="rx-inline-row" style="padding:10px 12px;border-radius:8px;background:var(--paper);border:1px solid var(--line);display:grid;grid-template-columns:1.2fr 0.8fr 0.6fr 0.8fr;gap:8px;align-items:center;">'
+          return '<div class="rx-inline-row" style="padding:10px 12px;border-radius:8px;background:var(--paper);border:1px solid var(--line);display:grid;grid-template-columns:1.1fr 0.95fr 0.55fr 0.9fr;gap:8px;align-items:center;">'
             + '<input class="input" style="height:34px;font-size:12.5px;" value="' + window.rxEsc(t.name) + '" placeholder="Tier name" oninput="ecTiers[' + i + '].name=this.value">'
             + '<select class="select" style="height:34px;font-size:12px;" ' + (hasSales ? 'disabled' : '') + ' onchange="ecTiers[' + i + '].kind=this.value;syncLeadPriceFromTiers()">'
-            + '<option value="ga" ' + (t.kind === 'ga' ? 'selected' : '') + '>GA (£0.50 fee)</option>'
-            + '<option value="seat" ' + (t.kind === 'seat' ? 'selected' : '') + '>Seated (£1.00 fee)</option>'
+            + '<option value="ga" ' + (t.kind === 'ga' ? 'selected' : '') + '>GA (£0.50)</option>'
+            + '<option value="seat" ' + (t.kind === 'seat' ? 'selected' : '') + '>Seated (£1.00)</option>'
             + '</select>'
             + '<input type="number" min="0" step="0.50" class="input tabular" style="height:34px;font-size:12.5px;" ' + (hasSales ? 'readonly' : '') + ' value="' + Number(t.price || 0) + '" oninput="ecTiers[' + i + '].price=parseFloat(this.value||0);syncLeadPriceFromTiers()">'
             + '<select class="select" style="height:34px;font-size:12px;" onchange="ecTiers[' + i + '].mealOption=this.value">'

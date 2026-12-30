@@ -26,23 +26,23 @@ function gatekeeperHeader(active) {
 
 function superAdminHeader(active) {
   const nav = [
-    ['charity', 'Dashboard & Charity', './index.html'],
-    ['journey', 'Journey Review', './journey-review.html'],
+    ['charity', 'Dashboard', './index.html'],
+    ['journey', 'Journey', './journey-review.html'],
     ['pricing', 'Pricing & Rates', './pricing.html'],
-    ['billing', 'Finance & Billing', './billing.html'],
-    ['modules', 'Modules, Barcode & Help', './modules.html'],
-    ['metrics', 'Metrics & Costs', './metrics.html'],
-    ['audit', 'Audit Logs', './audit.html'],
-    ['privacy', 'Privacy & DSAR', './privacy.html'],
+    ['billing', 'Finance', './billing.html'],
+    ['modules', 'Modules & Policy', './modules.html'],
+    ['metrics', 'Metrics', './metrics.html'],
+    ['audit', 'Audit', './audit.html'],
+    ['privacy', 'Privacy', './privacy.html'],
   ].map(([k, label, href]) => `<a href="${href}" class="${active === k ? 'is-active' : ''}">${label}</a>`).join('');
 
   return `<header class="rx-studio-top">
     <div class="rx-studio-top-inner">
       <div class="rx-studio-brand">
-        <a href="./index.html" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;">
-          <span style="background:#ffffff;border-radius:6px;padding:4px 9px;display:inline-flex;align-items:center;">${roxselWordmarkImg(true, 26)}</span>
+        <a href="./index.html" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;">
+          <span style="background:#ffffff;border-radius:6px;padding:4px 8px;display:inline-flex;align-items:center;">${roxselWordmarkImg(true, 22)}</span>
         </a>
-        <span class="badge" style="background:#e6e3f5;color:#082f35;">Roxsel Admin · App #4</span>
+        <span class="badge" style="background:#e6e3f5;color:#082f35;flex-shrink:0;white-space:nowrap;">Admin</span>
       </div>
       <nav class="rx-studio-nav" aria-label="Roxsel Admin Navigation">${nav}</nav>
       <div class="rx-studio-right">
