@@ -17,22 +17,94 @@
 <body class="">
 <a class="rx-skip" href="#mainContent">Skip to content</a>
 
-    <header class="rx-studio-top">
-      <div class="rx-studio-top-inner">
-        <a class="rx-studio-brand" href="./account.html"><span style="background:#ffffff;border-radius:4px;padding:3px 7px;display:inline-flex;align-items:center;"><img src="../assets/roxsel-wordmark.png" alt="Roxsel Tickets" style="height:24px;width:auto;display:block;flex-shrink:0;"></span><span style="color:#b8f2da;font-weight:700;font-size:13.5px;margin-left:4px;">Privacy Centre</span></a>
-        <div class="rx-studio-right">
-          <div style="display:inline-flex;align-items:center;gap:8px;">
-    <a href="../04_buyer_mobile_app/index.html" class="btn btn-sm btn-outline" style="background:transparent;color:#ffffff;border-color:#71918f;">Mobile Wallet</a>
-    <button type="button" class="btn btn-sm btn-outline" style="background:transparent;color:#ffffff;border-color:#71918f;" onclick="window.rxLogout?window.rxLogout(false,'buyer'):(window.RoxselStore&&window.RoxselStore.logoutPortal('buyer','./login.html'))">Sign out</button>
-  </div>
-          <a href="./account.html" class="btn btn-sm btn-ghost-dark">Back to Account</a>
+  <header id="top" class="sig-header">
+    <div class="sig-utility">
+      <div class="wrap sig-utility-inner">
+        <span>Free events £0 · GA £0.50 · Seated £1.00 · Auto local currency &amp; timezone</span>
+        <div class="sig-utility-right">
+          <a href="../01_public_web/find-tickets.html">Find my tickets</a>
+          <span class="sig-utility-divider"></span>
+          <a href="../01_public_web/faq.html">Help centre</a>
+          <span class="sig-utility-divider"></span>
+          <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="rx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+            <select data-rx-country-picker aria-label="Country" class="rx-announce-tz"><option value="GB">United Kingdom (GB)</option>
+    <option value="EU">Europe (EU)</option>
+    <option value="LK">Sri Lanka (LK)</option>
+    <option value="IN">India (IN)</option>
+    <option value="US">United States (US)</option>
+    <option value="AU">Australia (AU)</option></select>
+            <select data-rx-currency-picker aria-label="Currency" class="rx-announce-tz"><option value="GBP">GBP (£)</option>
+    <option value="EUR">EUR (€)</option>
+    <option value="LKR">LKR (Rs)</option>
+    <option value="INR">INR (₹)</option>
+    <option value="USD">USD ($)</option>
+    <option value="AUD">AUD (A$)</option></select>
+            <select data-rx-tz-picker aria-label="Display timezone" class="rx-announce-tz"><option value="Europe/London">Europe/London</option>
+    <option value="Europe/Dublin">Europe/Dublin</option>
+    <option value="Europe/Paris">Europe/Paris</option>
+    <option value="Asia/Colombo">Asia/Colombo</option>
+    <option value="Asia/Kolkata">Asia/Kolkata</option>
+    <option value="America/New_York">America/New_York</option>
+    <option value="Australia/Sydney">Australia/Sydney</option>
+    <option value="UTC">UTC</option></select>
+            <button type="button" data-rx-surface-toggle class="rx-announce-tz" style="cursor:pointer;font-weight:700;" onclick="window.rxToggleSurfaceMode && window.rxToggleSurfaceMode()" aria-label="Toggle Light and Dark mode">🌙 Dark</button>
+          </span>
         </div>
       </div>
-    </header>
-    <main id="mainContent" tabindex="-1" class="rx-studio-wrap" style="max-width:920px;">
-      <h1 class="rx-h2" style="margin-bottom:6px;">Communication Preferences</h1>
-      <p class="rx-muted" style="margin-bottom:24px;">Choose how event hosts and Roxsel contact you. Saved changes apply across web and mobile.</p>
-      <div class="card" style="display:flex;flex-direction:column;gap:16px;">
+    </div>
+    <div class="wrap sig-nav">
+      <a class="sig-brand" href="../01_public_web/index.html" aria-label="Roxsel Tickets Home">
+        <span class="sig-brand-pill"><img src="../assets/roxsel-wordmark.png" alt="Roxsel Tickets" style="height:32px;width:auto;display:block;flex-shrink:0;"></span>
+      </a>
+      <button type="button" class="sig-mobile-btn" aria-label="Toggle navigation" onclick="document.getElementById('sigNavLinks').classList.toggle('open')">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <nav id="sigNavLinks" class="sig-nav-links" aria-label="Main navigation">
+        <a href="../01_public_web/events.html" class="">Discover Events</a>
+        <a href="../01_public_web/pricing.html" class="">Pricing</a>
+        <a href="../01_public_web/resale.html" class="">Resale</a>
+        <a href="../01_public_web/features.html" class="">Features</a>
+        <a href="../01_public_web/how-it-works.html" class="">How it Works</a>
+        <a href="../01_public_web/find-tickets.html" class="is-active">My Tickets</a>
+        <a href="../01_public_web/about.html" class="">Who we Are</a>
+        <div class="sig-mobile-auth" data-rx-mobile-auth="1">
+          <a href="../01_public_web/login.html" class="btn btn-outline btn-sm" style="flex:1;justify-content:center;" onclick="if(window.rxOpenAuthModal){event.preventDefault();document.getElementById('sigNavLinks').classList.remove('open');window.rxOpenAuthModal('login');}">Log in</a>
+          <a href="../01_public_web/signup.html" class="btn btn-mint btn-sm" style="flex:1;justify-content:center;" onclick="if(window.rxOpenAuthModal){event.preventDefault();document.getElementById('sigNavLinks').classList.remove('open');window.rxOpenAuthModal('signup');}">Sign up</a>
+        </div>
+      </nav>
+      <div class="sig-nav-actions">
+        <a href="../01_public_web/login.html" onclick="if(window.rxOpenAuthModal){event.preventDefault();window.rxOpenAuthModal('login');}" class="sig-login">Log in</a>
+        <a href="../01_public_web/onboarding.html" data-rx-sell-cta="1" onclick="if(window.rxOpenCreateBoxOffice){event.preventDefault();window.rxOpenCreateBoxOffice();}" class="btn btn-primary btn-sm">Start selling free <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="mainContent" tabindex="-1">
+      <div class="rx-buyer-portal">
+        <aside class="rx-buyer-side" aria-label="My Tickets navigation">
+          <div class="rx-buyer-side-lbl">MY TICKETS</div>
+          <div class="rx-buyer-side-links">
+            <a href="./find-tickets.html">My orders</a>
+            <a href="./priority-access.html">Priority access</a>
+          </div>
+          <div class="rx-buyer-side-div" aria-hidden="true"></div>
+          <div class="rx-buyer-side-lbl">ACCOUNT &amp; SUPPORT</div>
+          <div class="rx-buyer-side-links">
+            <a href="./find-tickets.html?page=requests">Requests &amp; refunds</a>
+            <a href="./account.html" class="is-active" aria-current="page">Security &amp; profile</a>
+            <a href="./find-tickets.html?page=help">Help &amp; support</a>
+          </div>
+        </aside>
+        <section class="rx-buyer-shell">
+          <div class="rx-buyer-intro">
+            <div>
+              <div class="rx-buyer-eyebrow">PRIVACY &amp; COMMUNICATION</div>
+              <h1 class="rx-buyer-title">Communication Preferences</h1>
+              <p class="rx-buyer-sub">Choose how event hosts and Roxsel contact you. Saved changes apply across web and mobile.</p>
+            </div>
+            <a href="./account.html" class="btn btn-sm btn-outline">&larr; Back to Security &amp; Profile</a>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:16px;">
         <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line);gap:10px;">
           <div><strong>Ticket Delivery &amp; Event Alerts</strong><div class="rx-subtle">Required for QR &amp; EAN-13 passes and schedule updates</div></div>
           <span class="badge badge-blue">Always Active</span>
@@ -50,7 +122,371 @@
           <label class="rx-switch"><input id="prWaSw" type="checkbox" onchange="savePref('whatsappMarketing', this.checked)"><span class="rx-switch-track"></span></label>
         </div>
       </div>
-    </main>
+        </section>
+      </div></main>
+  <footer class="sig-footer">
+    <div class="wrap sig-footer-top">
+      <div>
+        <a href="../01_public_web/index.html" class="sig-footer-logo-box"><img src="../assets/roxsel-wordmark.png" alt="Roxsel Tickets" style="height:34px;width:auto;display:block;flex-shrink:0;"></a>
+        <small style="color:#bbd0c9;font-size:11.5px;display:block;line-height:1.5;margin-top:10px;">A modern ticketing platform for event organisers, from local gigs to major festivals.</small>
+        <p style="font-weight:700;color:#ffffff;margin:12px 0 4px;font-size:12px;">Connecting People Through Events</p>
+        <div class="sig-social-row" aria-label="Roxsel social media links">
+          <a href="#facebook" onclick="event.preventDefault();window.rxToast('Roxsel Facebook channel','info')" class="sig-social-btn" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></a>
+          <a href="#instagram" onclick="event.preventDefault();window.rxToast('Roxsel Instagram channel','info')" class="sig-social-btn" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#youtube" onclick="event.preventDefault();window.rxToast('Roxsel YouTube channel','info')" class="sig-social-btn" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.7 28.7 0 0 0 2 12a28.7 28.7 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.7 28.7 0 0 0 22 12a28.7 28.7 0 0 0-.42-4.81zM10 15.2V8.8L15.6 12 10 15.2z"/></svg></a>
+          <a href="#linkedin" onclick="event.preventDefault();window.rxToast('Roxsel LinkedIn channel','info')" class="sig-social-btn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5A2.02 2.02 0 0 0 3.22 5.52c0 1.11.9 2.02 2.03 2.02s2.03-.91 2.03-2.02A2.02 2.02 0 0 0 5.25 3.5ZM20.44 13.02c0-3.25-1.74-4.76-4.06-4.76-1.87 0-2.71 1.03-3.18 1.75V8.5H9.83c.05.95 0 11 0 11h3.37v-6.14c0-.33.02-.66.12-.89.26-.66.86-1.34 1.87-1.34 1.32 0 1.85 1.01 1.85 2.49V19.5h3.4v-6.48Z"/></svg></a>
+          <a href="#x" onclick="event.preventDefault();window.rxToast('Roxsel on X','info')" class="sig-social-btn" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        </div>
+      </div>
+      <div class="sig-footer-cols">
+        <div>
+          <h3>Product</h3>
+          <a href="../01_public_web/events.html">Online ticketing</a>
+          <a href="../01_public_web/seats.html">Reserved seating</a>
+          <a href="../01_public_web/onboarding.html" onclick="if(window.rxOpenCreateBoxOffice){event.preventDefault();window.rxOpenCreateBoxOffice();}">Box office</a>
+          <a href="../01_public_web/features.html">Feature atlas</a>
+          <a href="../01_public_web/pricing.html">Pricing</a>
+        </div>
+        <div>
+          <h3>Solutions</h3>
+          <a href="../01_public_web/events.html?cat=music">Concerts &amp; Festivals</a>
+          <a href="../01_public_web/events.html?cat=sport">Sports &amp; Culture</a>
+          <a href="../01_public_web/events.html?cat=free">Charities (-<span data-rx-fee-disc>30%</span>)</a>
+          <a href="../01_public_web/organiser-profile.html">Sample storefront</a>
+        </div>
+        <div>
+          <h3>Resources</h3>
+          <a href="../01_public_web/faq.html">Help centre &amp; FAQs</a>
+          <a href="../01_public_web/about.html">About Roxsel Limited</a>
+          <a href="../01_public_web/find-tickets.html">Find my tickets</a>
+          <a href="../01_public_web/resale.html">Tickets for resale</a>
+          <a href="../01_public_web/priority-access.html">Priority Access</a>
+          <a href="../01_public_web/login.html" onclick="if(window.rxOpenAuthModal){event.preventDefault();window.rxOpenAuthModal('login');}">My account</a>
+        </div>
+        <div>
+          <h3>Legal &amp; Privacy</h3>
+          <a href="../01_public_web/privacy.html">Terms of service</a>
+          <a href="../01_public_web/privacy.html">Privacy policy</a>
+          <a href="../01_public_web/privacy.html" onclick="if(window.rxOpenCookiePrefs){event.preventDefault();window.rxOpenCookiePrefs();}">Cookie preferences</a>
+          <a href="../01_public_web/privacy-prefs.html">Communication settings</a>
+        </div>
+        <div>
+          <h3>Get in touch</h3>
+          <a href="../01_public_web/contact.html">Contact our team</a>
+          <a href="../01_public_web/contact.html?topic=demo">Book a demo</a>
+          <a href="../01_public_web/faq.html">Help &amp; FAQs</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap sig-footer-contact">
+      <div><b>Stay updated.</b> <span style="color:#c1d6ce;">Product news, event launches &amp; seasonal guides.</span></div>
+      <form onsubmit="event.preventDefault();var inp=this.querySelector('input[type=email]');var em=(inp&&inp.value||'').trim();if(window.RoxselStore&&window.RoxselStore.subscribeNewsletter){window.RoxselStore.subscribeNewsletter(em);}if(window.rxSyncHeaderAuth){window.rxSyncHeaderAuth();}window.rxToast('Subscribed ('+(em||'newsletter')+') to Roxsel updates locally.', 'success');">
+        <input type="email" required placeholder="Your email address" aria-label="Email address">
+        <button class="btn btn-mint btn-sm" type="submit">Subscribe ↗</button>
+      </form>
+      <a href="../01_public_web/contact.html" style="font-weight:700;color:#b8f2da;text-decoration:none;">Contact support ↗</a>
+    </div>
+    <div class="wrap sig-footer-bottom">
+      <span>© 2026 Roxsel Limited · British English (en-GB) · All rights reserved.</span>
+      <span>Timezone: <strong data-rx-tz-name style="color:#b8f2da;">Europe/London</strong></span>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <select data-rx-country-picker aria-label="Footer country" class="rx-announce-tz"><option value="GB">United Kingdom (GB)</option>
+    <option value="EU">Europe (EU)</option>
+    <option value="LK">Sri Lanka (LK)</option>
+    <option value="IN">India (IN)</option>
+    <option value="US">United States (US)</option>
+    <option value="AU">Australia (AU)</option></select>
+        <select data-rx-currency-picker aria-label="Footer currency" class="rx-announce-tz"><option value="GBP">GBP (£)</option>
+    <option value="EUR">EUR (€)</option>
+    <option value="LKR">LKR (Rs)</option>
+    <option value="INR">INR (₹)</option>
+    <option value="USD">USD ($)</option>
+    <option value="AUD">AUD (A$)</option></select>
+        <select data-rx-tz-picker aria-label="Footer timezone" class="rx-announce-tz"><option value="Europe/London">Europe/London</option>
+    <option value="Europe/Dublin">Europe/Dublin</option>
+    <option value="Europe/Paris">Europe/Paris</option>
+    <option value="Asia/Colombo">Asia/Colombo</option>
+    <option value="Asia/Kolkata">Asia/Kolkata</option>
+    <option value="America/New_York">America/New_York</option>
+    <option value="Australia/Sydney">Australia/Sydney</option>
+    <option value="UTC">UTC</option></select>
+      </div>
+    </div>
+  </footer>
+  
+  <div id="rxAuthModal" class="rx-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rxAuthTitle" onclick="if(event.target===this)window.rxCloseModal('rxAuthModal')">
+    <div class="rx-modal rx-modal-sm">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;">
+        <a href="../01_public_web/find-tickets.html" class="rx-modal-pill" style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--mint-soft);color:var(--petrol);font-size:11.5px;font-weight:700;text-decoration:none;">Not an Event Creator? <u>Find your tickets ↗</u></a>
+        <button type="button" class="btn btn-sm btn-outline" onclick="window.rxCloseModal('rxAuthModal')" aria-label="Close login popup">✕</button>
+      </div>
+      <div style="margin-bottom:12px;"><img src="../assets/roxsel-wordmark.png" alt="Roxsel Tickets" style="height:26px;width:auto;display:block;flex-shrink:0;"></div>
+      <h2 id="rxAuthTitle" class="rx-h2" style="margin:0;">Good to see you again</h2>
+      <p id="rxAuthSwitchText" class="rx-muted" style="margin:6px 0 18px;font-size:13px;">Don't have an account? <button type="button" style="background:none;border:none;color:var(--jade);font-weight:700;cursor:pointer;padding:0;" onclick="window.rxOpenAuthModal('signup')">Set one up</button></p>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="btn btn-outline" style="width:100%;justify-content:center;" onclick="window.rxSubmitPopupAuth('Google')">Continue with Google</button>
+        <button type="button" class="btn btn-outline" style="width:100%;justify-content:center;" onclick="window.rxSubmitPopupAuth('Apple')">Continue with Apple</button>
+        <button type="button" class="btn btn-mint" style="width:100%;justify-content:center;" onclick="window.rxSubmitPopupAuth('Passkey')">Continue with Passkey</button>
+      </div>
+
+      <div style="text-align:center;margin:14px 0;font-size:11.5px;color:var(--slate);">or sign in with email</div>
+
+      <form onsubmit="event.preventDefault();window.rxSubmitPopupAuth('Email');" style="display:flex;flex-direction:column;gap:10px;">
+        <div id="rxAuthSignupFields" style="display:none;grid-template-columns:1fr 1fr;gap:8px;">
+          <input id="rxPopupFirst" type="text" class="input" placeholder="First name">
+          <input id="rxPopupLast" type="text" class="input" placeholder="Last name">
+          <input id="rxPopupPhone" type="tel" class="input" style="grid-column:1 / -1;" placeholder="Telephone (+447700900123, optional)">
+        </div>
+        <input id="rxPopupEmail" type="email" maxlength="254" required class="input" value="ananya.patel@example.co.uk" placeholder="Email address">
+        <div id="rxAuthOtpWrap" style="display:none;">
+          <input id="rxPopupOtp" type="text" inputmode="numeric" maxlength="6" class="input" placeholder="Enter 6-digit code (sandbox: 123456)">
+          <div class="rx-otp-spam-note" style="margin-top:6px;padding:7px 10px;border-radius:6px;background:#fef3c7;color:#92400e;font-size:11px;line-height:1.4;">
+            <strong>Check your Junk/Spam folder:</strong> If the code isn't in your inbox, mark our email as <em>Not Spam</em> so tickets &amp; receipts arrive directly.
+          </div>
+        </div>
+        <div id="rxAuthPasswordWrap">
+          <input id="rxPopupPassword" type="password" class="input" value="••••••••••••" placeholder="Password (optional after OTP)">
+        </div>
+        <div class="rx-turnstile-bar" style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--rx-green);background:var(--paper);padding:7px 10px;border-radius:6px;border:1px solid var(--line);">
+          <span>✓ Bot protection check ready</span>
+          <a href="../01_public_web/login.html" style="color:var(--jade);font-weight:700;text-decoration:none;">Full page ↗</a>
+        </div>
+        <button id="rxAuthSubmitBtn" type="submit" class="btn btn-dark" style="width:100%;">Continue &rarr;</button>
+      </form>
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);">
+        <div style="font-size:10.5px;font-weight:700;color:var(--slate);margin-bottom:6px;letter-spacing:.04em;">PREVIEW ACCOUNT SHORTCUTS</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button type="button" class="rx-pill-choice" style="font-size:11px;padding:4px 8px;" onclick="window.rxDemoLoginRole('visitor')">Visitor</button>
+          <button type="button" class="rx-pill-choice" style="font-size:11px;padding:4px 8px;" onclick="window.rxDemoLoginRole('buyer')">Buyer</button>
+          <button type="button" class="rx-pill-choice" style="font-size:11px;padding:4px 8px;" onclick="window.rxDemoLoginRole('organiser')">Organiser</button>
+          <button type="button" class="rx-pill-choice" style="font-size:11px;padding:4px 8px;" onclick="window.rxDemoLoginRole('subscriber')">Subscriber</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="rxCreateBoxOfficeModal" class="rx-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rxBoTitle" onclick="if(event.target===this)window.rxCloseModal('rxCreateBoxOfficeModal')">
+    <div class="rx-modal rx-modal-md">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;">
+        <div>
+          <span class="badge badge-green">3-Minute Box Office Setup</span>
+          <h2 id="rxBoTitle" class="rx-h2" style="margin:6px 0 0;">Create box office</h2>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline" onclick="window.rxCloseModal('rxCreateBoxOfficeModal')" aria-label="Close modal">✕</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="field"><label>Organisation / Box Office Name *</label><input id="rxBoName" class="input" value="Smoke Arts Charitable Trust" placeholder="e.g. London Chamber Collective"></div>
+        <div class="grid-2">
+          <div class="field"><label>Country (ISO 3166-1)</label><select id="rxBoCountry" class="select"><option value="GB">United Kingdom (GB)</option>
+    <option value="EU">Europe (EU)</option>
+    <option value="LK">Sri Lanka (LK)</option>
+    <option value="IN">India (IN)</option>
+    <option value="US">United States (US)</option>
+    <option value="AU">Australia (AU)</option></select></div>
+          <div class="field"><label>Billing Currency (ISO 4217)</label><select id="rxBoCurrency" class="select"><option value="GBP">GBP (£)</option>
+    <option value="EUR">EUR (€)</option>
+    <option value="LKR">LKR (Rs)</option>
+    <option value="INR">INR (₹)</option>
+    <option value="USD">USD ($)</option>
+    <option value="AUD">AUD (A$)</option></select></div>
+        </div>
+        <div class="field">
+          <label>Ticket Admission Type</label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <label class="rx-radio-card is-active" style="flex:1;min-width:190px;display:flex;gap:8px;align-items:center;padding:9px 12px;border-radius:7px;cursor:pointer;font-size:12.5px;" onclick="this.parentElement.querySelectorAll('.rx-radio-card').forEach(function(c){c.classList.remove('is-active')});this.classList.add('is-active');">
+              <input id="rxBoFreeYes" type="radio" name="rxBoMode" checked> <span><strong>Free (£0)</strong> · No Stripe needed</span>
+            </label>
+            <label class="rx-radio-card" style="flex:1;min-width:190px;display:flex;gap:8px;align-items:center;padding:9px 12px;border-radius:7px;cursor:pointer;font-size:12.5px;" onclick="this.parentElement.querySelectorAll('.rx-radio-card').forEach(function(c){c.classList.remove('is-active')});this.classList.add('is-active');">
+              <input type="radio" name="rxBoMode"> <span><strong id="rxBoPaidRateTxt">Paid (£0.50 GA / £1.00 Seated)</strong> · <span data-rx-fee-disc>30%</span> charity off</span>
+            </label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Expected Annual Tickets</label>
+          <div id="rxBoVolumePills" style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="rx-pill-choice" onclick="this.parentElement.querySelectorAll('button').forEach(function(b){b.classList.remove('is-selected')});this.classList.add('is-selected')">Under 200</button>
+            <button type="button" class="rx-pill-choice is-selected" onclick="this.parentElement.querySelectorAll('button').forEach(function(b){b.classList.remove('is-selected')});this.classList.add('is-selected')">200 to 2k</button>
+            <button type="button" class="rx-pill-choice" onclick="this.parentElement.querySelectorAll('button').forEach(function(b){b.classList.remove('is-selected')});this.classList.add('is-selected')">2k to 10k</button>
+            <button type="button" class="rx-pill-choice" onclick="this.parentElement.querySelectorAll('button').forEach(function(b){b.classList.remove('is-selected')});this.classList.add('is-selected')">10k+</button>
+            <button type="button" class="rx-pill-choice" onclick="this.parentElement.querySelectorAll('button').forEach(function(b){b.classList.remove('is-selected')});this.classList.add('is-selected')">Not sure</button>
+          </div>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;font-size:12px;cursor:pointer;">
+          <input id="rxBoTerms" type="checkbox" checked> <span>I accept the Roxsel Acceptable Use Policy &amp; Terms.</span>
+        </label>
+        <div style="display:flex;justify-content:flex-end;gap:10px;padding-top:6px;">
+          <button type="button" class="btn btn-outline" onclick="window.rxCloseModal('rxCreateBoxOfficeModal')">Cancel</button>
+          <button type="button" class="btn btn-gold" onclick="window.rxSubmitBoxOfficeModal('../02_organiser_studio/journey.html')">Create Box Office &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="rxCookieModal" class="rx-modal-backdrop is-bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="rxCkTitle">
+    <div class="rx-modal rx-cookie-card">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">
+        <button type="button" class="btn btn-sm btn-outline" onclick="window.rxAcceptCookies('essential')" aria-label="Close and reject optional cookies">✕</button>
+      </div>
+      <div style="width:48px;height:48px;border-radius:50%;background:#f3ead8;color:#8a6116;display:inline-flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:22px;" aria-hidden="true">🍪</div>
+      <h2 id="rxCkTitle" class="rx-h2" style="margin:0;">Your privacy preferences</h2>
+      <p class="rx-muted" style="margin:10px auto 20px;font-size:13px;line-height:1.5;max-width:36ch;">We use cookies to keep Roxsel secure, improve your experience and, with your permission, understand how you use our website.</p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button type="button" class="btn btn-lg btn-dark" style="width:100%;" onclick="window.rxAcceptCookies('all',null,'Initial Banner')">Accept all</button>
+        <button type="button" class="btn btn-lg btn-dark" style="width:100%;" onclick="window.rxAcceptCookies('essential',null,'Initial Banner')">Reject optional</button>
+      </div>
+      <div style="margin-top:14px;">
+        <button type="button" class="rx-cookie-manage-btn" onclick="window.rxOpenCookiePrefs()" style="background:none;border:none;color:var(--ink);font-weight:700;font-size:13px;cursor:pointer;padding:4px 8px;">Manage preferences &rsaquo;</button>
+      </div>
+      <div style="margin-top:12px;font-size:12px;color:var(--slate);display:flex;justify-content:center;gap:10px;">
+        <a href="../01_public_web/privacy.html" style="color:var(--slate);text-decoration:none;">Privacy Policy</a>
+        <span>|</span>
+        <a href="../01_public_web/privacy.html" style="color:var(--slate);text-decoration:none;">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="rxCookiePrefsModal" class="rx-modal-backdrop is-bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="rxCkPrefsTitle" onclick="if(event.target===this)window.rxCloseModal('rxCookiePrefsModal')">
+    <div class="rx-modal rx-cookie-prefs-card">
+      <div class="rx-cookie-prefs-grid">
+        <div class="rx-cookie-prefs-side" style="background:var(--paper);padding:24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:16px;">
+          <div>
+            <h2 id="rxCkPrefsTitle" class="rx-h3" style="margin:0;">Manage Privacy Preferences</h2>
+            <p class="rx-muted" style="margin:8px 0 0;font-size:12.5px;line-height:1.5;">Choose how we can use cookies and similar technologies. You can change these choices at any time.</p>
+          </div>
+          <div style="font-size:12px;display:flex;flex-direction:column;gap:12px;">
+            <div><strong style="color:var(--ink);display:block;">Your data, your choice</strong><span class="rx-subtle">Only essential cookies run unless you turn optional categories on.</span></div>
+            <div><strong style="color:var(--ink);display:block;">Secure and transparent</strong><span class="rx-subtle">Built for UK ICO &amp; GDPR fairness with equal accept/reject controls.</span></div>
+            <div><strong style="color:var(--ink);display:block;">Need help?</strong><a href="../01_public_web/privacy.html" style="color:var(--jade);font-weight:700;text-decoration:none;">Read Privacy &amp; Cookie Policy ↗</a></div>
+          </div>
+        </div>
+        <div style="padding:22px 24px;display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;justify-content:flex-end;">
+            <button type="button" class="btn btn-sm btn-outline" onclick="window.rxCloseModal('rxCookiePrefsModal')" aria-label="Close privacy preferences">✕</button>
+          </div>
+          <div class="rx-cookie-cat">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+              <div><strong style="font-size:13.5px;">Strictly Necessary</strong><div class="rx-subtle" style="margin-top:2px;">Required for security, checkout, basket &amp; login session.</div></div>
+              <span class="badge badge-green">Always active</span>
+            </div>
+          </div>
+          <div class="rx-cookie-cat">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+              <div><strong style="font-size:13.5px;">Functional</strong><div class="rx-subtle" style="margin-top:2px;">Remembers language, country, currency &amp; timezone preferences.</div></div>
+              <label class="rx-switch"><input id="rxCkFunc" type="checkbox"><span class="rx-switch-track"></span></label>
+            </div>
+          </div>
+          <div class="rx-cookie-cat">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+              <div><strong style="font-size:13.5px;">Analytics</strong><div class="rx-subtle" style="margin-top:2px;">Helps us understand how visitors use event &amp; seating pages.</div></div>
+              <label class="rx-switch"><input id="rxCkAnal" type="checkbox"><span class="rx-switch-track"></span></label>
+            </div>
+          </div>
+          <div class="rx-cookie-cat">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+              <div><strong style="font-size:13.5px;">Advertising &amp; Marketing</strong><div class="rx-subtle" style="margin-top:2px;">Used for campaign measurement and event recommendations.</div></div>
+              <label class="rx-switch"><input id="rxCkMktg" type="checkbox"><span class="rx-switch-track"></span></label>
+            </div>
+          </div>
+          <div class="rx-cookie-cat">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+              <div><strong style="font-size:13.5px;">Third-Party Services</strong><div class="rx-subtle" style="margin-top:2px;">Approved payment (Stripe / Klarna), map &amp; white-label partners.</div></div>
+              <label class="rx-switch"><input id="rxCkThird" type="checkbox"><span class="rx-switch-track"></span></label>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line);">
+            <button type="button" class="btn btn-dark" onclick="window.rxAcceptCookies('essential',null,'Manage Preferences')">Reject optional</button>
+            <button type="button" class="btn btn-outline" onclick="window.rxSaveCookiePrefs()">Save preferences</button>
+            <button type="button" class="btn btn-dark" onclick="window.rxAcceptCookies('all',null,'Manage Preferences')">Accept all</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <button type="button" id="rxChatFab" class="rx-chat-fab" onclick="window.rxToggleChat && window.rxToggleChat()" aria-label="Open Roxsel Assistant" title="Roxsel Assistant (Guided Preview)">
+    <span class="rx-chat-dot" aria-hidden="true"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M5 19l1-2.5L8.5 15.5 6 14.5 5 12l-1 2.5-2.5 1 2.5 1L5 19z"/></svg>
+  </button>
+  <aside id="rxChatPanel" class="rx-chat-panel" role="dialog" aria-label="Roxsel Assistant">
+    <div class="rx-chat-hdr">
+      <div>
+        <strong style="font-size:13.5px;display:block;">Roxsel Assistant</strong>
+        <span style="font-size:11px;color:var(--mint);">Guided Preview · Local Answers Only</span>
+      </div>
+      <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#ffffff;border:none;padding:4px 9px;" onclick="window.rxToggleChat && window.rxToggleChat()" aria-label="Close assistant">✕</button>
+    </div>
+    <div id="rxChatMsgs" class="rx-chat-msgs">
+      <div class="rx-chat-msg bot">Hello! I provide guided preview answers about pricing, seating, Klarna via Stripe, finding tickets, and organiser readiness. No live AI service is connected.</div>
+    </div>
+    <div class="rx-chat-chips" style="padding:8px 12px;border-top:1px solid var(--line);display:flex;gap:6px;flex-wrap:wrap;background:var(--white);">
+      <button type="button" class="rx-pill-choice" style="font-size:11px;padding:4px 8px;" onclick="window.rxSendChat('Pricing & charity fees')">Pricing</button>
+      <button type="button" class="rx-pill-choice" style="font-size:11px;padding:4px 8px;" onclick="window.rxSendChat('Find my tickets')">Find tickets</button>
+      <button type="button" class="rx-pill-choice" style="font-size:11px;padding:4px 8px;" onclick="window.rxSendChat('Klarna via Stripe')">Klarna BNPL</button>
+      <button type="button" class="rx-pill-choice" style="font-size:11px;padding:4px 8px;" onclick="window.rxSendChat('Organiser Journey readiness')">Readiness</button>
+    </div>
+    <form class="rx-chat-form" onsubmit="event.preventDefault();window.rxSendChat && window.rxSendChat();" style="display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--line);background:var(--white);">
+      <input id="rxChatInput" type="text" class="input" style="height:36px;font-size:12.5px;" placeholder="Ask a question..." aria-label="Ask Roxsel Assistant">
+      <button type="submit" class="btn btn-sm btn-dark">Send</button>
+    </form>
+  </aside>
+  <button type="button" id="rxSideTab" class="rx-side-tab" onclick="window.rxToggleSideDrawer && window.rxToggleSideDrawer()" aria-label="Theme and Banner Options" title="Theme &amp; Banner Options">Theme</button>
+  <aside id="rxSideDrawer" class="rx-side-drawer" role="dialog" aria-label="Site Theme and Banner Options">
+    <div class="rx-side-drawer-hdr">
+      <strong style="font-size:13.5px;color:var(--ink);">Theme &amp; Banner</strong>
+      <button type="button" class="btn btn-sm btn-outline" style="padding:3px 8px;" onclick="window.rxToggleSideDrawer && window.rxToggleSideDrawer()" aria-label="Close theme drawer">✕</button>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:700;color:var(--slate);margin-bottom:6px;">COLOUR PALETTE (SAVED FOR ALL PAGES)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="rx-pill-choice" data-rx-theme-opt="petrol" onclick="window.rxSetSiteTheme('petrol')"><span class="rx-swatch" style="background:#082f35;"></span>Petrol</button>
+        <button type="button" class="rx-pill-choice" data-rx-theme-opt="orange" onclick="window.rxSetSiteTheme('orange')"><span class="rx-swatch" style="background:#d9481f;"></span>Orange</button>
+        <button type="button" class="rx-pill-choice" data-rx-theme-opt="indigo" onclick="window.rxSetSiteTheme('indigo')"><span class="rx-swatch" style="background:#4f46e5;"></span>Indigo</button>
+        <button type="button" class="rx-pill-choice" data-rx-theme-opt="plum" onclick="window.rxSetSiteTheme('plum')"><span class="rx-swatch" style="background:#9333ea;"></span>Royal Plum</button>
+        <button type="button" class="rx-pill-choice" data-rx-theme-opt="crimson" onclick="window.rxSetSiteTheme('crimson')"><span class="rx-swatch" style="background:#be123c;"></span>Crimson</button>
+        <button type="button" class="rx-pill-choice" data-rx-theme-opt="ocean" onclick="window.rxSetSiteTheme('ocean')"><span class="rx-swatch" style="background:#0284c7;"></span>Oceanic</button>
+        <button type="button" class="rx-pill-choice" data-rx-theme-opt="gold" onclick="window.rxSetSiteTheme('gold')"><span class="rx-swatch" style="background:#b45309;"></span>Champagne</button>
+        <button type="button" class="rx-pill-choice" data-rx-theme-opt="ignite" onclick="window.rxSetSiteTheme('ignite')"><span class="rx-swatch" style="background:#F45119;"></span>Ignite Orange</button>
+        <button type="button" class="rx-pill-choice" data-rx-theme-opt="imperial" onclick="window.rxSetSiteTheme('imperial')"><span class="rx-swatch" style="background:#14263E;"></span>Signature Imperial</button>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:700;color:var(--slate);margin-bottom:6px;">SCREEN LAYOUT FORMAT</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="rx-pill-choice" data-rx-layout-opt="boxed" onclick="window.rxSetLayoutMode('boxed')">Boxed (Default)</button>
+        <button type="button" class="rx-pill-choice" data-rx-layout-opt="full" onclick="window.rxSetLayoutMode('full')">Full-Width</button>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:700;color:var(--slate);margin-bottom:6px;">HERO CONCEPT &amp; HEADLINE</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="rx-pill-choice" data-rx-concept-opt="0" onclick="window.rxSetHeroConcept(0)">Moment Count</button>
+        <button type="button" class="rx-pill-choice" data-rx-concept-opt="1" onclick="window.rxSetHeroConcept(1)">Fill Every Seat</button>
+        <button type="button" class="rx-pill-choice" data-rx-concept-opt="2" onclick="window.rxSetHeroConcept(2)">Your Rules</button>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:700;color:var(--slate);margin-bottom:6px;">HERO BANNER DISPLAY</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="rx-pill-choice" data-rx-banner-opt="images" onclick="window.rxSetBannerMode('images')">Images Only</button>
+        <button type="button" class="rx-pill-choice" data-rx-banner-opt="details" onclick="window.rxSetBannerMode('details')">Full Details</button>
+        <button type="button" class="rx-pill-choice" data-rx-banner-opt="paused" onclick="window.rxSetBannerMode('paused')">Paused</button>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:700;color:var(--slate);margin-bottom:6px;">CUSTOM BANNER IMAGE</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+        <button type="button" class="rx-pill-choice" onclick="window.rxSetCustomBannerImg('')">Default</button>
+        <button type="button" class="rx-pill-choice" onclick="window.rxSetCustomBannerImg('../assets/hero-symphony.jpg')">Symphony</button>
+        <button type="button" class="rx-pill-choice" onclick="window.rxSetCustomBannerImg('../assets/event-festival.jpg')">Festival</button>
+        <button type="button" class="rx-pill-choice" onclick="window.rxSetCustomBannerImg('../assets/event-charity.jpg')">Charity</button>
+      </div>
+      <label class="btn btn-sm btn-outline" style="width:100%;justify-content:center;cursor:pointer;">
+        Upload Own Image (≤ 1 MB)…
+        <input type="file" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="window.rxUploadCustomBanner(this)">
+      </label>
+    </div>
+  </aside>
 
 <script>
 
@@ -2178,8 +2614,8 @@
       reply = 'Roxsel supports card, Apple/Google Pay, Bank Transfer (BACS), and planned Klarna via Stripe acquiring infrastructure (subject to merchant eligibility & activation).';
     } else if (lower.indexOf('ticket') >= 0 || lower.indexOf('find') >= 0 || lower.indexOf('otp') >= 0) {
       reply = 'Open My Tickets in the header to verify your email with the 6-digit code and manage passes, downloads, or refund requests.';
-    } else if (lower.indexOf('seat') >= 0 || lower.indexOf('3d') >= 0 || lower.indexOf('map') >= 0) {
-      reply = 'Choose exact seats using interactive 2D floorplans and 3D stage perspective with a 15-minute hold timer.';
+    } else if (lower.indexOf('seat') >= 0 || lower.indexOf('map') >= 0) {
+      reply = 'Choose exact seats using interactive 2D floorplans with a 15-minute hold timer.';
     } else if (lower.indexOf('journey') >= 0 || lower.indexOf('ready') >= 0 || lower.indexOf('organis') >= 0) {
       reply = 'Inside Organiser Studio, open Organiser Journey to track the 7 setup steps, activity readiness for free vs paid publishing, and exportable audit history.';
     }
@@ -2292,7 +2728,7 @@
     document.querySelectorAll('[data-rx-concept-opt]').forEach(function(btn) { btn.classList.toggle('is-selected', btn.getAttribute('data-rx-concept-opt') === curConcept); });
     var concepts = [
       { eyebrow: 'LIVE EVENTS · RESERVED SEATING', html: 'Make every<br/>moment <em>count.</em>', sub: 'Launch a branded box office in minutes. Free events pay £0 in Roxsel fees, registered charities save 30%, and buyers get local timezone clarity.' },
-      { eyebrow: 'THIS WEEK & NEXT · CURATED LIVE', html: 'Fill every seat,<br/><em>effortlessly.</em>', sub: 'Interactive 2D/3D floorplans, instant QR & EAN-13 passes, and zero platform fees for community & free admission events.' },
+      { eyebrow: 'THIS WEEK & NEXT · CURATED LIVE', html: 'Fill every seat,<br/><em>effortlessly.</em>', sub: 'Interactive 2D floorplans, instant QR & EAN-13 passes, and zero platform fees for community & free admission events.' },
       { eyebrow: 'GLOBAL BOX OFFICES · GBP · EUR · LKR · INR', html: 'Your box office,<br/><em>your rules.</em>', sub: 'Accept cards, Klarna via Stripe or bank transfers, customise your storefront domain, and welcome guests with reliable door check-in.' }
     ];
     var c = concepts[Number(curConcept) || 0] || concepts[0];

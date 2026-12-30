@@ -79,7 +79,7 @@
           var el=els[i];
           if(el.closest&&el.closest('.hero-art .ticket, .ticketprint, .wallet-pass'))continue;
           var cls=(el.className&&typeof el.className==='string'?el.className:'').toLowerCase();
-          if(/btn|button|badge|tag|dot|swatch|qr|preview|ticket-card|pass-card|ticket-main|ticket-end|ticketprint|wallet-pass|step-top|step-head|step-body|step-foot|buyersteps|wizardsteps|featuretop|featurefoot|featuregrid|paneltop|panel-head|panel-body|card-head|card-body|card-foot|choicebox|loginfeatures|value-grid|metrics-grid|capgrid|portal-list|wallet-card-action|\bsteps\b|\bcards\b/.test(cls))continue;
+          if(/btn|button|badge|tag|dot|swatch|qr|preview|ticket-card|pass-card|ticket-main|ticket-end|ticketprint|wallet-pass|td-ticket|td-band|td-body|td-stub|td-art|td-foot|td-brand|td-bar|step-top|step-head|step-body|step-foot|buyersteps|wizardsteps|featuretop|featurefoot|featuregrid|paneltop|panel-head|panel-body|card-head|card-body|card-foot|choicebox|loginfeatures|value-grid|metrics-grid|capgrid|portal-list|wallet-card-action|\bsteps\b|\bcards\b/.test(cls))continue;
           var bg=getComputedStyle(el).backgroundColor;
           var m=bg&&bg.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/);
           if(!m)continue;
@@ -780,6 +780,14 @@ $('refresh').addEventListener('click',refresh);render();if(location.protocol.sta
   html.rx-pr-embed nav, html.rx-pr-embed footer { display: none !important; }
   html.rx-pr-embed body { background: transparent !important; }
   main, nav, footer { max-width: none !important; width: 100% !important; padding-inline: clamp(16px, 2.2vw, 36px) !important; }
+  html.rx-pr-embed main { padding: 10px 0 28px !important; }
+  /* Frame FAQ consistently inside the exact same card surface as Calculator & Features (fixes wide unboxed FAQ strip) */
+  #faq { background: #25211e; border: 1px solid #4b3b33; border-radius: 14px; padding: 24px; }
+  #faq h2 { margin-bottom: 10px; }
+  #faq details:last-of-type { border-bottom: 0; }
+  html[data-surface="light"] #faq { background: #ffffff !important; border-color: #dce4df !important; color: #142b30 !important; }
+  html[data-surface="light"] #faq summary { color: #142b30 !important; }
+  html[data-surface="light"] #faq details { border-bottom-color: #dce4df !important; }
   /* Light mode support matching Petrol/Ignite/9 Themes */
   html[data-surface="light"] body { background: transparent !important; color: #142b30 !important; }
   html[data-surface="light"] .hero { background: transparent !important; }

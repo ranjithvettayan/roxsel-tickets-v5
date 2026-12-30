@@ -1890,7 +1890,8 @@ html[data-layout="boxed"] .sig-footer-bottom {
   margin-inline: auto !important;
 }
 html[data-layout="boxed"] main > section.wrap,
-html[data-layout="boxed"] main > .rx-container {
+html[data-layout="boxed"] main > .rx-container,
+html[data-layout="boxed"] .wrap:has(iframe[data-rx-autoheight]) {
   padding-inline: clamp(16px, 2vw, 28px) !important;
 }
 @media (min-width: 1520px) {

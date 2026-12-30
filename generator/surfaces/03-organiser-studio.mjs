@@ -970,16 +970,16 @@ export function buildOrganiserStudioScreens(slManifest) {
         </div>
       </div>
 
-      <details class="rx-embed-clean" open>
+      <details class="rx-embed-clean">
         <summary>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <span class="badge badge-blue">Ticket Designer</span>
-            <strong>Event Studio v4 &amp; Light Ticket Designer (EAN-13 Admin Policy Synced)</strong>
-            <span class="rx-subtle">Visual ticket design &amp; meal options inside event setup</span>
+            <span class="badge badge-blue">Optional E-Ticket Designer</span>
+            <strong>Light Ticket Designer (Step 04 Preview · Admin EAN-13 Policy Synced)</strong>
+            <span class="rx-subtle">Customise e-ticket artwork, colours &amp; meal options</span>
           </div>
           <a href="../assets/event-studio-v4.html" target="_blank" class="btn btn-sm btn-outline" onclick="event.stopPropagation()">Open Full Screen ↗</a>
         </summary>
-        <iframe data-rx-autoheight="1" src="../assets/event-studio-v4.html?embed=1" title="Roxsel Event Studio Light Ticket Designer" loading="lazy" style="width:100%;height:820px;border:0;display:block;"></iframe>
+        <iframe data-rx-autoheight="1" src="../assets/event-studio-v4.html?embed=1&step=3" title="Roxsel Light Ticket Designer" loading="lazy" style="width:100%;height:780px;border:0;display:block;"></iframe>
       </details>`,
     }),
     scriptExtra: `
@@ -1310,17 +1310,14 @@ export function buildOrganiserStudioScreens(slManifest) {
       subtitle: 'Create discount codes usable live at buyer checkout and manage SMS reminder campaigns.',
       actionsHtml: '<a href="../assets/promotions-v7.html" target="_blank" class="btn btn-sm btn-outline">Open Full Screen ↗</a><button type="button" class="btn btn-sm btn-mint" onclick="document.getElementById(\'promoDrawer\').classList.add(\'is-open\')">+ Create Discount Code</button>',
       content: `
-      <div class="grid-3" style="margin-bottom:24px;">
-        <div class="card"><div class="rx-muted">Active Codes</div><div id="promoCnt" class="rx-h2 tabular" style="margin-top:6px;">2</div></div>
-        <div class="card"><div class="rx-muted">SMS Balance (preview)</div><div class="rx-h2 tabular" style="margin-top:6px;">£42.50 <span class="rx-subtle">(£0.05/SMS)</span></div></div>
-        <div class="card"><div class="rx-muted">Subscribed Fans</div><div class="rx-h2 tabular" style="margin-top:6px;">2,840</div></div>
-      </div>
-
-      <div class="rx-table-wrap" style="margin-bottom:24px;">
-        <table class="rx-table">
-          <thead><tr><th>Promo Code</th><th>Offer Details</th><th>Usage</th><th>Status</th></tr></thead>
-          <tbody id="promoBody"></tbody>
-        </table>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;padding:14px 18px;">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span class="badge badge-green">Checkout Synced (<span id="promoCnt">2</span> codes)</span>
+          <span id="promoSummaryLine" class="rx-muted" style="font-size:13px;">Active checkout codes &amp; Admin-approved offer recipes.</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-mint" onclick="document.getElementById('promoDrawer').classList.add('is-open')">+ Quick Checkout Code</button>
+        </div>
       </div>
 
       <iframe id="promoWorkbenchFrame" data-rx-autoheight="1" src="../assets/promotions-v7.html?embed=1" title="Roxsel Promotions and Offers Workbench" style="width:100%;height:880px;border:0;display:block;background:transparent;"></iframe>
@@ -1347,11 +1344,10 @@ export function buildOrganiserStudioScreens(slManifest) {
     scriptExtra: `
       function renderPromos() {
         var list = (window.RoxselStore && window.RoxselStore.getPromos()) || [];
-        document.getElementById('promoCnt').textContent = String(list.length);
-        document.getElementById('promoBody').innerHTML = list.map(function(p) {
-          var maxed = Number(p.max || 0) > 0 && Number(p.used || 0) >= Number(p.max);
-          return '<tr><td><strong class="mono">' + window.rxEsc(p.code) + '</strong></td><td>' + window.rxEsc(p.label) + '</td><td class="tabular">' + p.used + ' / ' + p.max + '</td><td><span class="badge ' + (maxed ? 'badge-slate' : 'badge-green') + '">' + (maxed ? 'Exhausted' : 'Active in Checkout') + '</span></td></tr>';
-        }).join('');
+        var cnt = document.getElementById('promoCnt');
+        if (cnt) cnt.textContent = String(list.length);
+        var line = document.getElementById('promoSummaryLine');
+        if (line) line.textContent = list.length ? ('Live codes: ' + list.map(function(p){ return p.code + ' (' + p.label + ')'; }).join(' · ')) : 'No active checkout promo codes yet.';
       }
       renderPromos();
       (function populatePromoRecipes(){
@@ -2241,7 +2237,7 @@ export function buildOrganiserStudioScreens(slManifest) {
               <strong id="studioChartLabel">Royal Albert Hall · Main Auditorium</strong>
               <span id="studioSlStatus" class="badge badge-gold">Checking SeatLayer API...</span>
             </div>
-            <button type="button" class="btn btn-sm btn-mint" onclick="toggleStudio3D()">Toggle 2D / 3D</button>
+            <span class="badge badge-green">2D Floorplan</span>
           </div>
           <div id="studioSeatPreview" style="width:100%;height:620px;background:#082f35;"></div>
         </div>

@@ -154,7 +154,7 @@ export function buildPublicWebScreens(slManifest) {
               <span class="sig-feature-no">02</span>
               <span style="flex:1;">
                 <strong>Run the room</strong>
-                <small>Interactive 2D/3D maps · Companion passes</small>
+                <small>Interactive 2D floorplans · Companion passes</small>
               </span>
               <span style="color:var(--jade);font-weight:700;">↗</span>
             </button>
@@ -276,8 +276,8 @@ export function buildPublicWebScreens(slManifest) {
               <p class="rx-muted" style="margin:6px 0 0;">Publish free community events in seconds with £0 platform charges.</p>
             </div>
             <div>
-              <strong style="display:block;font-size:14.5px;">2D &amp; 3D SeatLayer floorplans</strong>
-              <p class="rx-muted" style="margin:6px 0 0;">Let guests preview stage perspective and choose exact seats on mobile or desktop.</p>
+              <strong style="display:block;font-size:14.5px;">2D SeatLayer floorplans</strong>
+              <p class="rx-muted" style="margin:6px 0 0;">Let guests view interactive stage layouts and choose exact seats on mobile or desktop.</p>
             </div>
             <div>
               <strong style="display:block;font-size:14.5px;">Automatic local timezones</strong>
@@ -431,7 +431,7 @@ export function buildPublicWebScreens(slManifest) {
 
         var caps = [
           { k: '01 / SELL', t: 'Sell with confidence', d: 'Create branded box offices, Family 4-Packs and free companion passes with clear itemised fees at checkout.', l: 'Launch a box office ↗', href: './onboarding.html', cap: 'Box office overview · London', l1: 'Tickets issued', v1: '1,248', l2: 'Gross sales', v2: '£24,960', trend: 'Sales pace', bars: [28,43,35,54,49,62,56,80,73,91,83,100] },
-          { k: '02 / OPERATE', t: 'Run the room', d: 'Let buyers explore 2D floorplans and 3D stage perspectives with orphan-seat checks and 15-minute holds.', l: 'Preview 2D/3D Seating ↗', href: './seats.html', cap: 'Royal Albert Hall · Live Chart', l1: 'Seated tiers', v1: '5 Zones', l2: 'Hold timer', v2: '15:00 min', trend: 'Seat demand across rows', bars: [18,32,68,85,94,100,88,64,45,30,22,15] },
+          { k: '02 / OPERATE', t: 'Run the room', d: 'Let buyers explore interactive 2D floorplans with orphan-seat checks and 15-minute holds.', l: 'Preview 2D Seating ↗', href: './seats.html', cap: 'Royal Albert Hall · Live Chart', l1: 'Seated tiers', v1: '5 Zones', l2: 'Hold timer', v2: '15:00 min', trend: 'Seat demand across rows', bars: [18,32,68,85,94,100,88,64,45,30,22,15] },
           { k: '03 / PRICING', t: 'Transparent fees', d: 'Free admissions always pay £0. Paid GA tickets are £' + Number(pc.paygTicketFee).toFixed(2) + ' (seat £' + Number(pc.paygSeatFee).toFixed(2) + ') with an automatic ' + pc.charityDiscountPct + '% charity waiver.', l: 'Open Fee Calculator ↗', href: './pricing.html', cap: 'Charity Rate · Approved (-' + pc.charityDiscountPct + '%)', l1: 'Standard GA', v1: '£' + Number(pc.paygTicketFee).toFixed(2), l2: 'Charity net fee', v2: '£' + charNet, trend: 'Organiser net margin', bars: [20,30,45,52,60,68,74,82,88,92,96,100] },
           { k: '04 / PASSES', t: 'Instant buyer passes', d: 'Every ticket issues both a Roxsel QR credential (RXT1:) and a BS ISO/IEC 15420 EAN-13 barcode.', l: 'Try My Tickets ↗', href: './find-tickets.html', cap: 'Self-Service Order Portal', l1: 'Credentials', v1: 'QR + EAN-13', l2: 'Guest lookup', v2: 'Email OTP', trend: 'Instant pass claims', bars: [45,52,58,64,70,74,78,84,88,92,96,100] }
         ];
@@ -523,7 +523,7 @@ export function buildPublicWebScreens(slManifest) {
               <span style="font-size:12.5px;color:#d6e4e0;" id="spTime">Royal Albert Hall · London</span>
             </div>
             <h1 id="spTitle" class="rx-h2" style="color:#ffffff;font-size:30px;">Autumn Gala &amp; Symphonic Sessions</h1>
-            <p id="spSub" style="color:#d6e4e0;margin:8px 0 18px;font-size:14px;line-height:1.5;">Interactive 2D/3D seat picker, Family 4-Packs, and verified charity pricing.</p>
+            <p id="spSub" style="color:#d6e4e0;margin:8px 0 18px;font-size:14px;line-height:1.5;">Interactive 2D seat picker, Family 4-Packs, and verified charity pricing.</p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
               <a id="spLink" href="./seats.html?event=autumn-gala-2026" class="btn btn-sm btn-mint">Pick Seats Now ↗</a>
               <button type="button" class="btn btn-sm btn-ghost-dark" style="border:1px solid rgba(255,255,255,0.24);" onclick="stepSpotlight(-1)" aria-label="Previous spotlight">&#8249;</button>
@@ -919,7 +919,7 @@ export function buildPublicWebScreens(slManifest) {
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:22px;">
           <div>
             <h1 class="rx-h2">Choose your seats</h1>
-            <p class="rx-muted" style="margin-top:4px;">Filter by price tier, zoom into rows, or preview 3D stage elevation.</p>
+            <p class="rx-muted" style="margin-top:4px;">Filter by price tier or zoom into rows on the interactive 2D floorplan.</p>
             <span id="slStatusBadge" class="badge badge-gold" style="margin-top:8px;">Loading interactive map...</span>
           </div>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:100%;">
@@ -930,8 +930,7 @@ export function buildPublicWebScreens(slManifest) {
               <option value="london-festival-2026">Troxy Hall &amp; Arena, London (9,492 seats)</option>
               <option value="winter-carols-2026">Symphony Hall, Birmingham (£0 Free)</option>
             </select>
-            <button type="button" id="btn2D" class="btn btn-sm btn-dark" onclick="setSeatMode(false)">2D Floorplan</button>
-            <button type="button" id="btn3D" class="btn btn-sm btn-outline" onclick="setSeatMode(true)">3D Perspective</button>
+            <span id="btn2D" class="badge badge-green">2D Interactive Floorplan</span>
           </div>
         </div>
 
@@ -1048,12 +1047,10 @@ export function buildPublicWebScreens(slManifest) {
         });
       };
 
-      window.setSeatMode = function(is3d) {
-        current3D = is3d;
-        document.getElementById('btn2D').className = is3d ? 'btn btn-sm btn-outline' : 'btn btn-sm btn-dark';
-        document.getElementById('btn3D').className = is3d ? 'btn btn-sm btn-dark' : 'btn btn-sm btn-outline';
-        if (currentCtrl && currentCtrl._cloudPicker && currentCtrl._cloudPicker.setBuyerView) currentCtrl._cloudPicker.setBuyerView(is3d ? 'venue3d' : 'map');
-        if (currentCtrl && currentCtrl.set3D) currentCtrl.set3D(is3d);
+      window.setSeatMode = function() {
+        current3D = false;
+        if (currentCtrl && currentCtrl._cloudPicker && currentCtrl._cloudPicker.setBuyerView) currentCtrl._cloudPicker.setBuyerView('map');
+        if (currentCtrl && currentCtrl.set3D) currentCtrl.set3D(false);
       };
 
       window.continueSeatsCheckout = function() {
@@ -1698,7 +1695,7 @@ export function buildPublicWebScreens(slManifest) {
           <div class="rx-buyer-side-lbl">ACCOUNT &amp; SUPPORT</div>
           <div class="rx-buyer-side-links">
             <a href="./find-tickets.html?page=requests">Requests &amp; refunds</a>
-            <a href="./find-tickets.html?page=security">Security &amp; profile</a>
+            <a href="./account.html">Security &amp; profile</a>
             <a href="./find-tickets.html?page=help">Help &amp; support</a>
           </div>
           <div class="rx-buyer-side-id">

@@ -245,7 +245,7 @@ body{background:#f2f5f7}.walletapp{min-height:100vh;display:flex;flex-direction:
           var el=els[i];
           if(el.closest&&el.closest('.hero-art .ticket, .ticketprint, .wallet-pass'))continue;
           var cls=(el.className&&typeof el.className==='string'?el.className:'').toLowerCase();
-          if(/btn|button|badge|tag|dot|swatch|qr|preview|ticket-card|pass-card|ticket-main|ticket-end|ticketprint|wallet-pass|step-top|step-head|step-body|step-foot|buyersteps|wizardsteps|featuretop|featurefoot|featuregrid|paneltop|panel-head|panel-body|card-head|card-body|card-foot|choicebox|loginfeatures|value-grid|metrics-grid|capgrid|portal-list|wallet-card-action|\bsteps\b|\bcards\b/.test(cls))continue;
+          if(/btn|button|badge|tag|dot|swatch|qr|preview|ticket-card|pass-card|ticket-main|ticket-end|ticketprint|wallet-pass|td-ticket|td-band|td-body|td-stub|td-art|td-foot|td-brand|td-bar|step-top|step-head|step-body|step-foot|buyersteps|wizardsteps|featuretop|featurefoot|featuregrid|paneltop|panel-head|panel-body|card-head|card-body|card-foot|choicebox|loginfeatures|value-grid|metrics-grid|capgrid|portal-list|wallet-card-action|\bsteps\b|\bcards\b/.test(cls))continue;
           var bg=getComputedStyle(el).backgroundColor;
           var m=bg&&bg.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/);
           if(!m)continue;

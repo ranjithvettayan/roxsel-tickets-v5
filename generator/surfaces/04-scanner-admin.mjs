@@ -1048,7 +1048,7 @@ export function buildScannerAdminScreens() {
         <div class="card"><span class="rx-subtle">Roxsel Intelligence (Future)</span><strong class="rx-h2 tabular" style="display:block;margin:6px 0;">£14.80</strong><span class="badge badge-slate">Est. monthly sample</span></div>
         <div class="card"><span class="rx-subtle">CDN &amp; Bot Protection</span><strong class="rx-h2 tabular" style="display:block;margin:6px 0;">£18.00</strong><span class="badge badge-slate">Est. monthly sample</span></div>
         <div class="card"><span class="rx-subtle">Analytics Traffic (Sample)</span><strong class="rx-h2 tabular" style="display:block;margin:6px 0;">48,920</strong><span class="badge badge-blue">No live GA4 wired</span></div>
-        <div class="card"><span class="rx-subtle">SeatLayer 2D/3D Maps</span><strong class="rx-h2 tabular" style="display:block;margin:6px 0;">£29.00</strong><span class="badge badge-gold">5 venue charts</span></div>
+        <div class="card"><span class="rx-subtle">SeatLayer 2D Floorplans</span><strong class="rx-h2 tabular" style="display:block;margin:6px 0;">£29.00</strong><span class="badge badge-gold">5 venue charts</span></div>
       </div>
 
       <div class="card" style="padding:22px;">

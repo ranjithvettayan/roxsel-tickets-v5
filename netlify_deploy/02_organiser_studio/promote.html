@@ -85,17 +85,14 @@
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><a href="../assets/promotions-v7.html" target="_blank" class="btn btn-sm btn-outline">Open Full Screen ↗</a><button type="button" class="btn btn-sm btn-mint" onclick="document.getElementById('promoDrawer').classList.add('is-open')">+ Create Discount Code</button></div>
     </div>
     
-      <div class="grid-3" style="margin-bottom:24px;">
-        <div class="card"><div class="rx-muted">Active Codes</div><div id="promoCnt" class="rx-h2 tabular" style="margin-top:6px;">2</div></div>
-        <div class="card"><div class="rx-muted">SMS Balance (preview)</div><div class="rx-h2 tabular" style="margin-top:6px;">£42.50 <span class="rx-subtle">(£0.05/SMS)</span></div></div>
-        <div class="card"><div class="rx-muted">Subscribed Fans</div><div class="rx-h2 tabular" style="margin-top:6px;">2,840</div></div>
-      </div>
-
-      <div class="rx-table-wrap" style="margin-bottom:24px;">
-        <table class="rx-table">
-          <thead><tr><th>Promo Code</th><th>Offer Details</th><th>Usage</th><th>Status</th></tr></thead>
-          <tbody id="promoBody"></tbody>
-        </table>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;padding:14px 18px;">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span class="badge badge-green">Checkout Synced (<span id="promoCnt">2</span> codes)</span>
+          <span id="promoSummaryLine" class="rx-muted" style="font-size:13px;">Active checkout codes &amp; Admin-approved offer recipes.</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-mint" onclick="document.getElementById('promoDrawer').classList.add('is-open')">+ Quick Checkout Code</button>
+        </div>
       </div>
 
       <iframe id="promoWorkbenchFrame" data-rx-autoheight="1" src="../assets/promotions-v7.html?embed=1" title="Roxsel Promotions and Offers Workbench" style="width:100%;height:880px;border:0;display:block;background:transparent;"></iframe>
@@ -2330,8 +2327,8 @@
       reply = 'Roxsel supports card, Apple/Google Pay, Bank Transfer (BACS), and planned Klarna via Stripe acquiring infrastructure (subject to merchant eligibility & activation).';
     } else if (lower.indexOf('ticket') >= 0 || lower.indexOf('find') >= 0 || lower.indexOf('otp') >= 0) {
       reply = 'Open My Tickets in the header to verify your email with the 6-digit code and manage passes, downloads, or refund requests.';
-    } else if (lower.indexOf('seat') >= 0 || lower.indexOf('3d') >= 0 || lower.indexOf('map') >= 0) {
-      reply = 'Choose exact seats using interactive 2D floorplans and 3D stage perspective with a 15-minute hold timer.';
+    } else if (lower.indexOf('seat') >= 0 || lower.indexOf('map') >= 0) {
+      reply = 'Choose exact seats using interactive 2D floorplans with a 15-minute hold timer.';
     } else if (lower.indexOf('journey') >= 0 || lower.indexOf('ready') >= 0 || lower.indexOf('organis') >= 0) {
       reply = 'Inside Organiser Studio, open Organiser Journey to track the 7 setup steps, activity readiness for free vs paid publishing, and exportable audit history.';
     }
@@ -2444,7 +2441,7 @@
     document.querySelectorAll('[data-rx-concept-opt]').forEach(function(btn) { btn.classList.toggle('is-selected', btn.getAttribute('data-rx-concept-opt') === curConcept); });
     var concepts = [
       { eyebrow: 'LIVE EVENTS · RESERVED SEATING', html: 'Make every<br/>moment <em>count.</em>', sub: 'Launch a branded box office in minutes. Free events pay £0 in Roxsel fees, registered charities save 30%, and buyers get local timezone clarity.' },
-      { eyebrow: 'THIS WEEK & NEXT · CURATED LIVE', html: 'Fill every seat,<br/><em>effortlessly.</em>', sub: 'Interactive 2D/3D floorplans, instant QR & EAN-13 passes, and zero platform fees for community & free admission events.' },
+      { eyebrow: 'THIS WEEK & NEXT · CURATED LIVE', html: 'Fill every seat,<br/><em>effortlessly.</em>', sub: 'Interactive 2D floorplans, instant QR & EAN-13 passes, and zero platform fees for community & free admission events.' },
       { eyebrow: 'GLOBAL BOX OFFICES · GBP · EUR · LKR · INR', html: 'Your box office,<br/><em>your rules.</em>', sub: 'Accept cards, Klarna via Stripe or bank transfers, customise your storefront domain, and welcome guests with reliable door check-in.' }
     ];
     var c = concepts[Number(curConcept) || 0] || concepts[0];
@@ -2493,11 +2490,10 @@
 
       function renderPromos() {
         var list = (window.RoxselStore && window.RoxselStore.getPromos()) || [];
-        document.getElementById('promoCnt').textContent = String(list.length);
-        document.getElementById('promoBody').innerHTML = list.map(function(p) {
-          var maxed = Number(p.max || 0) > 0 && Number(p.used || 0) >= Number(p.max);
-          return '<tr><td><strong class="mono">' + window.rxEsc(p.code) + '</strong></td><td>' + window.rxEsc(p.label) + '</td><td class="tabular">' + p.used + ' / ' + p.max + '</td><td><span class="badge ' + (maxed ? 'badge-slate' : 'badge-green') + '">' + (maxed ? 'Exhausted' : 'Active in Checkout') + '</span></td></tr>';
-        }).join('');
+        var cnt = document.getElementById('promoCnt');
+        if (cnt) cnt.textContent = String(list.length);
+        var line = document.getElementById('promoSummaryLine');
+        if (line) line.textContent = list.length ? ('Live codes: ' + list.map(function(p){ return p.code + ' (' + p.label + ')'; }).join(' · ')) : 'No active checkout promo codes yet.';
       }
       renderPromos();
       (function populatePromoRecipes(){
