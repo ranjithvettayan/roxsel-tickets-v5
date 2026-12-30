@@ -86,6 +86,7 @@ html[data-layout="boxed"] .wrap,
 html[data-layout="boxed"] .rx-container,
 html[data-layout="boxed"] .rx-studio-wrap,
 html[data-layout="boxed"] .rx-studio-top-inner,
+html[data-layout="boxed"] .rx-buyer-portal,
 html[data-layout="boxed"] .sig-utility-inner,
 html[data-layout="boxed"] .sig-footer-top,
 html[data-layout="boxed"] .sig-footer-contact,
@@ -93,10 +94,8 @@ html[data-layout="boxed"] .sig-footer-bottom {
   max-width: 1280px !important;
   margin-inline: auto !important;
 }
-html[data-layout="boxed"] main > section.wrap,
-html[data-layout="boxed"] main > .rx-container,
 html[data-layout="boxed"] .wrap:has(iframe[data-rx-autoheight]) {
-  padding-inline: clamp(16px, 2vw, 28px) !important;
+  padding-inline: 0 !important;
 }
 @media (min-width: 1520px) {
   .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -945,6 +944,9 @@ html[data-layout="boxed"] .rx-studio-right [data-rx-user] {
   box-sizing: border-box;
 }
 .rx-buyer-shell .rx-h3 { font-family: 'Manrope', Inter, 'InterFallback', system-ui, -apple-system, sans-serif; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+.rx-buyer-shell .rx-table th,
+.rx-buyer-shell .rx-table td { padding: 10px 7px; font-size: 12px; }
+.rx-buyer-shell .rx-table .badge { padding: 3px 7px; font-size: 10.5px; white-space: nowrap; }
 .rx-buyer-intro { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 18px; flex-wrap: wrap; }
 .rx-buyer-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: var(--jade, #176b65); }
 .rx-buyer-title { font-family: 'Manrope', Inter, 'InterFallback', system-ui, -apple-system, sans-serif; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; margin: 4px 0 0; color: #14263e; }
