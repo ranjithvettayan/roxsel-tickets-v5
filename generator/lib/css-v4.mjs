@@ -1107,6 +1107,8 @@ details[open] > *:not(summary) { animation: rxAccReveal var(--duration-fast) var
 .rx-cmd-trigger { display: inline-flex; align-items: center; cursor: pointer; font-weight: 700; }
 .rx-cmd-trigger-dark { background: transparent !important; color: #ffffff !important; border-color: #71918f !important; display: inline-flex; align-items: center; }
 .rx-cmd-trigger-dark:hover { border-color: var(--mint, #b8f2da) !important; background: rgba(255, 255, 255, 0.08) !important; }
+.rx-td-actions { display: inline-flex; align-items: center; gap: 6px; flex-wrap: nowrap; white-space: nowrap; }
+.rx-table td .btn-sm { height: 30px !important; min-height: 30px !important; padding: 0 11px !important; font-size: 12px !important; line-height: 1 !important; border-radius: 6px !important; white-space: nowrap !important; }
 .rx-cmd-backdrop { position: fixed; inset: 0; z-index: 200; background: rgba(4, 18, 22, 0.56); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; align-items: flex-start; justify-content: center; padding: min(11vh, 92px) 16px 24px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--duration-fast-max) var(--ease-entry), visibility var(--duration-fast-max) var(--ease-entry); }
 .rx-cmd-backdrop.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
 .rx-cmd-dialog { width: 100%; max-width: 620px; background: #ffffff; color: var(--ink, #142b30); border: 1px solid var(--line, #dce4df); border-radius: var(--radius-container); box-shadow: var(--shadow-high); overflow: hidden; transform: translate3d(0, -10px, 0) scale(0.97); transition: transform var(--duration-fast-max) var(--ease-entry); }

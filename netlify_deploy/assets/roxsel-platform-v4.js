@@ -926,11 +926,11 @@
           '<td><span class="badge ' + esc(ev.tagCls || 'badge-slate') + '">' + esc(ev.priceText) + '</span></td>' +
           '<td class="tabular">' + Number(ev.sold || 0) + ' / ' + Number(ev.capacity || 0) + '</td>' +
           '<td><span class="badge ' + (isInc ? 'badge-slate' : 'badge-green') + '">' + (isInc ? 'Incomplete Draft' : 'Published') + '</span></td>' +
-          '<td style="display:flex;gap:6px;flex-wrap:wrap;">' +
-            '<a href="./event-create.html?edit=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-gold">Edit</a>' +
-            '<button type="button" class="btn btn-sm btn-outline" data-edit-ev="' + esc(ev.slug) + '">Map &amp; Quick Edit</button>' +
+          '<td><div class="rx-td-actions">' +
+            '<a href="./event-create.html?edit=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-dark">Edit</a>' +
+            '<button type="button" class="btn btn-sm btn-outline" data-edit-ev="' + esc(ev.slug) + '">Seat Map</button>' +
             '<a href="../01_public_web/event.html?event=' + encodeURIComponent(ev.slug) + '" class="btn btn-sm btn-outline">Preview</a>' +
-          '</td></tr>';
+          '</div></td></tr>';
       }).join('');
       if (window.rxSyncTimezoneUi && window.RoxselTZ) window.rxSyncTimezoneUi(window.RoxselTZ);
     }
@@ -1056,7 +1056,7 @@
         '<select id="ecSeatMap" class="select" style="flex:1;min-width:220px;">' +
           SEATLAYER_TEMPLATES.map(function (t) { return '<option value="' + t.key + '">' + esc(t.label) + (t.seats ? (' · ' + t.seats.toLocaleString('en-GB') + ' seats') : '') + '</option>'; }).join('') +
         '</select>' +
-        '<a id="ecMapPreviewLink" href="./settings-seating.html?event=autumn-gala-2026" target="_blank" class="btn btn-sm btn-outline">Preview Map ↗</a>' +
+        '<a id="ecMapPreviewLink" href="./settings-seating.html?event=autumn-gala-2026" class="btn btn-sm btn-outline">Preview Map &rarr;</a>' +
       '</div>' +
       '<span class="field-hint">New events inherit the selected SeatLayer map immediately on <code>seats.html</code> and clone cleanly when SeatLayer API / MCP is connected.</span>';
     var seatGrid = seatMode.closest('.grid-2');

@@ -130,6 +130,9 @@ function checkPage(filePath) {
   if (/checkout\.html\?free=1["']/.test(html)) {
     ERRORS.push(`QA regression (C-4): checkout.html?free=1 missing &event=<slug> in ${rel}`);
   }
+  if (/href=["']\.\.\/assets\/[^"']+\.html/i.test(staticHtml) || /Open Full Screen/i.test(staticHtml)) {
+    ERRORS.push(`QA regression (flow-escape): Direct link to raw assets/*.html or "Open Full Screen" found in ${rel}`);
+  }
   if (/type="email"[^>]*maxlength="180"/i.test(html)) {
     ERRORS.push(`QA regression (D01): stale email maxlength="180" (must be 254) in ${rel}`);
   }
